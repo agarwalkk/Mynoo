@@ -2,22 +2,30 @@
 upload_assessment.py
 ====================
 Uploads a pre-built assessment JSON file to Firebase Firestore so it appears
-as a 'ready' assessment for a child in the AaravTutor app.
+as a 'ready' assessment for a child in the AaravTutor app, OR generates a
+clean printable A4 PDF worksheet (+ optional Answer Key) when `--pdf` is passed.
 
 Firestore path: kids/{child}/assessments/{auto-id}
 
 Usage (from repo root, with venv activated):
   python scripts/upload_assessment.py --child Anish --subject Mathematics --class 7 --file scripts/assessment.json
 
+Generate printable PDF instead of uploading:
+  python scripts/upload_assessment.py --child Anish --subject Mathematics --class 7 --file scripts/assessment.json --pdf
+  python scripts/upload_assessment.py --file scripts/assessment.json --pdf --output worksheet.pdf --no-answers
+
 Dry-run (validates JSON, no writes):
   python scripts/upload_assessment.py --child Anish --subject Mathematics --class 7 --file scripts/assessment.json --dry-run
 
 Arguments:
-  --child     Child's name as stored in Firestore (case-sensitive, e.g. "Anish" or "Gauri")
-  --subject   Subject name (e.g. "English", "Hindi", "Mathematics")
-  --class     Class number as string (e.g. "7" or "9")
-  --file      Path to the assessment JSON file (relative to repo root or absolute)
-  --dry-run   Validate and preview without writing to Firestore
+  --child       Child's name as stored in Firestore (required for upload; optional for --pdf)
+  --subject     Subject name (e.g. "English", "Hindi", "Mathematics")
+  --class       Class number as string (e.g. "7" or "9")
+  --file        Path to the assessment JSON file (relative to repo root or absolute)
+  --pdf         Generate a printable A4 PDF instead of uploading to Firestore
+  --output, -o  Output PDF path (defaults to <input_stem>.pdf next to the JSON file)
+  --no-answers  Omit the Answer Key & Explanations section from the generated PDF
+  --dry-run     Validate and preview without writing to Firestore or disk
 """
 
 import argparse
@@ -514,6 +522,13 @@ def convert_matplotlib_to_svg(py_code: str) -> str:
         return ""
 
     code = py_code.strip()
+    # Escape single-backslash LaTeX commands inside non-raw Python string literals
+    # (e.g. '\times' -> '\\times' so Python does not interpret \t as a tab)
+    code = re.sub(
+        r'(?<!\\)\\(times|theta|triangle|text|to|tfrac|frac|neq|ne|nabla|nu|rightarrow|rho|beta|alpha|approx|angle)',
+        r'\\\\\1',
+        code,
+    )
 
     # Prepend non-interactive backend configuration so plt.show() does not block
     preamble = (
@@ -923,6 +938,490 @@ convert_assessment_json_asy_to_svg = convert_assessment_json_diagrams_to_svg
 
 
 
+# ── Printable PDF generation ───────────────────────────────────────────────────
+
+_TYPE_LABELS: dict[str, str] = {
+    'mcq': 'Multiple Choice',
+    'short_answer': 'Short Answer',
+    'transformation': 'Transformation',
+    'fill_blank': 'Fill in the Blank',
+    'error_correction': 'Error Correction',
+    'jumbled': 'Jumbled Sentence',
+    'match_columns': 'Match the Columns',
+    'translation': 'Translation',
+    'equation_balancing': 'Equation Balancing',
+    'reaction_identification': 'Reaction Identification',
+}
+
+
+def _fmt_marks(val: float | int) -> str:
+    f = float(val)
+    return str(int(f)) if f == int(f) else f'{f:g}'
+
+
+def _md_to_html(text: str) -> str:
+    """Escape HTML and convert lightweight inline Markdown (**bold**, *italic*, `code`, newlines)."""
+    import html as html_mod
+    if not text:
+        return ''
+    s = html_mod.escape(str(text), quote=False)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s, flags=re.DOTALL)
+    s = re.sub(r'(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)', r'<i>\1</i>', s)
+    s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+    s = s.replace('\r\n', '\n').replace('\n\n', '<br/><br/>').replace('\n', '<br/>')
+    return s
+
+
+def _parse_svg_dims(svg_str: str) -> tuple[float, float] | None:
+    """Extract intrinsic (width, height) from an SVG's viewBox or width/height attributes."""
+    head = svg_str[:600]
+    vb = re.search(r'viewBox\s*=\s*["\']\s*[\d.\-]+\s+[\d.\-]+\s+([\d.]+)\s+([\d.]+)\s*["\']', head, re.IGNORECASE)
+    if vb:
+        w, h = float(vb.group(1)), float(vb.group(2))
+        if w > 0 and h > 0:
+            return w, h
+    wm = re.search(r'\bwidth\s*=\s*["\']\s*([\d.]+)', head, re.IGNORECASE)
+    hm = re.search(r'\bheight\s*=\s*["\']\s*([\d.]+)', head, re.IGNORECASE)
+    if wm and hm:
+        w, h = float(wm.group(1)), float(hm.group(1))
+        if w > 0 and h > 0:
+            return w, h
+    return None
+
+
+def _register_svg(svg_store: dict[str, tuple[bytes, float, float]], svg_str: str, key: str, max_w: float = 280.0, max_h: float = 185.0) -> tuple[str, float, float] | None:
+    """Prepare an SVG for vector PDF placement, scaled proportionally to fit (max_w, max_h) pt."""
+    s = (svg_str or '').strip()
+    idx = s.find('<svg')
+    if idx == -1:
+        return None
+    s = s[idx:]
+    end_tag = s.find('>')
+    if end_tag == -1:
+        return None
+
+    open_tag = s[:end_tag + 1]
+    rest = s[end_tag + 1:]
+
+    if 'xmlns=' not in open_tag:
+        open_tag = open_tag.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+
+    dims = _parse_svg_dims(open_tag)
+    w, h = dims if dims else (240.0, 160.0)
+    if 'viewBox' not in open_tag and 'viewbox' not in open_tag:
+        open_tag = open_tag[:-1] + f' viewBox="0 0 {w:g} {h:g}">'
+
+    tw, th = _fit_svg_box(w, h, max_w, max_h)
+    svg_store[key] = ((open_tag + rest).encode('utf-8'), tw, th)
+    return key, tw, th
+
+
+def _fit_svg_box(w: float, h: float, max_w: float, max_h: float) -> tuple[float, float]:
+    """Scale (w, h) proportionally to fill within (max_w, max_h)."""
+    scale = min(max_w / w, max_h / h)
+    return w * scale, h * scale
+
+
+def _render_answer_lines(marks: float | int) -> str:
+    """Render blank ruled lines for written answers, scaled by marks."""
+    m = float(marks or 1)
+    count = 2 if m <= 1 else (3 if m <= 2 else (4 if m <= 3 else 5))
+    line_html = '<div class="answer-line"></div>'
+    return f'<div class="answer-lines">{line_html * count}</div>'
+
+
+def _render_mcq_options(opts: list, q_idx: int, svg_store: dict[str, tuple[bytes, float, float]]) -> str:
+    """Render MCQ options using 1, 2, 3, or 4 lines depending on option content size."""
+    if not opts:
+        return ''
+
+    items: list[tuple[str, str, int, bool]] = []
+    for j, opt in enumerate(opts):
+        letter = chr(65 + j)
+        opt_str = str(opt)
+        if opt_str.lstrip().startswith('<svg'):
+            reg = _register_svg(svg_store, opt_str, f'diag_opt_{q_idx}_{j}', max_w=150.0, max_h=95.0)
+            if reg:
+                diag_id, tw, th = reg
+                cell_html = (
+                    f'<table style="border-collapse:collapse; margin-top:2pt;"><tr>'
+                    f'<td id="{diag_id}" style="width:{tw:.1f}pt; height:{th:.1f}pt; padding:0;">&nbsp;</td>'
+                    f'</tr></table>'
+                )
+            else:
+                cell_html = '[Diagram]'
+            items.append((letter, cell_html, 36, True))
+        else:
+            plain = re.sub(r'\*\*|\*|`|__|_', '', opt_str).strip()
+            plain_len = 999 if '\n' in plain else len(plain)
+            items.append((letter, _md_to_html(opt_str), plain_len, False))
+
+    any_svg = any(it[3] for it in items)
+    max_len = max(it[2] for it in items)
+    total_cost = sum(it[2] + 9 for it in items)
+
+    # Choose row grouping: 1 line (4 cols), 2 lines (2x2), or adaptive 3/4 lines
+    rows: list[list[tuple[str, str, int, bool]]] = []
+    if len(items) <= 4 and not any_svg and max_len <= 15 and total_cost <= 92:
+        rows = [items]
+    elif len(items) <= 4 and max_len <= 38:
+        rows = [items[i:i + 2] for i in range(0, len(items), 2)]
+    else:
+        cur_row: list[tuple[str, str, int, bool]] = []
+        for it in items:
+            if cur_row and (len(cur_row) >= 2 or (cur_row[0][2] + 10) + (it[2] + 10) > 92):
+                rows.append(cur_row)
+                cur_row = [it]
+            else:
+                cur_row.append(it)
+        if cur_row:
+            rows.append(cur_row)
+
+    out: list[str] = []
+    for row in rows:
+        col_w = f'{100 // len(row)}%'
+        out.append('<table class="mcq-table"><tr>')
+        for letter, cell_html, _, is_svg in row:
+            lbl = f'<b>&#9675;&nbsp;({letter})</b> '
+            content = f'<br/>{cell_html}' if is_svg else cell_html
+            out.append(f'<td style="width:{col_w};">{lbl}{content}</td>')
+        out.append('</tr></table>')
+    return '\n'.join(out)
+
+
+def _format_answer_for_key(q: dict) -> str:
+    """Extract a readable answer string for the printable Answer Key."""
+    qtype = str(q.get('type', '')).strip().lower()
+    if qtype == 'mcq':
+        opts = q.get('options') or []
+        ci = q.get('correctIndex')
+        if isinstance(ci, int) and 0 <= ci < len(opts):
+            letter = chr(65 + ci)
+            opt_val = opts[ci]
+            if isinstance(opt_val, str) and opt_val.lstrip().startswith('<svg'):
+                return f'Option ({letter}) [Diagram]'
+            return f'({letter}) {opt_val}'
+    if qtype == 'fill_blank':
+        blanks = q.get('blanks') or []
+        if blanks:
+            return ' | '.join(str(b) for b in blanks)
+    if qtype == 'match_columns':
+        col_a = q.get('columnA') or []
+        matches = q.get('correctMatches') or []
+        if matches:
+            pairs = [f'{i + 1} → {m}' for i, m in enumerate(matches) if m]
+            if pairs:
+                return ', '.join(pairs)
+        if col_a and q.get('correctAnswer'):
+            return str(q['correctAnswer'])
+    return str(q.get('correctAnswer') or q.get('answer') or '—')
+
+
+def generate_printable_pdf(
+    payload: dict,
+    output_path: Path,
+    include_answers: bool = True,
+) -> Path:
+    """Render an assessment payload to a clean, printable A4 PDF using PyMuPDF Story."""
+    import fitz
+
+    arch = fitz.Archive()
+    fonts_dir = Path(r'C:\Windows\Fonts')
+    font_css = []
+    if (fonts_dir / 'segoeui.ttf').exists():
+        arch.add((fonts_dir / 'segoeui.ttf').read_bytes(), 'segoeui.ttf')
+        font_css.append('@font-face { font-family: "AppFont"; src: url("segoeui.ttf"); font-weight: normal; }')
+    if (fonts_dir / 'segoeuib.ttf').exists():
+        arch.add((fonts_dir / 'segoeuib.ttf').read_bytes(), 'segoeuib.ttf')
+        font_css.append('@font-face { font-family: "AppFont"; src: url("segoeuib.ttf"); font-weight: bold; }')
+
+    # Only include Nirmala (Indic) when needed, as its taller line metrics shift mixed inline baselines in MuPDF
+    needs_indic = payload.get('lang') in ('hi', 'pa') or bool(
+        re.search(r'[\u0900-\u097F\u0A00-\u0A7F]', json.dumps(payload, ensure_ascii=False))
+    )
+    font_stack = '"AppFont", sans-serif'
+    if needs_indic:
+        if (fonts_dir / 'Nirmala.ttf').exists():
+            arch.add((fonts_dir / 'Nirmala.ttf').read_bytes(), 'Nirmala.ttf')
+            font_css.append('@font-face { font-family: "IndicFont"; src: url("Nirmala.ttf"); font-weight: normal; }')
+        if (fonts_dir / 'NirmalaB.ttf').exists():
+            arch.add((fonts_dir / 'NirmalaB.ttf').read_bytes(), 'NirmalaB.ttf')
+            font_css.append('@font-face { font-family: "IndicFont"; src: url("NirmalaB.ttf"); font-weight: bold; }')
+        font_stack = '"AppFont", "IndicFont", sans-serif'
+
+    title = payload.get('title') or f"{payload.get('subject') or 'Assessment'} Worksheet"
+    subject = payload.get('subject') or ''
+    class_num = payload.get('classNum') or ''
+    child_name = payload.get('childName') or ''
+    total_q = payload.get('totalQuestions', len(payload.get('questions', [])))
+    total_marks = payload.get('totalMarks', 0)
+    chapter_titles = payload.get('chapterTitles') or []
+
+    meta_parts = []
+    if subject:
+        meta_parts.append(f'Subject: <b>{_md_to_html(subject)}</b>')
+    if class_num:
+        meta_parts.append(f'Class: <b>{_md_to_html(class_num)}</b>')
+    meta_parts.append(f'Questions: <b>{total_q}</b>')
+    meta_parts.append(f'Total Marks: <b>{_fmt_marks(total_marks)}</b>')
+    meta_line = ' &nbsp;|&nbsp; '.join(meta_parts)
+
+    student_line = (
+        f'Name: <b>{_md_to_html(child_name)}</b>'
+        if child_name
+        else 'Name: ____________________________'
+    )
+
+    parts: list[str] = [
+        '<html><head><style>',
+        '\n'.join(font_css),
+        f'body {{ font-family: {font_stack}; font-size: 10pt; color: #111827; }}',
+        '''
+        code { font-family: monospace; background: #f3f4f6; padding: 1pt 3pt; }
+        .header-box { border-bottom: 1.5pt solid #1e293b; padding-bottom: 8pt; margin-bottom: 12pt; }
+        .doc-title { font-size: 15pt; font-weight: bold; color: #0f172a; margin: 0 0 3pt 0; }
+        .doc-chapters { font-size: 9pt; color: #475569; margin: 0 0 4pt 0; }
+        .doc-meta { font-size: 9.5pt; color: #334155; margin: 0 0 6pt 0; }
+        .student-row { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 4pt; }
+        .student-row td { padding: 2pt 0; }
+        .passage-box {
+            background: #f8fafc; border-left: 3pt solid #3b82f6; border-top: 0.5pt solid #cbd5e1;
+            border-right: 0.5pt solid #cbd5e1; border-bottom: 0.5pt solid #cbd5e1;
+            padding: 7pt 9pt; margin: 8pt 0; font-size: 9.5pt; color: #1e293b;
+        }
+        .passage-ref { font-size: 8.5pt; color: #475569; font-style: italic; margin: 2pt 0 4pt 0; }
+        .q-block {
+            border-bottom: 0.5pt solid #e2e8f0;
+            padding: 7pt 0 9pt 0;
+            margin-bottom: 4pt;
+            page-break-inside: avoid;
+        }
+        .q-header { width: 100%; border-collapse: collapse; margin-bottom: 4pt; }
+        .q-num { font-weight: bold; font-size: 10.5pt; color: #0f172a; }
+        .q-type { font-size: 8pt; color: #475569; background: #f1f5f9; padding: 1pt 5pt; }
+        .q-marks { text-align: right; font-weight: bold; font-size: 9pt; color: #334155; }
+        .q-text { margin: 2pt 0 6pt 0; font-size: 10pt; }
+        .callout-box {
+            background: #f8fafc; border: 0.75pt solid #cbd5e1;
+            padding: 5pt 8pt; margin: 4pt 0 6pt 0; font-size: 9.5pt;
+        }
+        .callout-label { font-size: 8pt; font-weight: bold; color: #475569; text-transform: uppercase; margin-bottom: 2pt; }
+        .diag-wrap { text-align: center; margin: 6pt 0; }
+        .mcq-table { width: 98%; border-collapse: collapse; margin: 1pt 0 1pt 8pt; }
+        .mcq-table td { padding: 2pt 6pt 2pt 0; }
+        .mcq-opt-lbl { font-weight: bold; color: #334155; white-space: nowrap; }
+        .jumbled-bank { margin: 5pt 0 6pt 0; line-height: 1.9; }
+        .jumbled-pill {
+            border: 0.75pt solid #94a3b8; background: #f8fafc;
+            padding: 2pt 6pt; margin-right: 4pt; font-size: 9.5pt;
+        }
+        .match-table { width: 96%; border-collapse: collapse; margin: 5pt 0 6pt 8pt; font-size: 9.5pt; }
+        .match-table th { text-align: left; border-bottom: 0.75pt solid #94a3b8; padding: 3pt 6pt; background: #f1f5f9; font-size: 9pt; }
+        .match-table td { border-bottom: 0.5pt solid #e2e8f0; padding: 3.5pt 6pt; vertical-align: top; }
+        .match-ans-row { font-size: 9.5pt; margin: 4pt 0 2pt 8pt; color: #334155; }
+        .answer-lines { margin: 6pt 0 2pt 0; }
+        .answer-line { border-bottom: 0.6pt dashed #94a3b8; height: 18pt; margin-bottom: 2pt; }
+        .ak-section { page-break-before: always; }
+        .ak-title { font-size: 14pt; font-weight: bold; color: #0f172a; border-bottom: 1.5pt solid #1e293b; padding-bottom: 4pt; margin-bottom: 10pt; }
+        .ak-item { border-bottom: 0.5pt solid #e2e8f0; padding: 5pt 0; page-break-inside: avoid; font-size: 9.5pt; }
+        .ak-ans { font-weight: bold; color: #0f172a; }
+        .ak-exp { color: #475569; font-size: 9pt; margin-top: 2pt; }
+        ''',
+        '</style></head><body>',
+        '<div class="header-box">',
+        f'<div class="doc-title">{_md_to_html(title)}</div>',
+    ]
+
+    if chapter_titles:
+        parts.append(f'<div class="doc-chapters">Chapters: {_md_to_html(", ".join(chapter_titles))}</div>')
+
+    parts.extend([
+        f'<div class="doc-meta">{meta_line}</div>',
+        '<table class="student-row"><tr>',
+        f'<td>{student_line}</td>',
+        '<td style="text-align:right;">Date: _______________ &nbsp;&nbsp; Score: ______ / '
+        f'{_fmt_marks(total_marks)}</td>',
+        '</tr></table>',
+        '</div>',
+    ])
+
+    seen_passages: dict[str, int] = {}
+    svg_store: dict[str, tuple[bytes, float, float]] = {}
+    questions = payload.get('questions', [])
+
+    for idx, q in enumerate(questions):
+        qnum = idx + 1
+        qtype = str(q.get('type', '')).strip().lower()
+        type_label = _TYPE_LABELS.get(qtype, qtype)
+        marks = q.get('marks', 1)
+
+        # Render shared passage once when first referenced by passageId
+        pid = str(q.get('passageId') or '').strip()
+        passage_text = str(q.get('passage') or '').strip()
+        passage_html = ''
+        if passage_text:
+            if pid:
+                if pid not in seen_passages:
+                    seen_passages[pid] = len(seen_passages) + 1
+                    passage_html = f'<div class="passage-box"><b>Passage {seen_passages[pid]}:</b><br/>{_md_to_html(passage_text)}</div>'
+                else:
+                    passage_html = f'<div class="passage-ref">(Refer to Passage {seen_passages[pid]} above)</div>'
+            else:
+                passage_html = f'<div class="passage-box">{_md_to_html(passage_text)}</div>'
+
+        if passage_html and pid and seen_passages.get(pid) and '<div class="passage-box">' in passage_html:
+            parts.append(passage_html)
+            passage_html = ''
+
+        parts.append('<div class="q-block">')
+        parts.append(
+            '<table class="q-header"><tr>'
+            f'<td><span class="q-num">Q{qnum}.</span> &nbsp;<span class="q-type">{_md_to_html(type_label)}</span></td>'
+            f'<td class="q-marks">[{_fmt_marks(marks)} mark{"s" if float(marks) != 1 else ""}]</td>'
+            '</tr></table>'
+        )
+
+        if passage_html:
+            parts.append(passage_html)
+
+        parts.append(f'<div class="q-text">{_md_to_html(q.get("question", ""))}</div>')
+
+        if q.get('inputSentence'):
+            parts.append(
+                '<div class="callout-box"><div class="callout-label">Sentence</div>'
+                f'{_md_to_html(q["inputSentence"])}</div>'
+            )
+
+        if q.get('inputReaction'):
+            parts.append(
+                '<div class="callout-box"><div class="callout-label">Chemical Reaction</div>'
+                f'{_md_to_html(q["inputReaction"])}</div>'
+            )
+
+        if q.get('unbalancedEquation'):
+            parts.append(
+                '<div class="callout-box"><div class="callout-label">Unbalanced Equation</div>'
+                f'{_md_to_html(q["unbalancedEquation"])}</div>'
+            )
+
+        if q.get('svg') and str(q['svg']).strip():
+            reg = _register_svg(svg_store, str(q['svg']), f'diag_q_{idx}', max_w=280.0, max_h=185.0)
+            if reg:
+                diag_id, tw, th = reg
+                parts.append(
+                    f'<table style="width:100%; border-collapse:collapse; margin:4pt 0;"><tr>'
+                    f'<td id="{diag_id}" style="height:{th:.1f}pt; padding:0;">&nbsp;</td>'
+                    f'</tr></table>'
+                )
+
+        # Type-specific body
+        if qtype == 'mcq':
+            opts = q.get('options') or []
+            parts.append(_render_mcq_options(opts, idx, svg_store))
+
+        elif qtype == 'jumbled':
+            words = q.get('jumbledWords') or []
+            if words:
+                pills = ' '.join(f'<span class="jumbled-pill">{_md_to_html(str(w))}</span>' for w in words)
+                parts.append(f'<div class="jumbled-bank">{pills}</div>')
+            parts.append(_render_answer_lines(marks))
+
+        elif qtype == 'match_columns':
+            col_a = q.get('columnA') or []
+            col_b = q.get('columnB') or []
+            rows = max(len(col_a), len(col_b))
+            parts.append('<table class="match-table"><tr><th>Column A</th><th>Column B</th></tr>')
+            for r in range(rows):
+                a_txt = f'<b>{r + 1}.</b> {_md_to_html(str(col_a[r]))}' if r < len(col_a) else ''
+                b_lbl = chr(97 + r)
+                b_txt = f'<b>({b_lbl})</b> {_md_to_html(str(col_b[r]))}' if r < len(col_b) else ''
+                parts.append(f'<tr><td>{a_txt}</td><td>{b_txt}</td></tr>')
+            parts.append('</table>')
+            if col_a:
+                slots = ' &nbsp;&nbsp; '.join(f'{r + 1} &#8594; _____' for r in range(len(col_a)))
+                parts.append(f'<div class="match-ans-row"><b>Matches:</b> &nbsp;{slots}</div>')
+
+        elif qtype == 'fill_blank':
+            q_txt = str(q.get('question') or '')
+            if '___' not in q_txt:
+                blanks = q.get('blanks') or [1]
+                slots = ' &nbsp;&nbsp; '.join(f'({b_i + 1}) ______________' for b_i in range(len(blanks)))
+                parts.append(f'<div class="match-ans-row">{slots}</div>')
+
+        else:
+            parts.append(_render_answer_lines(marks))
+
+        parts.append('</div>')
+
+    # Answer Key & Explanations on a separate page
+    if include_answers:
+        parts.append('<div class="ak-section">')
+        parts.append(f'<div class="ak-title">Answer Key &amp; Explanations — {_md_to_html(title)}</div>')
+        for idx, q in enumerate(questions):
+            ans_str = _format_answer_for_key(q)
+            exp_str = str(q.get('explanation') or '').strip()
+            parts.append('<div class="ak-item">')
+            parts.append(f'<div><b>Q{idx + 1}.</b> <span class="ak-ans">{_md_to_html(ans_str)}</span></div>')
+            if exp_str:
+                parts.append(f'<div class="ak-exp">{_md_to_html(exp_str)}</div>')
+            parts.append('</div>')
+        parts.append('</div>')
+
+    parts.append('</body></html>')
+    html_doc = '\n'.join(parts)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    writer = fitz.DocumentWriter(str(output_path))
+    story = fitz.Story(html=html_doc, archive=arch)
+    mediabox = fitz.paper_rect('a4')
+    where = mediabox + (36, 36, -36, -36)
+
+    diag_placements: list[tuple[int, fitz.Rect, str]] = []
+    placed_ids: set[str] = set()
+    page_num = 0
+
+    def _record_diag(el):
+        if el.id and el.id in svg_store and el.id not in placed_ids:
+            placed_ids.add(el.id)
+            diag_placements.append((page_num, fitz.Rect(el.rect), el.id))
+
+    more = 1
+    while more:
+        dev = writer.begin_page(mediabox)
+        more, _ = story.place(where)
+        if svg_store:
+            story.element_positions(_record_diag)
+        story.draw(dev, None)
+        writer.end_page()
+        page_num += 1
+    writer.close()
+    del writer
+
+    # Stamp vector SVGs onto their reserved placeholder boxes for razor-sharp print quality
+    if diag_placements:
+        tmp_pdf = output_path.with_suffix('.tmp.pdf')
+        doc = fitz.open(str(output_path))
+        for pno, rect, diag_id in diag_placements:
+            svg_bytes, tw, th = svg_store[diag_id]
+            cx = (rect.x0 + rect.x1) / 2
+            target = (
+                fitz.Rect(cx - tw / 2, rect.y0, cx + tw / 2, rect.y0 + th)
+                if diag_id.startswith('diag_q_')
+                else fitz.Rect(rect.x0, rect.y0, rect.x0 + tw, rect.y0 + th)
+            )
+            svg_doc = fitz.open(stream=svg_bytes, filetype='svg')
+            vec_pdf = fitz.open('pdf', svg_doc.convert_to_pdf())
+            doc[pno].show_pdf_page(target, vec_pdf, 0, keep_proportion=True)
+            vec_pdf.close()
+            svg_doc.close()
+        doc.save(str(tmp_pdf), garbage=4, deflate=True)
+        doc.close()
+        del doc
+        tmp_pdf.replace(output_path)
+
+    return output_path
+
+
 # ── Firebase upload ────────────────────────────────────────────────────────────
 
 def upload_to_firestore(payload: dict, dry_run: bool) -> str | None:
@@ -957,42 +1456,54 @@ def upload_to_firestore(payload: dict, dry_run: bool) -> str | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Upload a pre-built assessment JSON to Firebase Firestore.',
+        description='Upload a pre-built assessment JSON to Firebase Firestore or generate a printable PDF.',
     )
-    parser.add_argument('--child',    required=True, help='Child name in Firestore (e.g. "Anish" or "Aarav")')
-    parser.add_argument('--subject',  required=True, help='Subject name (e.g. "English")')
-    parser.add_argument('--class',    dest='class_num', required=True, help='Class number (e.g. "7")')
+    parser.add_argument('--child',    default='', help='Child name in Firestore (required for upload; optional for --pdf)')
+    parser.add_argument('--subject',  default='', help='Subject name (e.g. "English", "Mathematics")')
+    parser.add_argument('--class',    dest='class_num', default='', help='Class number (e.g. "7")')
     parser.add_argument('--file',     required=True, help='Path to assessment JSON (relative to repo root or absolute)')
     parser.add_argument('--chapter-ids',    nargs='+', metavar='ID',    default=None, help='Optional chapter IDs')
     parser.add_argument('--chapter-titles', nargs='+', metavar='TITLE', default=None, help='Optional chapter titles')
     parser.add_argument('--title',           default=None, help='Optional assessment title (e.g. "Ch4 Revision")')
+    parser.add_argument('--pdf',      action='store_true', help='Generate a printable A4 PDF instead of uploading to Firestore')
+    parser.add_argument('-o', '--output', default=None, help='Output PDF path (implies --pdf; defaults to <input_stem>.pdf)')
+    parser.add_argument('--no-answers', action='store_true', help='Omit the Answer Key section when generating a PDF')
     parser.add_argument('--dry-run',  action='store_true', help='Validate only — no writes')
     args = parser.parse_args()
+
+    is_pdf = args.pdf or bool(args.output)
+    if not is_pdf:
+        missing = [flag for flag, val in (('--child', args.child), ('--subject', args.subject), ('--class', args.class_num)) if not val.strip()]
+        if missing:
+            parser.error(f'the following arguments are required when uploading to Firestore: {", ".join(missing)}')
 
     if args.dry_run:
         print('🔍  DRY RUN — nothing will be written.\n')
 
     # Resolve file path
-    json_path = Path(args.file)
-    if not json_path.is_absolute():
-        candidate = _REPO_ROOT / json_path
+    orig_json_path = Path(args.file)
+    if not orig_json_path.is_absolute():
+        candidate = _REPO_ROOT / orig_json_path
         if candidate.exists():
-            json_path = candidate
+            orig_json_path = candidate
 
     # First, convert asy code in input JSON to SVG and save as <filename>_svg.json
-    json_path = convert_assessment_json_asy_to_svg(json_path)
+    json_path = convert_assessment_json_asy_to_svg(orig_json_path)
 
     questions, passages, file_title = _load_and_validate(json_path)
 
-    subject   = args.subject.strip()
-    class_num = args.class_num.strip()
-    lang      = _lang_for_subject(subject)
+    child_name = args.child.strip()
+    subject    = args.subject.strip()
+    class_num  = args.class_num.strip()
+    lang       = _lang_for_subject(subject) if subject else 'en'
     total_marks = sum(float(q.get('marks', 1)) for q in questions)
     title = args.title or file_title or None
 
     print(f'📝  Assessment details')
-    print(f'    Child   : {args.child}')
-    print(f'    Subject : {subject} | Class {class_num} | Lang {lang}')
+    if child_name:
+        print(f'    Child   : {child_name}')
+    if subject or class_num:
+        print(f'    Subject : {subject or "-"} | Class {class_num or "-"} | Lang {lang}')
     print(f'    File    : {json_path.name}')
     print(f'    Questions: {len(questions)} | Total marks: {total_marks:.0f}')
     if title:
@@ -1004,7 +1515,7 @@ def main() -> None:
     print()
 
     payload = build_payload(
-        child_name=args.child,
+        child_name=child_name,
         subject=subject,
         class_num=class_num,
         lang=lang,
@@ -1027,11 +1538,28 @@ def main() -> None:
         print('🔍  Dry run complete — no data written.')
         return
 
+    if is_pdf:
+        if args.output:
+            pdf_path = Path(args.output)
+            if not pdf_path.is_absolute():
+                pdf_path = _REPO_ROOT / pdf_path
+        else:
+            stem = orig_json_path.stem[:-4] if orig_json_path.stem.endswith('_svg') else orig_json_path.stem
+            pdf_path = orig_json_path.parent / f'{stem}.pdf'
+
+        print(f'📄  Generating printable PDF ({pdf_path.name})…')
+        generate_printable_pdf(payload, pdf_path, include_answers=not args.no_answers)
+        print()
+        print('✅  Done!')
+        print(f'   PDF      : {pdf_path}')
+        print(f'   Answers  : {"omitted" if args.no_answers else "included (separate section at end)"}')
+        return
+
     print('☁️   Uploading to Firestore…')
     doc_id = upload_to_firestore(payload, dry_run=False)
     print()
     print('✅  Done!')
-    print(f'   Firestore: kids/{args.child}/assessments/{doc_id}')
+    print(f'   Firestore: kids/{child_name}/assessments/{doc_id}')
     print(f'   Status   : ready  (child can start the quiz immediately)')
 
 

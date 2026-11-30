@@ -1,807 +1,1499 @@
 {
-  "title": "Empires and Kingdoms: 6th to 10th Centuries",
+  "title": "Integers, HCF/LCM & Algebra",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "**Case Study 1: Deep-Earth Mining Elevator**\n\nAn industrial elevator operates in a vertical mining shaft where ground level is represented by $0$ m. Positions above ground are represented by positive integers and positions below ground by negative integers. The elevator descends at a constant rate of $4$ m/min (velocity $= -4$ m/min) and ascends at a constant rate of $6$ m/min (velocity $= +6$ m/min)."
+    },
+    {
+      "id": "p2",
+      "text": "**Case Study 2: School Science Exhibition Logistics**\n\nA school is organizing a science exhibition. The coordinator has $144$ physics kits, $180$ chemistry kits, and $216$ biology kits to pack into identical display boxes such that each box contains kits of only one subject and all boxes have the same maximum possible number of kits. Additionally, three automatic announcement bells in the auditorium ring at intervals of $12$ minutes, $15$ minutes, and $20$ minutes respectively, starting together at $9:00$ AM."
+    },
+    {
+      "id": "p3",
+      "text": "**Case Study 3: Savings & Subscription Comparison**\n\nTwo friends, Aarav and Meera, are saving for a robotics kit. Aarav starts with ₹$1,200$ and saves ₹$350$ every month. Meera starts with ₹$2,100$ and saves ₹$200$ every month. Meanwhile, their club is designing a matchstick pattern where the $n^{\\text{th}}$ step requires $3n + 2$ sticks."
+    }
+  ],
   "questions": [
     {
       "id": "q1",
       "type": "mcq",
-      "category": "History - North Indian Dynasties",
+      "category": "Operations with Integers",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "In 606 CE, **Harshavardhana** ascended the throne at which city?",
-      "tag": "Harshavardhana",
-      "hint": "Refer to Section: The 'Great King of Kings'",
+      "difficulty": "medium",
+      "question": "Two integers have a sum of $-7$ and a difference (first minus second) of $-13$. What are the first and second integers respectively?",
+      "passageId": "",
+      "tag": "Integer Puzzles",
+      "hint": "Use Chapter 2.1: If $a + b = -7$ and $a - b = -13$, test integer pairs or add the two equations.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Kannauj", "explanation": "Correct. Harshavardhana ascended the throne at Kannauj in 606 CE." },
-        { "text": "Pataliputra", "explanation": "Incorrect. Pataliputra was the capital of the earlier Mauryas and Guptas." },
-        { "text": "Vātāpi", "explanation": "Incorrect. Vātāpi was the capital of the Chalukyas." },
-        { "text": "Mānyakheța", "explanation": "Incorrect. Mānyakheța was the capital of the Rashtrakūtas." }
+        {
+          "text": "$-10$ and $3$",
+          "explanation": "Correct. $(-10) + 3 = -7$ and $(-10) - 3 = -13$."
+        },
+        {
+          "text": "$3$ and $-10$",
+          "explanation": "Incorrect. Here $3 - (-10) = +13$, not $-13$."
+        },
+        {
+          "text": "$-3$ and $-4$",
+          "explanation": "Incorrect. $(-3) - (-4) = 1$, not $-13$."
+        },
+        {
+          "text": "$-10$ and $-3$",
+          "explanation": "Incorrect. $(-10) + (-3) = -13$, not $-7$."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Kannauj",
-      "explanation": "Harshavardhana ascended the throne at **Kannauj** (anciently Kānyakubja) in 606 CE."
+      "correctAnswer": "$-10$ and $3$",
+      "explanation": "Let the two integers be $a$ and $b$. We need $a + b = -7$ and $a - b = -13$. Adding both gives $2a = -20 \\Rightarrow a = -10$. Then $b = -7 - (-10) = 3$."
     },
     {
       "id": "q2",
-      "type": "fill_blank",
-      "category": "History - North Indian Dynasties",
+      "type": "mcq",
+      "category": "Operations with Integers",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: Before Kannauj, the earlier capital of the Pushyabhūti dynasty was ___.",
-      "tag": "Pushyabhūtis",
-      "hint": "Refer to Section: The 'Great King of Kings'",
-      "blanks": ["Sthāneshvara"],
-      "correctAnswer": "Sthāneshvara",
-      "explanation": "The earlier capital of the Pushyabhūti (or Vardhana) dynasty was **Sthāneshvara** (modern Thanesar in Haryana)."
+      "difficulty": "medium",
+      "question": "A carrom coin starts at $0$ and undergoes two strikes $a$ and $b$ as shown in the diagram, landing at final position $P = a + b$. Which statement about $a$ and $b$ is correct?",
+      "passageId": "",
+      "tag": "Number Line Model",
+      "hint": "Rightward movement is positive, leftward movement is negative. Since $P$ is to the left of $0$, compare the lengths of the arrows.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "Number line showing a carrom coin starting at 0, moving right by a, then moving left by b to reach final position P on the negative side.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(7, 3.2))\nax.annotate('', xy=(6.5, 0), xytext=(-6.5, 0), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=2))\nax.plot([0, 0], [-0.25, 0.25], color='#0F172A', lw=2)\nax.text(0, -0.55, '$0$', ha='center', va='top', fontsize=12, color='#0F172A', fontweight='bold')\nax.text(6.3, -0.5, '$+$ve', ha='right', va='top', fontsize=11, color='#0F172A')\nax.text(-6.3, -0.5, '$-$ve', ha='left', va='top', fontsize=11, color='#0F172A')\n\n# Movement a: 0 to +3.5\nax.annotate('', xy=(3.5, 0.6), xytext=(0, 0.6), arrowprops=dict(arrowstyle='->', color='#2563EB', lw=2.5))\nax.text(1.75, 0.85, '$a$', ha='center', va='bottom', fontsize=13, color='#2563EB', fontweight='bold')\n\n# Movement b: +3.5 to -2.5\nax.annotate('', xy=(-2.5, 1.5), xytext=(3.5, 1.5), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2.5))\nax.text(0.5, 1.75, '$b$', ha='center', va='bottom', fontsize=13, color='#DC2626', fontweight='bold')\n\n# Final position P\nax.plot([-2.5, -2.5], [-0.25, 1.5], color='#DC2626', linestyle='--', lw=1.2)\nax.plot(3.5, 0, 'o', color='#2563EB', markersize=5)\nax.plot(-2.5, 0, 'o', color='#DC2626', markersize=8)\nax.text(-2.5, -0.55, '$P$', ha='center', va='top', fontsize=12, color='#DC2626', fontweight='bold')\n\nax.set_xlim(-7, 7)\nax.set_ylim(-1.2, 2.5)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$a$ is positive, $b$ is negative, and the magnitude of $b$ is greater than the magnitude of $a$.",
+          "explanation": "Correct. $a$ points right ($+$), $b$ points left ($-$), and since $P$ ends on the negative side, $|b| > |a|$."
+        },
+        {
+          "text": "$a$ is positive, $b$ is negative, and the magnitude of $a$ is greater than the magnitude of $b$.",
+          "explanation": "Incorrect. If $|a| > |b|$, the final position $P$ would be on the positive side."
+        },
+        {
+          "text": "Both $a$ and $b$ are negative, with $|b| > |a|$.",
+          "explanation": "Incorrect. Arrow $a$ points to the right, so $a$ is positive."
+        },
+        {
+          "text": "$a$ is negative, $b$ is positive, and $|a| = |b|$.",
+          "explanation": "Incorrect. If $|a| = |b|$ with opposite signs, $P$ would be at $0$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$a$ is positive, $b$ is negative, and the magnitude of $b$ is greater than the magnitude of $a$.",
+      "explanation": "From $0$, arrow $a$ moves rightward (positive) and arrow $b$ moves leftward (negative). Because the final position $P = a + b$ lies to the left of $0$ (negative), the leftward magnitude $|b|$ must exceed the rightward magnitude $|a|$."
     },
     {
       "id": "q3",
       "type": "mcq",
-      "category": "History - Literature",
+      "category": "Operations with Integers",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Who authored the famous classical work *Kādambarī* as well as the biography *Harshacharita*?",
-      "tag": "Court Scholars",
-      "hint": "Refer to Section: The 'Great King of Kings'",
+      "difficulty": "medium",
+      "question": "The rectangular arrangement of green ($+1$) and red ($-1$) tokens illustrates a fundamental property of integer multiplication. What is the net integer value represented by the entire box, and which property is shown?",
+      "passageId": "",
+      "tag": "Token Model & Distributive Property",
+      "hint": "Count green ($+8$) and red ($-12$) tokens, or evaluate $4 \\times (2 + (-3))$.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "Rectangular arrangement of 4 rows of tokens, where each row contains 2 green positive (+) tokens and 3 red negative (-) tokens.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6.5, 4.2))\n# Outer box\nouter = patches.FancyBboxPatch((-0.6, -0.6), 6.2, 4.2, boxstyle='round,pad=0.15', linewidth=2, edgecolor='#0F172A', facecolor='#F8FAFC')\nax.add_patch(outer)\n# Divider line between green and red\nax.plot([1.5, 1.5], [-0.5, 3.5], color='#64748B', linestyle='--', lw=1.5)\n\nfor row in range(4):\n    for col in range(2):\n        c = patches.Circle((col, row), 0.35, facecolor='#16A34A', edgecolor='#0F172A', lw=1.5)\n        ax.add_patch(c)\n        ax.text(col, row, '$+$', ha='center', va='center', fontsize=14, color='white', fontweight='bold')\n    for col in range(2, 5):\n        c = patches.Circle((col + 0.1, row), 0.35, facecolor='#DC2626', edgecolor='#0F172A', lw=1.5)\n        ax.add_patch(c)\n        ax.text(col + 0.1, row, '$-$', ha='center', va='center', fontsize=14, color='white', fontweight='bold')\n\nax.text(0.5, -1.05, '$4 \\\\times 2$', ha='center', va='top', fontsize=12, color='#16A34A', fontweight='bold')\nax.text(3.1, -1.05, '$4 \\\\times (-3)$', ha='center', va='top', fontsize=12, color='#DC2626', fontweight='bold')\nax.text(2.5, 3.9, '$4 \\\\times (2 + (-3))$', ha='center', va='bottom', fontsize=13, color='#0F172A', fontweight='bold')\n\nax.set_aspect('equal')\nax.set_xlim(-1.2, 6.2)\nax.set_ylim(-1.7, 4.6)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
       "options": [
-        { "text": "Ravikīrti", "explanation": "Incorrect. Ravikīrti was the court poet of Pulakeśhin II." },
-        { "text": "Kalhaņa", "explanation": "Incorrect. Kalhaņa wrote the Rājatarangiṇī." },
-        { "text": "Bāņabhațța", "explanation": "Correct. Bāņabhațța (Bāņa) composed Kādambarī and Harshacharita." },
-        { "text": "Dandin", "explanation": "Incorrect. Dandin was a poet patronised by the Pallavas." }
+        {
+          "text": "$-4$; Distributive property of multiplication over addition",
+          "explanation": "Correct. $4 \\times (2 + (-3)) = 4(2) + 4(-3) = 8 + (-12) = -4$."
+        },
+        {
+          "text": "$+4$; Commutative property of multiplication",
+          "explanation": "Incorrect. There are more red tokens ($12$) than green tokens ($8$), so the net value is negative."
+        },
+        {
+          "text": "$-20$; Associative property of multiplication",
+          "explanation": "Incorrect. Positive and negative tokens cancel out as zero pairs."
+        },
+        {
+          "text": "$-4$; Commutative property of addition",
+          "explanation": "Incorrect. The diagram distributes the multiplier $4$ across $(2 + (-3))$."
+        }
       ],
-      "correctIndex": 2,
-      "correctAnswer": "Bāņabhațța",
-      "explanation": "**Bāņabhațța** (or Bāņa) was patronised by King Harsha and wrote *Kādambarī* and *Harshacharita*."
+      "correctIndex": 0,
+      "correctAnswer": "$-4$; Distributive property of multiplication over addition",
+      "explanation": "Each of the $4$ rows represents $2 + (-3) = -1$, so the total value is $4 \\times (-1) = -4$. Splitting by colour gives $4 \\times 2 + 4 \\times (-3) = 8 + (-12) = -4$, visually proving the distributive property."
     },
     {
       "id": "q4",
-      "type": "fill_blank",
-      "category": "History - Foreign Travellers",
+      "type": "mcq",
+      "category": "Operations with Integers",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: The Chinese pilgrim who travelled around India between 630 and 644 CE was ___.",
-      "tag": "Xuanzang",
-      "hint": "Refer to Section: The 'Great King of Kings'",
-      "blanks": ["Xuanzang"],
-      "correctAnswer": "Xuanzang",
-      "explanation": "**Xuanzang** travelled in India from 630 to 644 CE to study Buddhist texts and visit sacred shrines."
+      "difficulty": "medium",
+      "question": "What is the sign of the product of $17$ negative integers and $24$ positive integers?",
+      "passageId": "",
+      "tag": "Sign of Products",
+      "hint": "Count the number of negative factors: odd count gives negative, even count gives positive.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "Negative",
+          "explanation": "Correct. $17$ is an odd number of negative factors, so the product is negative."
+        },
+        {
+          "text": "Positive",
+          "explanation": "Incorrect. Positive factors do not change the sign; an odd number of negative factors gives a negative product."
+        },
+        {
+          "text": "Zero",
+          "explanation": "Incorrect. None of the integers is zero."
+        },
+        {
+          "text": "Cannot be determined",
+          "explanation": "Incorrect. The sign depends solely on whether the count of negative integers is odd or even."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "Negative",
+      "explanation": "Multiplying any number of positive integers always yields a positive sign. Multiplying an odd number ($17$) of negative integers yields a negative sign. Hence, the overall product is negative."
     },
     {
       "id": "q5",
       "type": "mcq",
-      "category": "History - Deccan Dynasties",
+      "category": "Operations with Integers",
       "marks": 1,
       "difficulty": "medium",
-      "question": "Which ruler stopped Harshavardhana's military advance south of the Narmada River?",
-      "tag": "Chalukyas",
-      "hint": "Refer to Section: The 'Great King of Kings'",
+      "question": "Given that $47 - 56 + 14 - 8 + 2 - 8 + 5 = -4$, what is the value of $-47 + 56 - 14 + 8 - 2 + 8 - 5$?",
+      "passageId": "",
+      "tag": "Additive Inverse Property",
+      "hint": "Multiply the entire given equation by $-1$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Narasimhavarman I", "explanation": "Incorrect. Narasimhavarman I defeated Pulakeśhin II." },
-        { "text": "Pulakeśhin II", "explanation": "Correct. Pulakeśhin II checked Harsha's expansion south of the Narmada." },
-        { "text": "Dantidurga", "explanation": "Incorrect. Dantidurga was the founder of the independent Rashtrakūta kingdom." },
-        { "text": "Aditya I", "explanation": "Incorrect. Aditya I was a Chola ruler." }
+        {
+          "text": "$4$",
+          "explanation": "Correct. Every term is the additive inverse of the original, so the sum is $-(-4) = 4$."
+        },
+        {
+          "text": "$-4$",
+          "explanation": "Incorrect. Reversing all signs reverses the sign of the result."
+        },
+        {
+          "text": "$0$",
+          "explanation": "Incorrect. That would be the sum of both expressions together."
+        },
+        {
+          "text": "$8$",
+          "explanation": "Incorrect. Multiplying by $-1$ does not double the magnitude."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Pulakeśhin II",
-      "explanation": "King **Pulakeśhin II** of the Chalukya dynasty successfully checked Harsha's southward expansion beyond the Narmada."
+      "correctIndex": 0,
+      "correctAnswer": "$4$",
+      "explanation": "Notice that $-47 + 56 - 14 + 8 - 2 + 8 - 5 = (-1) \\times (47 - 56 + 14 - 8 + 2 - 8 + 5) = (-1) \\times (-4) = 4$."
     },
     {
       "id": "q6",
-      "type": "short_answer",
-      "category": "History - Religious Assemblies",
-      "marks": 2,
-      "difficulty": "medium",
-      "question": "Describe the assembly held by Harshavardhana every five years at **Prayāga**.",
-      "tag": "Prayaga Assembly",
-      "hint": "Refer to Section: The 'Great King of Kings'",
-      "correctAnswer": "Every five years at Prayāga, after performing sacred rites, King Harsha gave away much of his wealth to Buddhists, Brahmins, and the poor.",
-      "explanation": "Harsha held a grand assembly at Prayāga every five years at the confluence of the Ganga and Yamuna, distributing vast treasures to religious followers and the needy."
+      "type": "mcq",
+      "category": "Operations with Integers",
+      "marks": 1,
+      "difficulty": "hard",
+      "question": "If $(-548) \\times 972 = -532656$, what is the value of $(-547) \\times 972$?",
+      "passageId": "",
+      "tag": "Distributive Property",
+      "hint": "Write $-547 = -548 + 1$ and apply the distributive property.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$-531684$",
+          "explanation": "Correct. $(-548 + 1) \\times 972 = -532656 + 972 = -531684$."
+        },
+        {
+          "text": "$-533628$",
+          "explanation": "Incorrect. You subtracted $972$ instead of adding $972$."
+        },
+        {
+          "text": "$-532108$",
+          "explanation": "Incorrect. You added $548$ instead of $972$."
+        },
+        {
+          "text": "$531684$",
+          "explanation": "Incorrect. The product of a negative and a positive integer must be negative."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$-531684$",
+      "explanation": "Using the distributive property: $(-547) \\times 972 = (-548 + 1) \\times 972 = (-548 \\times 972) + (1 \\times 972) = -532656 + 972 = -531684$."
     },
     {
       "id": "q7",
       "type": "mcq",
-      "category": "History - Political Struggles",
+      "category": "Operations with Integers",
       "marks": 1,
       "difficulty": "medium",
-      "question": "Which three powers were engaged in the prolonged **Tripartite Struggle** for supremacy over Kannauj?",
-      "tag": "Tripartite Struggle",
-      "hint": "Refer to Section: A Tripartite Struggle for Kannauj",
+      "question": "Based on the mining elevator case study and shaft diagram, if the elevator starts at $+20$ m above ground and descends for $35$ minutes, what is its final position?",
+      "passageId": "p1",
+      "tag": "Integer Word Problems",
+      "hint": "Final Position $= \\text{Starting Position} + (\\text{Time} \\times \\text{Velocity})$.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "Vertical mining shaft scale showing ground level at 0 m, starting level at +20 m, and depths down to -160 m.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(4.5, 5.5))\n# Ground surface\nax.fill_between([-2, 2], 0, 40, color='#E0F2FE', alpha=0.5)\nax.fill_between([-2, 2], -170, 0, color='#FEF3C7', alpha=0.6)\nax.plot([-2, 2], [0, 0], color='#0F172A', lw=2.5)\nax.text(-1.85, 4, 'Ground ($0$ m)', ha='left', va='bottom', fontsize=10, color='#0F172A', fontweight='bold')\n\n# Vertical shaft\nshaft = patches.Rectangle((-0.35, -165), 0.7, 200, linewidth=2, edgecolor='#0F172A', facecolor='#F1F5F9')\nax.add_patch(shaft)\n\n# Tick marks\nfor y in [20, 0, -40, -80, -120, -160]:\n    ax.plot([0.35, 0.55], [y, y], color='#0F172A', lw=1.5)\n    lbl = f'$+{y}$ m' if y > 0 else f'${y}$ m'\n    ax.text(0.65, y, lbl, ha='left', va='center', fontsize=10, color='#0F172A')\n\n# Elevator cabin at +20\ncab = patches.Rectangle((-0.25, 12), 0.5, 16, linewidth=1.8, edgecolor='#2563EB', facecolor='#93C5FD')\nax.add_patch(cab)\nax.annotate('', xy=(0, -115), xytext=(0, 10), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2.5, ls='--'))\nax.text(-0.45, -55, '$-4$ m/min\\nfor $35$ min', ha='right', va='center', fontsize=10, color='#DC2626', fontweight='bold')\n\nax.set_xlim(-2.1, 2.1)\nax.set_ylim(-175, 45)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
       "options": [
-        { "text": "Pallavas, Cholas, and Pandyas", "explanation": "Incorrect. These were south Indian powers." },
-        { "text": "Pālas, Gurjara-Pratīhāras, and Rāşhțrakūțas", "explanation": "Correct. These three dynasties fought for control over Kannauj during the 8th and 9th centuries." },
-        { "text": "Kārkoțas, Varmans, and Cheras", "explanation": "Incorrect. These dynasties ruled Kashmir, Assam, and Kerala respectively." },
-        { "text": "Pushyabhūtis, Chalukyas, and Hūņas", "explanation": "Incorrect. They were not the three parties of the Tripartite Struggle." }
+        {
+          "text": "$-120$ m",
+          "explanation": "Correct. $20 + 35 \\times (-4) = 20 - 140 = -120$ m."
+        },
+        {
+          "text": "$-140$ m",
+          "explanation": "Incorrect. This ignores the starting position of $+20$ m."
+        },
+        {
+          "text": "$-160$ m",
+          "explanation": "Incorrect. You subtracted $20$ instead of adding $+20$."
+        },
+        {
+          "text": "$+120$ m",
+          "explanation": "Incorrect. Descending moves the elevator below ground (negative)."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Pālas, Gurjara-Pratīhāras, and Rāşhțrakūțas",
-      "explanation": "The **Pālas** (east), **Gurjara-Pratīhāras** (west), and **Rāşhțrakūțas** (Deccan) fought the prolonged Tripartite Struggle over Kannauj."
+      "correctIndex": 0,
+      "correctAnswer": "$-120$ m",
+      "explanation": "Starting position $= +20$ m. Distance descended in $35$ minutes $= 35 \\times (-4) = -140$ m. Final position $= 20 + (-140) = -120$ m."
     },
     {
       "id": "q8",
-      "type": "fill_blank",
-      "category": "History - Regional Powers",
+      "type": "mcq",
+      "category": "Operations with Integers",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: In 750 CE, stability was restored in Bengal when the people chose ___ as their first king.",
-      "tag": "Palas",
-      "hint": "Refer to Section: The Palas",
-      "blanks": ["Gopala"],
-      "correctAnswer": "Gopala",
-      "explanation": "According to inscriptions, Bengal's disorder ended when **Gopala** was chosen as ruler in 750 CE."
+      "difficulty": "medium",
+      "question": "If the elevator is currently at $-150$ m and ascends for $20$ minutes, where will it be?",
+      "passageId": "p1",
+      "tag": "Integer Word Problems",
+      "hint": "Ascent velocity is $+6$ m/min.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$-30$ m",
+          "explanation": "Correct. $-150 + 20 \\times 6 = -150 + 120 = -30$ m."
+        },
+        {
+          "text": "$+30$ m",
+          "explanation": "Incorrect. $120$ is less than $150$, so it remains below ground."
+        },
+        {
+          "text": "$-270$ m",
+          "explanation": "Incorrect. Ascending increases the height, not decreases it."
+        },
+        {
+          "text": "$-70$ m",
+          "explanation": "Incorrect. You used the descent speed ($4$) instead of ascent speed ($6$)."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$-30$ m",
+      "explanation": "Starting position $= -150$ m. Ascent in $20$ minutes $= 20 \\times 6 = +120$ m. Final position $= -150 + 120 = -30$ m."
     },
     {
       "id": "q9",
       "type": "mcq",
-      "category": "History - Education and Culture",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Which Pāla ruler founded the famous monastic university of **Vikramaśhilā**?",
-      "tag": "Vikramashila",
-      "hint": "Refer to Section: The Palas",
+      "category": "Operations with Integers",
+      "marks": 2,
+      "difficulty": "hard",
+      "question": "The elevator starts at $+18$ m, descends for $42$ minutes, stops, and then ascends until it reaches $-30$ m. For how many minutes did it ascend?",
+      "passageId": "p1",
+      "tag": "Multi-step Integer Operations",
+      "hint": "First find the lowest point reached, then divide the required upward distance by $+6$ m/min.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Gopala", "explanation": "Incorrect. Gopala was the first king who established the dynasty." },
-        { "text": "Dharmapāla", "explanation": "Correct. Dharmapāla founded Vikramaśhilā in the late 8th century." },
-        { "text": "King Bhoja", "explanation": "Incorrect. Bhoja was a Pratīhāra ruler." },
-        { "text": "Amoghavarsha I", "explanation": "Incorrect. Amoghavarsha was a Rashtrakūta ruler." }
+        {
+          "text": "$20$ minutes",
+          "explanation": "Correct. Lowest point $= 18 + 42(-4) = -150$ m. Upward distance to $-30$ m is $120$ m, taking $120 \\div 6 = 20$ minutes."
+        },
+        {
+          "text": "$25$ minutes",
+          "explanation": "Incorrect. Check the starting height of $+18$ m."
+        },
+        {
+          "text": "$30$ minutes",
+          "explanation": "Incorrect. $30 \\times 6 = 180$ m, which would take it to $+30$ m."
+        },
+        {
+          "text": "$18$ minutes",
+          "explanation": "Incorrect. $18 \\times 6 = 108$ m, which only reaches $-42$ m."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Dharmapāla",
-      "explanation": "Pāla king **Dharmapāla** founded the monastery and centre of learning at **Vikramaśhilā**."
+      "correctIndex": 0,
+      "correctAnswer": "$20$ minutes",
+      "explanation": "After $42$ minutes of descent from $+18$ m, position $= 18 + 42 \\times (-4) = 18 - 168 = -150$ m. To reach $-30$ m, it must ascend by $(-30) - (-150) = 120$ m. Time taken $= 120 \\div 6 = 20$ minutes."
     },
     {
       "id": "q10",
-      "type": "short_answer",
-      "category": "History - Centres of Learning",
+      "type": "mcq",
+      "category": "Operations with Integers",
       "marks": 2,
       "difficulty": "medium",
-      "question": "What was the role of the **dvārapandita** at Vikramaśhilā University?",
-      "tag": "Vikramashila",
-      "hint": "Refer to Subheading: A university with scholars as 'gatekeepers'",
-      "correctAnswer": "The dvārapandita was a scholar gatekeeper who tested students before allowing them admission to any of the six colleges.",
-      "explanation": "Admission to Vikramaśhilā was highly selective; each college was guarded by a **dvārapandita** (scholar gatekeeper) who examined prospective students."
+      "question": "Evaluate the expression: $\\frac{280 \\times (-7)}{(-8) \\times (-35)}$",
+      "passageId": "",
+      "tag": "Division of Integers",
+      "hint": "Cancel common factors first and carefully determine the sign of numerator and denominator.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$-7$",
+          "explanation": "Correct. Numerator is $-1960$, denominator is $+280$, so $-1960 \\div 280 = -7$."
+        },
+        {
+          "text": "$7$",
+          "explanation": "Incorrect. The denominator is positive ($(-8)\\times(-35) = +280$), while the numerator is negative."
+        },
+        {
+          "text": "$-1$",
+          "explanation": "Incorrect. Check the division of $280 \\times 7$ by $280$."
+        },
+        {
+          "text": "$-49$",
+          "explanation": "Incorrect. $8 \\times 35 = 280$, which cancels the $280$ in the numerator."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$-7$",
+      "explanation": "Denominator: $(-8) \\times (-35) = +280$. Numerator: $280 \\times (-7)$. Therefore, $\\frac{280 \\times (-7)}{280} = -7$."
     },
     {
       "id": "q11",
       "type": "mcq",
-      "category": "History - Regional Powers",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Which celebrated 9th-century Gurjara-Pratīhāra king took the titles **Mihira** and **Ādi Varaha**?",
-      "tag": "Gurjara-Pratiharas",
-      "hint": "Refer to Section: The Gurjara-Pratīhāras",
+      "category": "Operations with Integers",
+      "marks": 2,
+      "difficulty": "hard",
+      "question": "In a competitive test, $+4$ marks are awarded for each correct answer and $-2$ marks for each incorrect answer. Anita answered all questions and scored $40$ marks, with $15$ correct answers. How many total questions were in the test?",
+      "passageId": "",
+      "tag": "Integer Applications",
+      "hint": "Calculate marks from correct answers, find marks lost, divide by $-2$ to get wrong answers, then add.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Nagabhața I", "explanation": "Incorrect. Nagabhața I founded the dynasty in the mid-8th century." },
-        { "text": "King Bhoja", "explanation": "Correct. King Bhoja was also known as Mihira and Ādi Varaha." },
-        { "text": "Lalitāditya", "explanation": "Incorrect. Lalitāditya was a ruler of Kashmir." },
-        { "text": "Dantidurga", "explanation": "Incorrect. Dantidurga was a Rashtrakūta ruler." }
+        {
+          "text": "$25$",
+          "explanation": "Correct. $15$ correct gives $+60$. To get $40$, she lost $20$ marks, meaning $10$ wrong answers. Total $= 15 + 10 = 25$."
+        },
+        {
+          "text": "$10$",
+          "explanation": "Incorrect. $10$ is the number of incorrect answers, not the total number of questions."
+        },
+        {
+          "text": "$20$",
+          "explanation": "Incorrect. Check the marks deducted per wrong answer ($-2$)."
+        },
+        {
+          "text": "$35$",
+          "explanation": "Incorrect. $20$ wrong answers would deduct $40$ marks, leaving $20$ marks."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "King Bhoja",
-      "explanation": "**King Bhoja** of the Gurjara-Pratīhāra dynasty was a devotee of Vishnu and adopted the titles 'Mihira' and 'Ādi Varaha'."
+      "correctIndex": 0,
+      "correctAnswer": "$25$",
+      "explanation": "Marks from $15$ correct answers $= 15 \\times 4 = 60$. Since her final score is $40$, marks from incorrect answers $= 40 - 60 = -20$. Number of incorrect answers $= (-20) \\div (-2) = 10$. Total questions $= 15 + 10 = 25$."
     },
     {
       "id": "q12",
-      "type": "fill_blank",
-      "category": "History - Regional Powers",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: The early capital of the Gurjara-Pratīhāras was ___, located in modern Rajasthan.",
-      "tag": "Gurjara-Pratiharas",
-      "hint": "Refer to Section: The Gurjara-Pratīhāras",
-      "blanks": ["Bhillamāla"],
-      "correctAnswer": "Bhillamāla",
-      "explanation": "The early capital of the Gurjara-Pratīhāras was **Bhillamāla** (modern Bhinmal in Rajasthan)."
+      "type": "mcq",
+      "category": "Operations with Integers",
+      "marks": 3,
+      "difficulty": "hard",
+      "question": "Using the numbers $3, -2, 5, 6$ each exactly once and the operations $+, -, \\times$ each exactly once (with brackets as necessary), what is the **maximum possible** value of the expression?",
+      "passageId": "",
+      "tag": "Maximizing Integer Expressions",
+      "hint": "To maximize, try to create a large positive product by subtracting a negative number inside brackets.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$63$",
+          "explanation": "Incorrect. Check $(6 - (-2)) \\times (5 + 3)$."
+        },
+        {
+          "text": "$64$",
+          "explanation": "Correct. $(6 - (-2)) \\times (5 + 3) = 8 \\times 8 = 64$, using $-$, $\\times$, and $+$ each exactly once."
+        },
+        {
+          "text": "$60$",
+          "explanation": "Incorrect. $6 \\times (5 + 3 - (-2)) = 60$, which is smaller than $64$."
+        },
+        {
+          "text": "$55$",
+          "explanation": "Incorrect. $(6 + 5) \\times (3 - (-2)) = 55$, which is smaller than $64$."
+        }
+      ],
+      "correctIndex": 1,
+      "correctAnswer": "$64$",
+      "explanation": "To maximize the product, we want two large factors. Using $-$, $\\times$, and $+$ each once: $(6 - (-2)) \\times (5 + 3) = (6 + 2) \\times 8 = 8 \\times 8 = 64$. Checking alternatives: $6 \\times (5 + 3 - (-2)) = 60$ and $(6 + 5) \\times (3 - (-2)) = 55$. Thus, $64$ is the maximum."
     },
     {
       "id": "q13",
       "type": "mcq",
-      "category": "History - Deccan Dynasties",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Who was the first independent ruler of the **Rashtrakūta** dynasty?",
-      "tag": "Rashtrakutas",
-      "hint": "Refer to Section: The Rashtrakūtas",
+      "category": "Operations with Integers",
+      "marks": 3,
+      "difficulty": "hard",
+      "question": "The pattern machine shown in the diagram applies the same two arithmetic operations to every row of three integers. Identify the hidden rule and find the missing output for the bottom row.",
+      "passageId": "",
+      "tag": "Pattern Recognition with Integers",
+      "hint": "Notice that $4 - 8 \\times (-3) = 4 + 24 = 28$. Test $a - (b \\times c)$ on all rows.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "A pattern machine table showing 5 rows of three integer inputs producing an output, with the final output marked as a question mark.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6.2, 5.2))\nframe = patches.FancyBboxPatch((0.2, 0.2), 7.6, 5.8, boxstyle='round,pad=0.15', lw=2, edgecolor='#2563EB', facecolor='#F8FAFC')\nax.add_patch(frame)\nax.text(4.0, 5.65, 'INTEGER PATTERN MACHINE', ha='center', va='center', fontsize=12, color='#2563EB', fontweight='bold')\n\nrows = [\n    ('$4$', '$8$', '$-3$', '$28$'),\n    ('$6$', '$9$', '$6$', '$-48$'),\n    ('$2$', '$3$', '$-2$', '$8$'),\n    ('$-9$', '$5$', '$-8$', '$31$'),\n    ('$-16$', '$-6$', '$-9$', '$?$')\n]\n\nfor idx, (a, b, c, out) in enumerate(rows):\n    y = 4.7 - idx * 0.98\n    for x, val in zip([1.0, 2.6, 4.2], [a, b, c]):\n        box = patches.Rectangle((x - 0.55, y - 0.32), 1.1, 0.64, lw=1.5, edgecolor='#0F172A', facecolor='#E2E8F0')\n        ax.add_patch(box)\n        ax.text(x, y, val, ha='center', va='center', fontsize=11, color='#0F172A', fontweight='bold')\n    for x_op in [1.8, 3.4]:\n        circ = patches.Circle((x_op, y), 0.18, lw=1.2, edgecolor='#94A3B8', facecolor='white', ls='--')\n        ax.add_patch(circ)\n    ax.annotate('', xy=(5.7, y), xytext=(4.9, y), arrowprops=dict(arrowstyle='->', color='#0F172A', lw=1.8))\n    fc = '#FEE2E2' if out == '$?$' else '#FEF08A'\n    ec = '#DC2626' if out == '$?$' else '#CA8A04'\n    obox = patches.FancyBboxPatch((5.85, y - 0.32), 1.4, 0.64, boxstyle='round,pad=0.05', lw=1.8, edgecolor=ec, facecolor=fc)\n    ax.add_patch(obox)\n    ax.text(6.55, y, out, ha='center', va='center', fontsize=12, color='#0F172A', fontweight='bold')\n\nax.set_xlim(-0.1, 8.1)\nax.set_ylim(-0.1, 6.3)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
       "options": [
-        { "text": "Krishna I", "explanation": "Incorrect. Krishna I carved the Kailashanātha temple." },
-        { "text": "Dantidurga", "explanation": "Correct. Dantidurga overthrew the Chalukyas in the mid-8th century." },
-        { "text": "Amoghavarsha I", "explanation": "Incorrect. Amoghavarsha ruled in the 9th century." },
-        { "text": "Pulakeśhin I", "explanation": "Incorrect. Pulakeśhin I founded the Chalukya dynasty." }
+        {
+          "text": "$-70$",
+          "explanation": "Correct. Using $a - b \\times c$: $(-16) - (-6) \\times (-9) = -16 - 54 = -70$."
+        },
+        {
+          "text": "$38$",
+          "explanation": "Incorrect. $(-6) \\times (-9) = +54$, and $-16 - 54 = -70$, not $-16 + 54$."
+        },
+        {
+          "text": "$70$",
+          "explanation": "Incorrect. Watch the negative signs in $-16 - 54$."
+        },
+        {
+          "text": "$-38$",
+          "explanation": "Incorrect. Re-verify the sign of $(-6) \\times (-9)$."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Dantidurga",
-      "explanation": "In the mid-8th century, **Dantidurga** established independent Rashtrakūta rule after overthrowing the Chalukyas."
+      "correctIndex": 0,
+      "correctAnswer": "$-70$",
+      "explanation": "Testing the rule $a - (b \\times c)$:\n- $4 - (8 \\times (-3)) = 4 - (-24) = 28$\n- $6 - (9 \\times 6) = 6 - 54 = -48$\n- $2 - (3 \\times (-2)) = 2 - (-6) = 8$\n- $-9 - (5 \\times (-8)) = -9 - (-40) = 31$\nApplying this to $(-16, -6, -9)$: $(-16) - ((-6) \\times (-9)) = -16 - 54 = -70$."
     },
     {
       "id": "q14",
-      "type": "short_answer",
-      "category": "History - Art and Architecture",
-      "marks": 2,
+      "type": "mcq",
+      "category": "Finding Common Ground",
+      "marks": 1,
       "difficulty": "medium",
-      "question": "Name the king who patronised the **Kailashanātha temple** at Ellora, and state its unique architectural feature.",
-      "tag": "Rock-cut Architecture",
-      "hint": "Refer to Section: The Rashtrakūtas",
-      "correctAnswer": "King Krishna I of the Rashtrakūta dynasty. It is the largest rock-cut temple in India, carved directly out of a single hillside as a gigantic sculpture.",
-      "explanation": "Rashtrakūta king **Krishna I** had the Kailashanātha temple excavated out of a hillside at Ellora; it is an entire monolithic rock sculpture rather than an assembled building."
+      "question": "Sameeksha wants to tile the rectangular floor shown ($16$ ft $\\times 12$ ft) using the largest possible square tiles of whole-number side length without cutting any tile. How many tiles will she need in total?",
+      "passageId": "",
+      "tag": "HCF Application",
+      "hint": "First find $\\text{HCF}(16, 12)$ for the tile side, then divide the room area by one tile's area.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "A rectangular room floor measuring 16 ft by 12 ft divided into a grid of square tiles.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6, 4.5))\nrect = patches.Rectangle((0, 0), 16, 12, linewidth=2.5, edgecolor='#2563EB', facecolor='#F1F5F9')\nax.add_patch(rect)\nfor x in [4, 8, 12]:\n    ax.plot([x, x], [0, 12], color='#94A3B8', linestyle='--', linewidth=1.2)\nfor y in [4, 8]:\n    ax.plot([0, 16], [y, y], color='#94A3B8', linestyle='--', linewidth=1.2)\nax.annotate('', xy=(0, 13), xytext=(16, 13), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.5))\nax.text(8, 13.5, '$16$ ft', ha='center', va='bottom', fontsize=12, color='#0F172A', fontweight='bold')\nax.annotate('', xy=(17, 0), xytext=(17, 12), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.5))\nax.text(17.5, 6, '$12$ ft', ha='left', va='center', fontsize=12, color='#0F172A', fontweight='bold')\nax.set_aspect('equal')\nax.set_xlim(-1.5, 20.5)\nax.set_ylim(-1.5, 15.5)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$12$",
+          "explanation": "Correct. Side of tile $= \\text{HCF}(16, 12) = 4$ ft. Number of tiles $= (16 \\div 4) \\times (12 \\div 4) = 4 \\times 3 = 12$."
+        },
+        {
+          "text": "$4$",
+          "explanation": "Incorrect. $4$ ft is the side length of each square tile, not the number of tiles."
+        },
+        {
+          "text": "$48$",
+          "explanation": "Incorrect. $48$ is the LCM of $12$ and $16$, not the number of tiles."
+        },
+        {
+          "text": "$16$",
+          "explanation": "Incorrect. Re-calculate $(16 \\times 12) \\div (4 \\times 4)$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$12$",
+      "explanation": "The largest square tile side is $\\text{HCF}(16, 12) = 4$ ft. Along the length, $16 \\div 4 = 4$ tiles fit; along the breadth, $12 \\div 4 = 3$ tiles fit. Total tiles $= 4 \\times 3 = 12$."
     },
     {
       "id": "q15",
-      "type": "fill_blank",
-      "category": "History - Deccan Dynasties",
+      "type": "mcq",
+      "category": "Finding Common Ground",
       "marks": 1,
       "difficulty": "medium",
-      "question": "Fill in the blank: Rashtrakūta emperor Amoghavarsha I took on the title ___ meaning 'peak of kings'.",
-      "tag": "Rashtrakutas",
-      "hint": "Refer to Section: The Rashtrakūtas (Page 72)",
-      "blanks": ["Nripatunga"],
-      "correctAnswer": "Nripatunga",
-      "explanation": "Amoghavarsha I was known as **Nripatunga**, which translates to 'peak of kings'."
+      "question": "Using the division ladder shown for $84$ and $180$, what are their HCF and LCM respectively?",
+      "passageId": "",
+      "tag": "Efficient Procedure for HCF & LCM",
+      "hint": "Multiply the left divisors for HCF; multiply the left divisors AND the bottom co-prime quotients for LCM.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "Division ladder for finding HCF and LCM of 84 and 180 with divisors 2, 2, 3 and final co-prime quotients 7 and 15.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5.2, 4.2))\n# Ladder lines\nrows = [('2', '84, 180'), ('2', '42, 90'), ('3', '21, 45'), ('', '7, 15')]\nfor i, (div, vals) in enumerate(rows):\n    y = 3.5 - i * 0.9\n    if div:\n        ax.text(1.2, y, f'${div}$', ha='center', va='center', fontsize=14, color='#DC2626', fontweight='bold')\n        ax.plot([1.8, 1.8], [y - 0.45, y + 0.45], color='#0F172A', lw=2)\n        ax.plot([1.8, 4.8], [y - 0.45, y - 0.45], color='#0F172A', lw=2)\n    color_v = '#2563EB' if i == 3 else '#0F172A'\n    ax.text(3.3, y, vals, ha='center', va='center', fontsize=14, color=color_v, fontweight='bold')\n\n# Brackets/annotations\nax.text(0.3, 2.6, 'Common\\nDivisors', ha='center', va='center', fontsize=9, color='#DC2626')\nax.text(3.3, 0.25, 'Co-prime quotients', ha='center', va='top', fontsize=9, color='#2563EB')\n\nax.set_xlim(-0.5, 5.3)\nax.set_ylim(-0.3, 4.3)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$\\text{HCF} = 12$, $\\text{LCM} = 1260$",
+          "explanation": "Correct. $\\text{HCF} = 2 \\times 2 \\times 3 = 12$; $\\text{LCM} = 12 \\times 7 \\times 15 = 1260$."
+        },
+        {
+          "text": "$\\text{HCF} = 12$, $\\text{LCM} = 840$",
+          "explanation": "Incorrect. $12 \\times 7 \\times 15 = 1260$, not $840$."
+        },
+        {
+          "text": "$\\text{HCF} = 6$, $\\text{LCM} = 1260$",
+          "explanation": "Incorrect. There are two $2$s and one $3$ on the left: $2 \\times 2 \\times 3 = 12$."
+        },
+        {
+          "text": "$\\text{HCF} = 21$, $\\text{LCM} = 180$",
+          "explanation": "Incorrect. $21$ does not divide $180$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$\\text{HCF} = 12$, $\\text{LCM} = 1260$",
+      "explanation": "The product of the common divisors on the left gives $\\text{HCF} = 2 \\times 2 \\times 3 = 12$. Multiplying this by the co-prime bottom row gives $\\text{LCM} = 12 \\times 7 \\times 15 = 1260$."
     },
     {
       "id": "q16",
       "type": "mcq",
-      "category": "Civics - Society and Religious Pluralism",
+      "category": "Finding Common Ground",
       "marks": 1,
       "difficulty": "medium",
-      "question": "Which 10th-century Arab traveller remarked that Muslims were deeply respected and protected in the Rashtrakūta kingdom?",
-      "tag": "Foreign Accounts",
-      "hint": "Refer to Box: Think About It (Page 72)",
+      "question": "What is the HCF of any two consecutive even numbers?",
+      "passageId": "",
+      "tag": "HCF Properties & Generalisation",
+      "hint": "Test pairs like $(2, 4)$, $(6, 8)$, $(14, 16)$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Al-Balādhuri", "explanation": "Incorrect. Al-Balādhuri wrote about the conquest of Sindh." },
-        { "text": "Sulaiman", "explanation": "Incorrect. Sulaiman commented on the Gurjara-Pratīhāra cavalry." },
-        { "text": "Al-Masūdī", "explanation": "Correct. Al-Masūdī observed mosques and full protection granted to Muslims by the Rashtrakūtas." },
-        { "text": "Faxian", "explanation": "Incorrect. Faxian visited India during the Gupta era." }
+        {
+          "text": "$2$",
+          "explanation": "Correct. Consecutive even numbers are $2k$ and $2k+2 = 2(k+1)$. Since $k$ and $k+1$ are co-prime, their HCF is $2$."
+        },
+        {
+          "text": "$1$",
+          "explanation": "Incorrect. Both numbers are even, so $2$ is always a common factor."
+        },
+        {
+          "text": "$4$",
+          "explanation": "Incorrect. For example, $\\text{HCF}(6, 8) = 2$, not $4$."
+        },
+        {
+          "text": "The smaller number",
+          "explanation": "Incorrect. For $(6, 8)$, $6$ does not divide $8$."
+        }
       ],
-      "correctIndex": 2,
-      "correctAnswer": "Al-Masūdī",
-      "explanation": "**Al-Masūdī**, an Arab historian and traveller from Baghdad, praised the Rashtrakūtas for their generous religious protection of Muslims."
+      "correctIndex": 0,
+      "correctAnswer": "$2$",
+      "explanation": "Any two consecutive even numbers can be written as $2k$ and $2(k+1)$. Because consecutive integers $k$ and $k+1$ have $\\text{HCF} = 1$, the HCF of $2k$ and $2(k+1)$ is always $2$."
     },
     {
       "id": "q17",
-      "type": "short_answer",
-      "category": "History - Historiography",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "Who authored the historical chronicle *Rājatarangiṇī*? Explain his distinct methodology as a historian.",
-      "tag": "Rajatarangini",
-      "hint": "Refer to Section: Kashmir and Box: Don't Miss Out",
-      "correctAnswer": "Kalhaņa authored the Rājatarangiṇī. His method involved examining 11 earlier works by former scholars and cross-checking them against inscriptions of temple consecrations, royal grants, and laudatory records, remaining unbiased like a judge free from love or hatred.",
-      "explanation": "**Kalhaņa** wrote *Rājatarangiṇī* in the 12th century. Rather than relying on unverified legends, he rigorously checked eleven earlier chronicles against royal grants, inscriptions, and coins while seeking an objective, moral assessment."
+      "type": "mcq",
+      "category": "Finding Common Ground",
+      "marks": 1,
+      "difficulty": "medium",
+      "question": "What is the HCF of $14 \\times 6$ and $14 \\times 9$?",
+      "passageId": "",
+      "tag": "HCF of Multiples",
+      "hint": "Factor out the common multiplier $14$, then find $\\text{HCF}(6, 9)$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$42$",
+          "explanation": "Correct. $\\text{HCF}(14 \\times 6, 14 \\times 9) = 14 \\times \\text{HCF}(6, 9) = 14 \\times 3 = 42$."
+        },
+        {
+          "text": "$14$",
+          "explanation": "Incorrect. $6$ and $9$ also share a common factor of $3$."
+        },
+        {
+          "text": "$28$",
+          "explanation": "Incorrect. $2$ is not a factor of $9$."
+        },
+        {
+          "text": "$252$",
+          "explanation": "Incorrect. $252$ is the LCM, not the HCF."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$42$",
+      "explanation": "Since $14 \\times 6 = 14 \\times 2 \\times 3$ and $14 \\times 9 = 14 \\times 3 \\times 3$, the common part is $14 \\times 3 = 42$."
     },
     {
       "id": "q18",
       "type": "mcq",
-      "category": "History - Regional Powers",
+      "category": "Finding Common Ground",
       "marks": 1,
       "difficulty": "medium",
-      "question": "Which 10th-century Kashmiri queen consolidated her authority through tactical alliances, built several towns, and restored temples?",
-      "tag": "Kashmir Dynasties",
-      "hint": "Refer to Section: Kashmir",
+      "question": "If two numbers are both doubled, what happens to their HCF?",
+      "passageId": "",
+      "tag": "Scaling Property of HCF",
+      "hint": "Doubling both numbers introduces one extra factor of $2$ in both prime factorisations.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Queen Diddā", "explanation": "Correct. Queen Diddā ruled Kashmir in the late 10th century." },
-        { "text": "Prabhāvatī Gupta", "explanation": "Incorrect. She was a Vākāțaka queen." },
-        { "text": "Tribhuvana Mahādevī I", "explanation": "Incorrect. She was a queen of the Bhauma-Kara dynasty of Odisha." },
-        { "text": "Andāl", "explanation": "Incorrect. Andāl was a female Ālvār saint." }
+        {
+          "text": "It doubles",
+          "explanation": "Correct. An extra common factor of $2$ is added to both numbers, doubling the HCF."
+        },
+        {
+          "text": "It remains the same",
+          "explanation": "Incorrect. The new common factor of $2$ increases the HCF."
+        },
+        {
+          "text": "It becomes four times",
+          "explanation": "Incorrect. Only one factor of $2$ is common to both, not $2 \\times 2$."
+        },
+        {
+          "text": "It becomes half",
+          "explanation": "Incorrect. Scaling up numbers cannot decrease their HCF."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Queen Diddā",
-      "explanation": "**Queen Diddā** ruled Kashmir firmly in the late 10th century, founding towns and building temples."
+      "correctAnswer": "It doubles",
+      "explanation": "Doubling both numbers $a$ and $b$ gives $2a$ and $2b$. Both prime factorisations gain one extra factor of $2$, so $\\text{HCF}(2a, 2b) = 2 \\times \\text{HCF}(a, b)$."
     },
     {
       "id": "q19",
-      "type": "fill_blank",
-      "category": "History - Philosophy and Culture",
+      "type": "mcq",
+      "category": "Finding Common Ground",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "Fill in the blank: The 8th-century philosopher Ādi Śhankarāchārya founded the school of philosophy called ___.",
-      "tag": "Advaita Vedanta",
-      "hint": "Refer to Box: Let's Explore (Page 74-75)",
-      "blanks": ["Advaita Vedānta"],
-      "correctAnswer": "Advaita Vedānta",
-      "explanation": "Ādi Śhankarāchārya taught **Advaita Vedānta**, establishing that brahman is ultimate reality and the perceived world is māyā."
+      "difficulty": "hard",
+      "question": "Which of the following is true about $A = 5 \\times 7 \\times 11 \\times 11$ and $B = 5 \\times 7 \\times 7 \\times 11 \\times 2$?",
+      "passageId": "",
+      "tag": "Factors & Multiples via Prime Factorisation",
+      "hint": "Check if every prime factor of one appears with at least the same multiplicity in the other.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$A$ is neither a factor nor a multiple of $B$.",
+          "explanation": "Correct. $A$ has two $11$s (which $B$ lacks), and $B$ has a $2$ and two $7$s (which $A$ lacks)."
+        },
+        {
+          "text": "$A$ is a factor of $B$.",
+          "explanation": "Incorrect. $A$ has $11^{2}$, whereas $B$ only has $11^{1}$."
+        },
+        {
+          "text": "$A$ is a multiple of $B$.",
+          "explanation": "Incorrect. $B$ has $2$ and $7^{2}$, which are not contained in $A$."
+        },
+        {
+          "text": "$A$ and $B$ are co-prime.",
+          "explanation": "Incorrect. They share common prime factors $5, 7,$ and $11$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$A$ is neither a factor nor a multiple of $B$.",
+      "explanation": "For $A$ to be a factor of $B$, all prime factors of $A$ must be in $B$; however $A$ has $11^{2}$ while $B$ has only one $11$. For $A$ to be a multiple of $B$, all prime factors of $B$ must be in $A$; however $B$ has $2$ and $7^{2}$ which $A$ lacks. Hence $A$ is neither."
     },
     {
       "id": "q20",
       "type": "mcq",
-      "category": "Geography - Historical Geography",
+      "category": "Finding Common Ground",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Where was the capital of the early Chalukyas, famous for rock-cut cave temples, located?",
-      "tag": "Chalukyas of Badami",
-      "hint": "Refer to Section: The Chalukyas",
+      "difficulty": "medium",
+      "question": "In the Science Exhibition case study, what is the maximum number of kits that can be packed into each display box?",
+      "passageId": "p2",
+      "tag": "HCF of Three Numbers",
+      "hint": "Find $\\text{HCF}(144, 180, 216)$ using prime factorisation.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Vātāpi (Badami)", "explanation": "Correct. Vātāpi was the prominent capital of the Chalukyas." },
-        { "text": "Kanchipuram", "explanation": "Incorrect. Kanchipuram was the Pallava capital." },
-        { "text": "Tanjāvūr", "explanation": "Incorrect. Tanjāvūr was the Chola capital." },
-        { "text": "Ujjayinī", "explanation": "Incorrect. Ujjayinī was linked with the Pratīhāras and Malwa." }
+        {
+          "text": "$36$",
+          "explanation": "Correct. $144 = 2^{4} \\times 3^{2}$, $180 = 2^{2} \\times 3^{2} \\times 5$, $216 = 2^{3} \\times 3^{3}$. $\\text{HCF} = 2^{2} \\times 3^{2} = 36$."
+        },
+        {
+          "text": "$18$",
+          "explanation": "Incorrect. $18$ is a common factor, but not the highest."
+        },
+        {
+          "text": "$72$",
+          "explanation": "Incorrect. $72$ does not divide $180$."
+        },
+        {
+          "text": "$12$",
+          "explanation": "Incorrect. $12$ is a common factor, but $36$ is larger."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Vātāpi (Badami)",
-      "explanation": "The early Chalukya capital was **Vātāpi** (present-day Badami in Karnataka)."
+      "correctAnswer": "$36$",
+      "explanation": "Prime factorisations: $144 = 2^{4} \\times 3^{2}$, $180 = 2^{2} \\times 3^{2} \\times 5$, $216 = 2^{3} \\times 3^{3}$. Taking minimum powers of common primes $2$ and $3$: $\\text{HCF} = 2^{2} \\times 3^{2} = 4 \\times 9 = 36$."
     },
     {
       "id": "q21",
-      "type": "short_answer",
-      "category": "History - Epigraphy",
-      "marks": 2,
+      "type": "mcq",
+      "category": "Finding Common Ground",
+      "marks": 1,
       "difficulty": "medium",
-      "question": "Where is the **Meguti temple inscription** located, and who composed it?",
-      "tag": "Inscriptions",
-      "hint": "Refer to Section: The Chalukyas",
-      "correctAnswer": "It is located on the east wall of the Jain temple atop Meguti Hill in Aihole (Āryapura). It was composed by the court poet Ravikīrti.",
-      "explanation": "The Meguti temple inscription at **Aihole** was composed in classical Sanskrit by court poet **Ravikīrti** to celebrate the accomplishments of King Pulakeśhin II."
+      "question": "In the Science Exhibition case study, at what time will all three announcement bells ring together next?",
+      "passageId": "p2",
+      "tag": "LCM of Three Numbers",
+      "hint": "Find $\\text{LCM}(12, 15, 20)$ in minutes and add to $9:00$ AM.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$10:00$ AM",
+          "explanation": "Correct. $\\text{LCM}(12, 15, 20) = 60$ minutes $= 1$ hour, so $9:00$ AM $+ 1$ hr $= 10:00$ AM."
+        },
+        {
+          "text": "$9:30$ AM",
+          "explanation": "Incorrect. $30$ is not a multiple of $12$ or $20$."
+        },
+        {
+          "text": "$9:45$ AM",
+          "explanation": "Incorrect. $45$ is not a multiple of $12$ or $20$."
+        },
+        {
+          "text": "$11:00$ AM",
+          "explanation": "Incorrect. $120$ minutes is a common multiple, not the lowest."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$10:00$ AM",
+      "explanation": "$12 = 2^{2} \\times 3$, $15 = 3 \\times 5$, $20 = 2^{2} \\times 5$. $\\text{LCM} = 2^{2} \\times 3 \\times 5 = 60$ minutes $= 1$ hour. Starting at $9:00$ AM, they ring together next at $10:00$ AM."
     },
     {
       "id": "q22",
       "type": "mcq",
-      "category": "History - Deccan Dynasties",
-      "marks": 1,
+      "category": "Finding Common Ground",
+      "marks": 2,
       "difficulty": "medium",
-      "question": "From which city did the **Eastern Chalukyas** establish their independent rule?",
-      "tag": "Eastern Chalukyas",
-      "hint": "Refer to Section: The Chalukyas (Page 77)",
+      "question": "How many total display boxes are required to pack all $144$ physics, $180$ chemistry, and $216$ biology kits using the maximum box size?",
+      "passageId": "p2",
+      "tag": "HCF Application",
+      "hint": "Divide each subject's kit count by $\\text{HCF} = 36$ and sum the results.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Kalyāņi", "explanation": "Incorrect. Kalyāņi was the capital of the Western Chalukyas." },
-        { "text": "Vengi", "explanation": "Correct. Eastern Chalukyas ruled from Vengi in present-day Andhra Pradesh." },
-        { "text": "Madurai", "explanation": "Incorrect. Madurai was the Pandya capital." },
-        { "text": "Thane", "explanation": "Incorrect. Thane is located on India's west coast." }
+        {
+          "text": "$15$",
+          "explanation": "Correct. $(144 \\div 36) + (180 \\div 36) + (216 \\div 36) = 4 + 5 + 6 = 15$ boxes."
+        },
+        {
+          "text": "$36$",
+          "explanation": "Incorrect. $36$ is the number of kits per box, not the number of boxes."
+        },
+        {
+          "text": "$12$",
+          "explanation": "Incorrect. Re-add $4 + 5 + 6$."
+        },
+        {
+          "text": "$18$",
+          "explanation": "Incorrect. Check $144 \\div 36 = 4$, $180 \\div 36 = 5$, $216 \\div 36 = 6$."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Vengi",
-      "explanation": "The **Eastern Chalukyas** held power in the eastern Deccan and ruled from **Vengi**."
+      "correctIndex": 0,
+      "correctAnswer": "$15$",
+      "explanation": "With $36$ kits per box: Physics needs $144 \\div 36 = 4$ boxes, Chemistry needs $180 \\div 36 = 5$ boxes, and Biology needs $216 \\div 36 = 6$ boxes. Total boxes $= 4 + 5 + 6 = 15$."
     },
     {
       "id": "q23",
-      "type": "fill_blank",
-      "category": "History - South Indian Dynasties",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: The Pallava ruler Narasimhavarman I held the title ___, meaning 'wrestler' or 'warrior'.",
-      "tag": "Pallavas",
-      "hint": "Refer to Section: The Pallavas",
-      "blanks": ["Mamalla"],
-      "correctAnswer": "Mamalla",
-      "explanation": "Narasimhavarman I was known as **Mamalla**, after whom the port town Mamallapuram was named."
+      "type": "mcq",
+      "category": "Finding Common Ground",
+      "marks": 2,
+      "difficulty": "medium",
+      "question": "In the two repeating rows of coloured stars shown above, Row 1 repeats its $6$-colour cycle and Row 2 repeats its $4$-colour cycle. Both rows have a **blue star** at position $4$. At which position will the blue stars align next?",
+      "passageId": "",
+      "tag": "LCM in Repeating Patterns",
+      "hint": "Add $\\text{LCM}(6, 4)$ to the current meeting position $4$.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "Two horizontal rows of repeating coloured stars: Row 1 repeats every 6 positions with Blue at positions 4, 10; Row 2 repeats every 4 positions with Blue at positions 4, 8, 12.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(8.2, 2.8))\nrow1_colors = ['#EAB308', '#16A34A', '#EA580C', '#2563EB', '#A855F7', '#64748B'] * 2\nrow2_colors = ['#16A34A', '#EA580C', '#EAB308', '#2563EB'] * 3\n\nfor i in range(12):\n    x = i + 1\n    ax.plot(x, 1.5, marker='*', markersize=22, color=row1_colors[i], markeredgecolor='#0F172A', markeredgewidth=0.8)\n    ax.plot(x, 0.5, marker='*', markersize=22, color=row2_colors[i], markeredgecolor='#0F172A', markeredgewidth=0.8)\n    ax.text(x, -0.1, f'${x}$', ha='center', va='top', fontsize=10, color='#0F172A')\n\n# Highlight position 4 alignment\nrect = patches.Rectangle((3.55, 0.1), 0.9, 1.8, lw=1.8, edgecolor='#2563EB', facecolor='none', ls='--')\nax.add_patch(rect)\nax.text(0.2, 1.5, 'Row 1', ha='right', va='center', fontsize=10, color='#0F172A', fontweight='bold')\nax.text(0.2, 0.5, 'Row 2', ha='right', va='center', fontsize=10, color='#0F172A', fontweight='bold')\nax.text(12.6, 1.0, '...', ha='left', va='center', fontsize=16, color='#0F172A', fontweight='bold')\n\nax.set_xlim(-0.8, 13.3)\nax.set_ylim(-0.6, 2.2)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "Position $16$",
+          "explanation": "Correct. $\\text{LCM}(6, 4) = 12$. Next alignment is at $4 + 12 = 16$."
+        },
+        {
+          "text": "Position $12$",
+          "explanation": "Incorrect. $12$ is the interval ($\\text{LCM}$), not the position; Row 1 has grey at position $12$."
+        },
+        {
+          "text": "Position $24$",
+          "explanation": "Incorrect. $24$ is not a blue star position in Row 1 ($4, 10, 16, 22, \\dots$)."
+        },
+        {
+          "text": "Position $28$",
+          "explanation": "Incorrect. Position $28$ is the alignment *after* position $16$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "Position $16$",
+      "explanation": "In Row 1, blue stars appear every $6$ positions: $4, 10, 16, 22, \\dots$. In Row 2, blue stars appear every $4$ positions: $4, 8, 12, 16, \\dots$. Since $\\text{LCM}(6, 4) = 12$, they next meet at position $4 + 12 = 16$."
     },
     {
       "id": "q24",
-      "type": "short_answer",
-      "category": "History - Military Campaigns",
+      "type": "mcq",
+      "category": "Finding Common Ground",
       "marks": 2,
-      "difficulty": "medium",
-      "question": "Which natural geographical landmark was accepted as an unwritten boundary between the **Pallavas** and **Chalukyas**?",
-      "tag": "Pallava-Chalukya Conflict",
-      "hint": "Refer to Section: The Pallavas",
-      "correctAnswer": "The Tungabhadra River served as the unwritten boundary after Narasimhavarman I retreated from Badami.",
-      "explanation": "Following clashes between Narasimhavarman I and Pulakeśhin II, the **Tungabhadra River** came to act as an unwritten boundary between the two kingdoms."
+      "difficulty": "hard",
+      "question": "The rectangular box shown has dimensions $36$ cm $\\times 18$ cm $\\times 12$ cm. Which of the following sets contains **only** cube side lengths that can pack this box completely without leaving any gaps?",
+      "passageId": "",
+      "tag": "Common Factors of Three Numbers",
+      "hint": "A cube of side $s$ fits exactly only if $s$ is a common factor of $12, 18,$ and $36$ (i.e., a factor of their HCF).",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "A 3D rectangular box with length 36 cm, width 18 cm, and height 12 cm.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6.2, 4.2))\n# Front face: (0,0) to (6,2)\nfront = patches.Polygon([[0,0],[6,0],[6,2],[0,2]], closed=True, lw=2, edgecolor='#2563EB', facecolor='#EFF6FF')\ntop = patches.Polygon([[0,2],[6,2],[8,3.2],[2,3.2]], closed=True, lw=2, edgecolor='#2563EB', facecolor='#DBEAFE')\nside = patches.Polygon([[6,0],[8,1.2],[8,3.2],[6,2]], closed=True, lw=2, edgecolor='#2563EB', facecolor='#BFDBFE')\nax.add_patch(front)\nax.add_patch(top)\nax.add_patch(side)\n\n# Hidden edges\nax.plot([0, 2], [0, 1.2], color='#94A3B8', ls='--', lw=1.2)\nax.plot([2, 8], [1.2, 1.2], color='#94A3B8', ls='--', lw=1.2)\nax.plot([2, 2], [1.2, 3.2], color='#94A3B8', ls='--', lw=1.2)\n\n# Labels\nax.text(3.0, -0.35, '$36$ cm', ha='center', va='top', fontsize=12, color='#0F172A', fontweight='bold')\nax.text(7.35, 0.35, '$18$ cm', ha='left', va='top', fontsize=12, color='#0F172A', fontweight='bold')\nax.text(-0.25, 1.0, '$12$ cm', ha='right', va='center', fontsize=12, color='#0F172A', fontweight='bold')\n\nax.set_aspect('equal')\nax.set_xlim(-1.8, 9.5)\nax.set_ylim(-1.0, 3.8)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$2$ cm, $3$ cm, $6$ cm",
+          "explanation": "Correct. $\\text{HCF}(12, 18, 36) = 6$, and its factors are $1, 2, 3, 6$."
+        },
+        {
+          "text": "$3$ cm, $4$ cm, $6$ cm",
+          "explanation": "Incorrect. $4$ does not divide $18$."
+        },
+        {
+          "text": "$2$ cm, $6$ cm, $9$ cm",
+          "explanation": "Incorrect. $9$ does not divide $12$."
+        },
+        {
+          "text": "$4$ cm, $6$ cm, $12$ cm",
+          "explanation": "Incorrect. Neither $4$ nor $12$ divides $18$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$2$ cm, $3$ cm, $6$ cm",
+      "explanation": "For cubes to pack the box with no gaps, their side length must divide $12, 18,$ and $36$. Since $\\text{HCF}(12, 18, 36) = 6$, the valid cube side lengths are the factors of $6$: $1, 2, 3,$ and $6$ cm."
     },
     {
       "id": "q25",
       "type": "mcq",
-      "category": "Economics - Maritime Trade",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Which famous Pallava port city served as an international maritime trading hub where Roman, Chinese, and Persian coins were excavated?",
-      "tag": "Trade Hubs",
-      "hint": "Refer to Section: The Pallavas",
+      "category": "Finding Common Ground",
+      "marks": 3,
+      "difficulty": "hard",
+      "question": "Find the smallest positive integer that is divisible by $3, 4, 5,$ and $7$, and leaves a remainder of $10$ when divided by $11$.",
+      "passageId": "",
+      "tag": "LCM with Remainder Condition",
+      "hint": "First find $\\text{LCM}(3, 4, 5, 7) = 420$, then test multiples $420k$ for remainder $10$ when divided by $11$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Debal", "explanation": "Incorrect. Debal was an ancient port in Sindh." },
-        { "text": "Mamallapuram", "explanation": "Correct. Mamallapuram was a flourishing Pallava port that traded with Southeast Asia and beyond." },
-        { "text": "Bharuch", "explanation": "Incorrect. Bharuch is on the western coast of Gujarat." },
-        { "text": "Korkai", "explanation": "Incorrect. Korkai was a Pandya port." }
+        {
+          "text": "$2100$",
+          "explanation": "Correct. $420 \\div 11$ leaves remainder $2$. We need $2k \\equiv 10 \\pmod{11} \\Rightarrow k = 5$, giving $420 \\times 5 = 2100$."
+        },
+        {
+          "text": "$420$",
+          "explanation": "Incorrect. $420 = 11 \\times 38 + 2$, which leaves remainder $2$, not $10$."
+        },
+        {
+          "text": "$840$",
+          "explanation": "Incorrect. $840 = 11 \\times 76 + 4$, which leaves remainder $4$, not $10$."
+        },
+        {
+          "text": "$1680$",
+          "explanation": "Incorrect. $1680 = 11 \\times 152 + 8$, which leaves remainder $8$, not $10$."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Mamallapuram",
-      "explanation": "**Mamallapuram** served as the prime Pallava port for foreign maritime trade, yielding coins from China, Persia, and Rome."
+      "correctIndex": 0,
+      "correctAnswer": "$2100$",
+      "explanation": "First, $\\text{LCM}(3, 4, 5, 7) = 3 \\times 4 \\times 5 \\times 7 = 420$. Any number divisible by $3, 4, 5,$ and $7$ is of the form $420k$. Dividing $420$ by $11$ gives $420 = 11 \\times 38 + 2$. Thus, $420k$ leaves remainder $2k$ when divided by $11$. For $2k = 10$, we get $k = 5$. The smallest such number is $420 \\times 5 = 2100$."
     },
     {
       "id": "q26",
-      "type": "fill_blank",
-      "category": "History - South Indian Dynasties",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Fill in the blank: The Pallava kingdom was brought to an end in the late 9th century by the Chola king ___.",
-      "tag": "Cholas",
-      "hint": "Refer to Section: The Pallavas (Page 79)",
-      "blanks": ["Aditya I"],
-      "correctAnswer": "Aditya I",
-      "explanation": "Chola ruler **Aditya I** overthrew the Pallavas towards the end of the 9th century."
+      "type": "mcq",
+      "category": "Finding Common Ground",
+      "marks": 3,
+      "difficulty": "hard",
+      "question": "Find the HCF and LCM of $X = 3 \\times 3 \\times 5 \\times 7 \\times 7$ and $Y = 12 \\times 7 \\times 11$ in prime factorised form.",
+      "passageId": "",
+      "tag": "Prime Factorisation for HCF & LCM",
+      "hint": "First fully prime factorise $12 = 2^{2} \\times 3$ before comparing powers.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$\\text{HCF} = 3 \\times 7$, $\\text{LCM} = 2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
+          "explanation": "Correct. $X = 3^{2} \\times 5 \\times 7^{2}$ and $Y = 2^{2} \\times 3 \\times 7 \\times 11$. Min powers give $3 \\times 7$; max powers give $2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$."
+        },
+        {
+          "text": "$\\text{HCF} = 7$, $\\text{LCM} = 12 \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
+          "explanation": "Incorrect. $12$ is composite ($2^{2} \\times 3$), so $3$ is also a common prime factor."
+        },
+        {
+          "text": "$\\text{HCF} = 3^{2} \\times 7^{2}$, $\\text{LCM} = 2^{2} \\times 3 \\times 5 \\times 7 \\times 11$",
+          "explanation": "Incorrect. You swapped minimum and maximum powers for $3$ and $7$."
+        },
+        {
+          "text": "$\\text{HCF} = 3 \\times 7$, $\\text{LCM} = 2 \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
+          "explanation": "Incorrect. $12$ contains $2^{2}$, not just $2$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$\\text{HCF} = 3 \\times 7$, $\\text{LCM} = 2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
+      "explanation": "Write both in complete prime factorisation: $X = 3^{2} \\times 5 \\times 7^{2}$ and $Y = 2^{2} \\times 3 \\times 7 \\times 11$.\n- $\\text{HCF}$ (minimum powers of common primes): $3^{1} \\times 7^{1} = 3 \\times 7$.\n- $\\text{LCM}$ (maximum powers of all primes): $2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$."
     },
     {
       "id": "q27",
-      "type": "short_answer",
-      "category": "History - South Indian Dynasties",
-      "marks": 2,
+      "type": "mcq",
+      "category": "Finding the Unknown",
+      "marks": 1,
       "difficulty": "medium",
-      "question": "State the ancient capital of the **Pandyas** and name one of their prominent seaports.",
-      "tag": "Pandyas",
-      "hint": "Refer to Section: Further South",
-      "correctAnswer": "Their capital was Madurai, and an important seaport was Korkai.",
-      "explanation": "The Pandyas ruled from **Madurai** and conducted active overseas trade through ports such as **Korkai**."
+      "question": "The weighing scale shown is perfectly balanced. All sacks have the same unknown weight $x$ kg. What is the weight of one sack?",
+      "passageId": "",
+      "tag": "Balance Scale Equations",
+      "hint": "Form the equation $5x = 2x + 21$ by removing $2$ sacks from both pans.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "A balanced weighing scale with 5 identical sacks (each x kg) on the left pan, and 2 identical sacks plus 21 kg of weights on the right pan.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(7, 4.2))\n# Fulcrum & beam\nfulc = patches.Polygon([[3.0, 0], [4.0, 0], [3.5, 0.9]], closed=True, lw=2, edgecolor='#0F172A', facecolor='#CBD5E1')\nax.add_patch(fulc)\nax.text(3.5, 0.3, '$=$', ha='center', va='center', fontsize=14, color='#0F172A', fontweight='bold')\nax.plot([1.0, 6.0], [0.9, 0.9], color='#0F172A', lw=3)\n# Pans\nax.plot([0.2, 2.3], [1.4, 1.4], color='#0F172A', lw=3)\nax.plot([1.25, 1.25], [0.9, 1.4], color='#0F172A', lw=2)\nax.plot([4.7, 6.8], [1.4, 1.4], color='#0F172A', lw=3)\nax.plot([5.75, 5.75], [0.9, 1.4], color='#0F172A', lw=2)\n\n# Left pan: 5 sacks\nfor i, (sx, sy) in enumerate([(0.5, 1.45), (1.05, 1.45), (1.6, 1.45), (0.75, 2.1), (1.35, 2.1)]):\n    sack = patches.FancyBboxPatch((sx, sy), 0.45, 0.55, boxstyle='round,pad=0.04', lw=1.5, edgecolor='#92400E', facecolor='#FDE68A')\n    ax.add_patch(sack)\n    ax.text(sx + 0.225, sy + 0.275, '$x$', ha='center', va='center', fontsize=10, color='#0F172A', fontweight='bold')\n\n# Right pan: 2 sacks + 10kg + 10kg + 1kg\nfor sx in [4.8, 5.35]:\n    sack = patches.FancyBboxPatch((sx, 1.45), 0.45, 0.55, boxstyle='round,pad=0.04', lw=1.5, edgecolor='#92400E', facecolor='#FDE68A')\n    ax.add_patch(sack)\n    ax.text(sx + 0.225, 1.725, '$x$', ha='center', va='center', fontsize=10, color='#0F172A', fontweight='bold')\n\nw1 = patches.Rectangle((5.9, 1.45), 0.42, 0.5, lw=1.5, edgecolor='#DC2626', facecolor='#FECACA')\nw2 = patches.Rectangle((6.36, 1.45), 0.42, 0.5, lw=1.5, edgecolor='#DC2626', facecolor='#FECACA')\nw3 = patches.Rectangle((6.13, 1.98), 0.42, 0.38, lw=1.5, edgecolor='#16A34A', facecolor='#BBF7D0')\nfor w in [w1, w2, w3]:\n    ax.add_patch(w)\nax.text(6.11, 1.7, '$10$', ha='center', va='center', fontsize=9, color='#0F172A', fontweight='bold')\nax.text(6.57, 1.7, '$10$', ha='center', va='center', fontsize=9, color='#0F172A', fontweight='bold')\nax.text(6.34, 2.17, '$1$', ha='center', va='center', fontsize=9, color='#0F172A', fontweight='bold')\n\nax.text(1.25, 3.0, '$5$ identical sacks', ha='center', va='bottom', fontsize=10, color='#0F172A')\nax.text(5.75, 3.0, '$2$ sacks + $21$ kg', ha='center', va='bottom', fontsize=10, color='#0F172A')\n\nax.set_xlim(-0.2, 7.2)\nax.set_ylim(-0.3, 3.6)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$7$ kg",
+          "explanation": "Correct. $5x = 2x + 21 \\Rightarrow 3x = 21 \\Rightarrow x = 7$ kg."
+        },
+        {
+          "text": "$3$ kg",
+          "explanation": "Incorrect. $3$ is the number of remaining sacks on the left, not the weight per sack."
+        },
+        {
+          "text": "$10.5$ kg",
+          "explanation": "Incorrect. You divided $21$ by $2$ instead of $3$."
+        },
+        {
+          "text": "$4.2$ kg",
+          "explanation": "Incorrect. You forgot to subtract $2x$ from $5x$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$7$ kg",
+      "explanation": "Equating both pans gives $5x = 2x + 10 + 10 + 1$, so $5x = 2x + 21$. Subtracting $2x$ from both sides gives $3x = 21 \\Rightarrow x = 7$ kg."
     },
     {
       "id": "q28",
       "type": "mcq",
-      "category": "History - South Indian Dynasties",
+      "category": "Finding the Unknown",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Who revived Chola power in the 9th century and made **Tanjāvūr** his capital?",
-      "tag": "Chola Dynasty",
-      "hint": "Refer to Section: Further South (Page 81)",
+      "difficulty": "medium",
+      "question": "Given $4k + 1 = 13$, what is the value of $-k - 2$?",
+      "passageId": "",
+      "tag": "Evaluating Algebraic Expressions",
+      "hint": "First solve for $k$, then substitute into $-k - 2$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Vijayālaya", "explanation": "Correct. Vijayālaya re-established Chola dominance with Tanjāvūr as his base." },
-        { "text": "Aditya I", "explanation": "Incorrect. Aditya I was Vijayālaya's successor who expanded the kingdom." },
-        { "text": "Mahendravarman I", "explanation": "Incorrect. He was a Pallava ruler." },
-        { "text": "Gopala", "explanation": "Incorrect. Gopala founded the Pāla dynasty." }
+        {
+          "text": "$-5$",
+          "explanation": "Correct. $4k = 12 \\Rightarrow k = 3$. Then $-k - 2 = -3 - 2 = -5$."
+        },
+        {
+          "text": "$1$",
+          "explanation": "Incorrect. $-3 - 2 = -5$, not $+1$."
+        },
+        {
+          "text": "$-1$",
+          "explanation": "Incorrect. Check the sign: $-3 - 2 = -5$."
+        },
+        {
+          "text": "$5$",
+          "explanation": "Incorrect. Both terms are negative."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Vijayālaya",
-      "explanation": "**Vijayālaya** revived Chola authority in the 9th century, founding his capital at Tanjāvūr."
+      "correctAnswer": "$-5$",
+      "explanation": "From $4k + 1 = 13$, we get $4k = 12 \\Rightarrow k = 3$. Substituting $k = 3$ into $-k - 2$ gives $-3 - 2 = -5$."
     },
     {
       "id": "q29",
-      "type": "short_answer",
-      "category": "Economics - Agricultural Prosperity",
-      "marks": 2,
+      "type": "mcq",
+      "category": "Finding the Unknown",
+      "marks": 1,
       "difficulty": "medium",
-      "question": "Which river basin formed the heartland of the Chola empire and why was it so economically fertile?",
-      "tag": "Chola Heartland",
-      "hint": "Refer to Section: Further South (Page 81)",
-      "correctAnswer": "The Kaveri river delta. It provided fertile alluvial land supported by efficient irrigation systems, ensuring high agricultural yields.",
-      "explanation": "The **Kaveri delta** was the prosperous agricultural core of the Chola state, bolstered by well-maintained irrigation canals and tanks."
+      "question": "What is the solution to the equation $3 - 7s = 7 - 3s$?",
+      "passageId": "",
+      "tag": "Solving Linear Equations",
+      "hint": "Move variable terms to one side and constants to the other.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$s = -1$",
+          "explanation": "Correct. $3 - 7 = 7s - 3s \\Rightarrow -4 = 4s \\Rightarrow s = -1$."
+        },
+        {
+          "text": "$s = 1$",
+          "explanation": "Incorrect. Check LHS $= 3 - 7(1) = -4$, RHS $= 7 - 3(1) = 4$."
+        },
+        {
+          "text": "$s = 0$",
+          "explanation": "Incorrect. At $s = 0$, $3 \\neq 7$."
+        },
+        {
+          "text": "$s = -\\frac{2}{5}$",
+          "explanation": "Incorrect. You added $7s$ and $3s$ instead of subtracting."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$s = -1$",
+      "explanation": "Adding $7s$ to both sides: $3 = 7 + 4s$. Subtracting $7$: $-4 = 4s$. Dividing by $4$: $s = -1$."
     },
     {
       "id": "q30",
       "type": "mcq",
-      "category": "Civics - Feudal Administration",
+      "category": "Finding the Unknown",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "What term was used for subordinate tributary rulers who commanded armies and governed territories on behalf of monarchs?",
-      "tag": "Administration",
-      "hint": "Refer to Section: Polity and administration",
+      "difficulty": "hard",
+      "question": "Given $28p - 36 = 98$, what is the value of $14p - 19$ without solving for $p$?",
+      "passageId": "",
+      "tag": "Equation Manipulation",
+      "hint": "Divide the entire equation by $2$ to get $14p - 18 = 49$, then subtract $1$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Sāmantas", "explanation": "Correct. Sāmantas were subordinate vassals managing regional administration." },
-        { "text": "Mandalas", "explanation": "Incorrect. Mandalas were administrative districts." },
-        { "text": "Bhuktis", "explanation": "Incorrect. Bhuktis were provincial units." },
-        { "text": "Dvārapanditas", "explanation": "Incorrect. They were academic gatekeepers." }
+        {
+          "text": "$48$",
+          "explanation": "Correct. Dividing by $2$ gives $14p - 18 = 49$. Subtracting $1$ from both sides gives $14p - 19 = 48$."
+        },
+        {
+          "text": "$49$",
+          "explanation": "Incorrect. $49$ is the value of $14p - 18$, not $14p - 19$."
+        },
+        {
+          "text": "$50$",
+          "explanation": "Incorrect. You added $1$ instead of subtracting $1$."
+        },
+        {
+          "text": "$96$",
+          "explanation": "Incorrect. $96$ is the value of $28p - 38$."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Sāmantas",
-      "explanation": "**Sāmantas** were regional subordinate chiefs who supplied soldiers and administered areas under royal sovereignty."
+      "correctAnswer": "$48$",
+      "explanation": "Divide $28p - 36 = 98$ by $2$: $14p - 18 = 49$. Now subtract $1$ from both sides: $14p - 19 = 49 - 1 = 48$."
     },
     {
       "id": "q31",
-      "type": "fill_blank",
-      "category": "Civics - Administration Hierarchy",
+      "type": "mcq",
+      "category": "Finding the Unknown",
       "marks": 1,
       "difficulty": "medium",
-      "question": "Fill in the blank: In directly controlled imperial administration, districts were termed ___.",
-      "tag": "Administration",
-      "hint": "Refer to Section: Polity and administration",
-      "blanks": ["mandalas"],
-      "correctAnswer": "mandalas",
-      "explanation": "Directly administered lands were organised into provinces (*bhuktis* or *rāşhtras*), districts (*mandalas*), and villages."
+      "question": "Using Brahmagupta's formula $x = \\frac{D - B}{A - C}$ for $Ax + B = Cx + D$, what is the solution to $2x + 3 = 4x + 5$?",
+      "passageId": "",
+      "tag": "Brahmagupta's Formula",
+      "hint": "Identify $A=2, B=3, C=4, D=5$ and substitute.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$x = -1$",
+          "explanation": "Correct. $x = \\frac{5 - 3}{2 - 4} = \\frac{2}{-2} = -1$."
+        },
+        {
+          "text": "$x = 1$",
+          "explanation": "Incorrect. $2 - 4 = -2$, not $+2$."
+        },
+        {
+          "text": "$x = -4$",
+          "explanation": "Incorrect. $5 - 3 = 2$, not $8$."
+        },
+        {
+          "text": "$x = 4$",
+          "explanation": "Incorrect. Check the signs in numerator and denominator."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$x = -1$",
+      "explanation": "Here $A = 2, B = 3, C = 4, D = 5$. By Brahmagupta's formula, $x = \\frac{D - B}{A - C} = \\frac{5 - 3}{2 - 4} = \\frac{2}{-2} = -1$."
     },
     {
       "id": "q32",
-      "type": "short_answer",
-      "category": "Civics - Democratic Traditions",
-      "marks": 3,
+      "type": "mcq",
+      "category": "Finding the Unknown",
+      "marks": 1,
       "difficulty": "hard",
-      "question": "What democratic feature of local governance is highlighted by the 10th-century Chola inscriptions at **Uttaramerur**?",
-      "tag": "Local Assemblies",
-      "hint": "Refer to Section: Polity and administration (Page 82)",
-      "correctAnswer": "The inscriptions describe the systematic selection procedures and qualifications for members of the local village assembly (sabhā), showing the continued legacy of grassroots democratic institutions.",
-      "explanation": "The **Uttaramerur** inscriptions explain the election and functioning of village committees (*sabhā*), demonstrating early democratic local autonomy."
+      "question": "Which of the following equations has **no solution**?",
+      "passageId": "",
+      "tag": "Equations with No Solution",
+      "hint": "An equation has no solution if variable terms cancel out leaving a false numerical statement.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$x + 4 = x + 5$",
+          "explanation": "Correct. Subtracting $x$ gives $4 = 5$, which is impossible."
+        },
+        {
+          "text": "$5s = 3s$",
+          "explanation": "Incorrect. This has the solution $s = 0$."
+        },
+        {
+          "text": "$2(x + 1) = 2x + 2$",
+          "explanation": "Incorrect. This is true for all values of $x$ (infinitely many solutions)."
+        },
+        {
+          "text": "$3x - 5 = 5 - 3x$",
+          "explanation": "Incorrect. This has the solution $x = \\frac{5}{3}$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$x + 4 = x + 5$",
+      "explanation": "In $x + 4 = x + 5$, subtracting $x$ from both sides yields $4 = 5$, which is false for every value of $x$. Hence, it has no solution."
     },
     {
       "id": "q33",
       "type": "mcq",
-      "category": "Economics - Land Systems",
+      "category": "Finding the Unknown",
       "marks": 1,
       "difficulty": "medium",
-      "question": "What was an economic and social outcome of the widespread expansion of royal **land grants** during this era?",
-      "tag": "Land Grants",
-      "hint": "Refer to Section: Trade, economy and urbanisation",
+      "question": "A student solved $4(4q + 2) = 50$ as follows:\nStep 1: $4(4q) = 50 - 2$\nStep 2: $16q = 48$\nStep 3: $q = 3$\nWhat is the mistake in Step 1?",
+      "passageId": "",
+      "tag": "Mind the Mistake",
+      "hint": "Check how the $2$ inside the bracket is affected by the multiplier $4$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Abolition of all intermediaries", "explanation": "Incorrect. The grants directly established an intermediary landholding class." },
-        { "text": "Emergence of non-cultivating landholders and expansion of cultivated tracts", "explanation": "Correct. Landholders often leased land to peasants and cleared uncultivated soils." },
-        { "text": "Disappearance of irrigation works", "explanation": "Incorrect. Irrigation works substantially expanded." },
-        { "text": "Total collapse of cash crop farming", "explanation": "Incorrect. Cultivation of cash crops grew." }
+        {
+          "text": "The $2$ inside the bracket is multiplied by $4$ (giving $8$), so $8$ should be subtracted from $50$, not $2$.",
+          "explanation": "Correct. Expanding gives $16q + 8 = 50 \\Rightarrow 16q = 42$."
+        },
+        {
+          "text": "$4 \\times 4q$ should be $8q$, not $16q$.",
+          "explanation": "Incorrect. $4 \\times 4 = 16$ is correct."
+        },
+        {
+          "text": "There is no mistake; $q = 3$ is correct.",
+          "explanation": "Incorrect. Substituting $q = 3$ gives $4(14) = 56 \\neq 50$."
+        },
+        {
+          "text": "$2$ should be added to $50$, not subtracted.",
+          "explanation": "Incorrect. Moving a positive term to the other side requires subtraction."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Emergence of non-cultivating landholders and expansion of cultivated tracts",
-      "explanation": "Royal grants created a new stratum of landholders who often relied on tenant farmers, while bringing new fallow lands under cultivation."
+      "correctIndex": 0,
+      "correctAnswer": "The $2$ inside the bracket is multiplied by $4$ (giving $8$), so $8$ should be subtracted from $50$, not $2$.",
+      "explanation": "Because $2$ is inside the parentheses multiplied by $4$, expanding the LHS gives $16q + 8 = 50$. Thus, $8$ must be subtracted from both sides, not $2$."
     },
     {
       "id": "q34",
-      "type": "short_answer",
-      "category": "History - Epigraphy and Culture",
-      "marks": 2,
+      "type": "mcq",
+      "category": "Finding the Unknown",
+      "marks": 1,
       "difficulty": "medium",
-      "question": "What event does the 7th-century **hero stone** at Eduthanur commemorate?",
-      "tag": "Hero Stone",
-      "hint": "Refer to Caption: Fig. 3.22 (Page 83)",
-      "correctAnswer": "It commemorates a local chief and his faithful dog who both fought bravely and lost their lives resisting cattle thieves.",
-      "explanation": "The **Eduthanur** hero stone honours a village chief and his faithful hound who died defending the community's livestock from cattle rustlers."
+      "question": "In the Savings & Subscription case study, after how many months will Aarav and Meera have the exact same amount of money?",
+      "passageId": "p3",
+      "tag": "Linear Equation Word Problems",
+      "hint": "Set $1200 + 350m = 2100 + 200m$ and solve for $m$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "$6$ months",
+          "explanation": "Correct. $150m = 900 \\Rightarrow m = 6$ months."
+        },
+        {
+          "text": "$5$ months",
+          "explanation": "Incorrect. After $5$ months, Aarav has ₹$2950$ and Meera has ₹$3100$."
+        },
+        {
+          "text": "$7$ months",
+          "explanation": "Incorrect. After $7$ months, Aarav has ₹$3650$ and Meera has ₹$3500$."
+        },
+        {
+          "text": "$9$ months",
+          "explanation": "Incorrect. Check $2100 - 1200 = 900$ divided by $350 - 200 = 150$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$6$ months",
+      "explanation": "Let $m$ be the number of months. $1200 + 350m = 2100 + 200m \\Rightarrow 150m = 900 \\Rightarrow m = 6$ months."
     },
     {
       "id": "q35",
-      "type": "fill_blank",
-      "category": "Economics - Trade Guilds",
+      "type": "mcq",
+      "category": "Finding the Unknown",
       "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: Commercial associations consisting of traders, artisans, and moneylenders were known as merchant ___.",
-      "tag": "Merchant Guilds",
-      "hint": "Refer to Box: Let's Remember (Page 84)",
-      "blanks": ["guilds"],
-      "correctAnswer": "guilds",
-      "explanation": "Merchant **guilds** regulated commerce, managed inland/coastal trade networks, and supported civic charities."
+      "difficulty": "medium",
+      "question": "In the club's matchstick pattern ($3n + 2$ sticks at step $n$), which step requires exactly $86$ matchsticks?",
+      "passageId": "p3",
+      "tag": "Pattern Equations",
+      "hint": "Solve $3n + 2 = 86$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
+      "options": [
+        {
+          "text": "Step $28$",
+          "explanation": "Correct. $3n = 84 \\Rightarrow n = 28$."
+        },
+        {
+          "text": "Step $29$",
+          "explanation": "Incorrect. $3(29) + 2 = 89 \\neq 86$."
+        },
+        {
+          "text": "Step $27$",
+          "explanation": "Incorrect. $3(27) + 2 = 83 \\neq 86$."
+        },
+        {
+          "text": "Not possible",
+          "explanation": "Incorrect. $84$ is divisible by $3$, so an integer step exists."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "Step $28$",
+      "explanation": "Set $3n + 2 = 86 \\Rightarrow 3n = 84 \\Rightarrow n = 28$."
     },
     {
       "id": "q36",
-      "type": "short_answer",
-      "category": "Civics - Social Hierarchy",
+      "type": "mcq",
+      "category": "Finding the Unknown",
       "marks": 2,
       "difficulty": "medium",
-      "question": "Give an example of social mobility during this period showing how varņa was not entirely rigid.",
-      "tag": "Social Mobility",
-      "hint": "Refer to Section: Social life (Page 85)",
-      "correctAnswer": "Rulers like the Pālas and Kākatīyas were originally classified as Śhūdras, but through political power and governance they gained acceptance as Kshatriyas.",
-      "explanation": "Dynasties such as the **Pālas** transitioned from Śhūdra origins to Kshatriya status, demonstrating that political elevation permitted upward social mobility."
+      "question": "In the given isosceles triangle, the vertex angle is $y$ and each of the two equal base angles is $y + 15^{\\circ}$. What is the measure of each base angle?",
+      "passageId": "",
+      "tag": "Geometry & Linear Equations",
+      "hint": "The sum of angles in a triangle is $180^{\\circ}$: $y + (y + 15) + (y + 15) = 180$.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "An isosceles triangle with vertex angle y and two equal base angles each measuring (y + 15) degrees.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5, 5))\npts = np.array([[0, 0], [4, 0], [2, 5]])\ntri = patches.Polygon(pts, closed=True, linewidth=2.5, edgecolor='#2563EB', facecolor='#F1F5F9')\nax.add_patch(tri)\n# Tick marks for equal sides\nax.plot([0.85, 1.15], [2.55, 2.45], color='#DC2626', lw=2)\nax.plot([2.85, 3.15], [2.45, 2.55], color='#DC2626', lw=2)\n# Angle labels\nax.text(2, 4.15, '$y$', ha='center', va='center', fontsize=13, color='#0F172A', fontweight='bold')\nax.text(0.85, 0.35, '$y + 15^{\\circ}$', ha='center', va='center', fontsize=11, color='#0F172A', fontweight='bold')\nax.text(3.15, 0.35, '$y + 15^{\\circ}$', ha='center', va='center', fontsize=11, color='#0F172A', fontweight='bold')\nax.set_aspect('equal')\nax.set_xlim(-0.8, 4.8)\nax.set_ylim(-0.6, 5.6)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$65^{\\circ}$",
+          "explanation": "Correct. $3y + 30 = 180 \\Rightarrow y = 50^{\\circ}$, so each base angle is $50^{\\circ} + 15^{\\circ} = 65^{\\circ}$."
+        },
+        {
+          "text": "$50^{\\circ}$",
+          "explanation": "Incorrect. $50^{\\circ}$ is the vertex angle $y$, not the base angle."
+        },
+        {
+          "text": "$70^{\\circ}$",
+          "explanation": "Incorrect. $55 + 70 + 70 = 195^{\\circ} \\neq 180^{\\circ}$."
+        },
+        {
+          "text": "$60^{\\circ}$",
+          "explanation": "Incorrect. $45 + 60 + 60 = 165^{\\circ} \\neq 180^{\\circ}$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$65^{\\circ}$",
+      "explanation": "By the angle sum property of a triangle: $y + (y + 15) + (y + 15) = 180 \\Rightarrow 3y + 30 = 180 \\Rightarrow 3y = 150 \\Rightarrow y = 50^{\\circ}$. Each base angle $= y + 15^{\\circ} = 65^{\\circ}$."
     },
     {
       "id": "q37",
       "type": "mcq",
-      "category": "Civics - Social Castes",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Which professional group of scribes and clerks coalesced into a distinct jāti by the 10th century?",
-      "tag": "Kayasthas",
-      "hint": "Refer to Box: Think About It (Page 85)",
+      "category": "Finding the Unknown",
+      "marks": 2,
+      "difficulty": "hard",
+      "question": "In the branching input-output machine shown, the input $x$ goes through two paths: the top path multiplies $x$ by $3$, and the bottom path adds $3$ to $x$. The bottom result is then subtracted from the top result to give $63$. Find the input $x$.",
+      "passageId": "",
+      "tag": "Function Machine Equations",
+      "hint": "Form the equation $3x - (x + 3) = 63$. Remember to distribute the minus sign!",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "A branching input-output machine where input x splits into two branches: top branch multiplies by 3, bottom branch adds 3, and the bottom result is subtracted from the top result to yield 63.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(7.2, 3.8))\nframe = patches.FancyBboxPatch((0.2, 0.2), 7.6, 3.4, boxstyle='round,pad=0.15', lw=1.8, edgecolor='#94A3B8', facecolor='#F8FAFC')\nax.add_patch(frame)\n\n# Input\nax.text(0.7, 1.9, '$x = ?$', ha='center', va='center', fontsize=13, color='#DC2626', fontweight='bold')\nax.plot([1.2, 1.8], [1.9, 1.9], color='#0F172A', lw=2)\nax.plot([1.8, 1.8], [0.9, 2.9], color='#0F172A', lw=2)\nax.annotate('', xy=(2.8, 2.9), xytext=(1.8, 2.9), arrowprops=dict(arrowstyle='->', color='#0F172A', lw=2))\nax.annotate('', xy=(2.8, 0.9), xytext=(1.8, 0.9), arrowprops=dict(arrowstyle='->', color='#0F172A', lw=2))\n\n# Operation boxes\ntop_box = patches.FancyBboxPatch((2.9, 2.55), 1.2, 0.7, boxstyle='round,pad=0.05', lw=1.8, edgecolor='#EA580C', facecolor='#FFEDD5')\nbot_box = patches.FancyBboxPatch((2.9, 0.55), 1.2, 0.7, boxstyle='round,pad=0.05', lw=1.8, edgecolor='#2563EB', facecolor='#DBEAFE')\nax.add_patch(top_box)\nax.add_patch(bot_box)\nax.text(3.5, 2.9, '$\\times 3$', ha='center', va='center', fontsize=13, color='#0F172A', fontweight='bold')\nax.text(3.5, 0.9, '$+ 3$', ha='center', va='center', fontsize=13, color='#0F172A', fontweight='bold')\n\n# Merge into subtract box\nax.plot([4.15, 5.4], [2.9, 2.9], color='#0F172A', lw=2)\nax.plot([4.15, 5.4], [0.9, 0.9], color='#0F172A', lw=2)\nax.annotate('', xy=(5.4, 2.25), xytext=(5.4, 2.9), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2))\nax.annotate('', xy=(5.4, 1.55), xytext=(5.4, 0.9), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2))\n\nsub_box = patches.Rectangle((5.0, 1.6), 0.8, 0.6, lw=1.8, edgecolor='#CA8A04', facecolor='#FEF08A')\nax.add_patch(sub_box)\nax.text(5.4, 1.9, '$-$', ha='center', va='center', fontsize=16, color='#0F172A', fontweight='bold')\n\nax.text(6.15, 1.9, '$=$', ha='center', va='center', fontsize=14, color='#0F172A', fontweight='bold')\nout_box = patches.Rectangle((6.5, 1.55), 1.0, 0.7, lw=2, edgecolor='#0F172A', facecolor='white')\nax.add_patch(out_box)\nax.text(7.0, 1.9, '$63$', ha='center', va='center', fontsize=14, color='#0F172A', fontweight='bold')\n\nax.set_xlim(-0.1, 8.1)\nax.set_ylim(-0.1, 3.9)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
       "options": [
-        { "text": "Alvārs", "explanation": "Incorrect. Alvārs were Tamil Vaishnavite poet-saints." },
-        { "text": "Kāyasthas", "explanation": "Correct. The Kāyasthas evolved from a professional clerical guild into a distinct jāti." },
-        { "text": "Sāmantas", "explanation": "Incorrect. Sāmantas were feudal vassal chiefs." },
-        { "text": "Aulikaras", "explanation": "Incorrect. Aulikaras were a ruling dynasty of Malwa." }
+        {
+          "text": "$33$",
+          "explanation": "Correct. $3x - (x + 3) = 63 \\Rightarrow 2x - 3 = 63 \\Rightarrow 2x = 66 \\Rightarrow x = 33$."
+        },
+        {
+          "text": "$30$",
+          "explanation": "Incorrect. You wrote $3x - x + 3 = 63$ instead of $3x - (x + 3) = 63$."
+        },
+        {
+          "text": "$22$",
+          "explanation": "Incorrect. Check $3(22) - (22 + 3) = 66 - 25 = 41 \\neq 63$."
+        },
+        {
+          "text": "$31.5$",
+          "explanation": "Incorrect. You ignored the $+3$ on the bottom branch."
+        }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "Kāyasthas",
-      "explanation": "Originating as scribes drawn from various backgrounds, the **Kāyasthas** gradually consolidated through endogamy into a separate *jāti*."
+      "correctIndex": 0,
+      "correctAnswer": "$33$",
+      "explanation": "Top branch gives $3x$; bottom branch gives $x + 3$. Subtracting the bottom from the top: $3x - (x + 3) = 63 \\Rightarrow 3x - x - 3 = 63 \\Rightarrow 2x = 66 \\Rightarrow x = 33$."
     },
     {
       "id": "q38",
-      "type": "short_answer",
-      "category": "Civics - Women in History",
+      "type": "mcq",
+      "category": "Finding the Unknown",
       "marks": 2,
-      "difficulty": "medium",
-      "question": "Who was **Tribhuvana Mahādevī I** and what was unusual about her royal title?",
-      "tag": "Female Rulers",
-      "hint": "Refer to Box: Don't Miss Out (Page 86)",
-      "correctAnswer": "She was a 9th-century queen of the Bhauma-Kara dynasty of Odisha who ruled with the sovereign title 'Paramabhattārikā Mahārājādhirāja Tribhuvana Mahādevī'.",
-      "explanation": "Queen **Tribhuvana Mahādevī I** of Odisha exercised full royal authority and assumed imperial titles usually reserved for paramount male emperors."
+      "difficulty": "hard",
+      "question": "The window grill shown has a total height of $34$ cm. The top and bottom borders are each $3$ cm thick. Inside, there are $4$ horizontal rods each $2$ cm thick, creating $5$ equal gaps of height $g$ cm. What is the height $g$ of each gap?",
+      "passageId": "",
+      "tag": "Geometry & Linear Equations",
+      "hint": "Set up $3 + 3 + 4(2) + 5g = 34$ and solve for $g$.",
+      "diagram": {
+        "hasDiagram": true,
+        "description": "A window grill frame of total height 34 cm, with top and bottom frame borders of 3 cm each, 4 horizontal iron rods of thickness 2 cm each, and 5 equal gaps of height g cm between them.",
+        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5.6, 5.2))\n# Outer window frame (width 18, height 34)\nouter = patches.Rectangle((0, 0), 18, 34, lw=2, edgecolor='#0F172A', facecolor='#93C5FD')\nax.add_patch(outer)\n# Inner glass opening (y from 3 to 31)\ninner = patches.Rectangle((2, 3), 14, 28, lw=1.5, edgecolor='#0F172A', facecolor='#F8FAFC')\nax.add_patch(inner)\n\n# 4 horizontal rods of height 2 cm, 5 equal gaps of 4 cm (4*2 + 5*4 = 28)\nrod_ys = [7, 13, 19, 25]\nfor ry in rod_ys:\n    rod = patches.Rectangle((2, ry), 14, 2, lw=1.2, edgecolor='#1E3A8A', facecolor='#60A5FA')\n    ax.add_patch(rod)\n\n# Dimension arrows\nax.annotate('', xy=(-2, 0), xytext=(-2, 34), arrowprops=dict(arrowstyle='<->', color='#DC2626', lw=2))\nax.text(-2.6, 17, '$34$ cm', ha='right', va='center', fontsize=11, color='#DC2626', fontweight='bold')\n\n# Top border 3 cm\nax.annotate('', xy=(19.5, 31), xytext=(19.5, 34), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.3))\nax.text(20.1, 32.5, '$3$ cm', ha='left', va='center', fontsize=10, color='#0F172A')\n\n# Bottom border 3 cm\nax.annotate('', xy=(19.5, 0), xytext=(19.5, 3), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.3))\nax.text(20.1, 1.5, '$3$ cm', ha='left', va='center', fontsize=10, color='#0F172A')\n\n# Rod thickness 2 cm\nax.annotate('', xy=(19.5, 25), xytext=(19.5, 27), arrowprops=dict(arrowstyle='<->', color='#2563EB', lw=1.3))\nax.text(20.1, 26, '$2$ cm (rod)', ha='left', va='center', fontsize=10, color='#2563EB')\n\n# Gap g cm\nax.annotate('', xy=(19.5, 15), xytext=(19.5, 19), arrowprops=dict(arrowstyle='<->', color='#DC2626', lw=1.5))\nax.text(20.1, 17, '$g$ cm (gap)', ha='left', va='center', fontsize=10, color='#DC2626', fontweight='bold')\n\nax.set_aspect('equal')\nax.set_xlim(-7.5, 28.5)\nax.set_ylim(-1.5, 36.0)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
+      },
+      "options": [
+        {
+          "text": "$4$ cm",
+          "explanation": "Correct. $6 + 8 + 5g = 34 \\Rightarrow 5g = 20 \\Rightarrow g = 4$ cm."
+        },
+        {
+          "text": "$5$ cm",
+          "explanation": "Incorrect. $5$ is the number of gaps, not the height of each gap."
+        },
+        {
+          "text": "$4.6$ cm",
+          "explanation": "Incorrect. You only subtracted one $3$ cm border instead of both top and bottom borders."
+        },
+        {
+          "text": "$3.5$ cm",
+          "explanation": "Incorrect. Check $6 + 8 = 14$, and $34 - 14 = 20$."
+        }
+      ],
+      "correctIndex": 0,
+      "correctAnswer": "$4$ cm",
+      "explanation": "Total height equals top border ($3$) + bottom border ($3$) + $4$ rods ($4 \\times 2 = 8$) + $5$ equal gaps ($5g$).\nThus, $3 + 3 + 8 + 5g = 34 \\Rightarrow 14 + 5g = 34 \\Rightarrow 5g = 20 \\Rightarrow g = 4$ cm."
     },
     {
       "id": "q39",
       "type": "mcq",
-      "category": "History - Cultural Monuments",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Where is the famous 10th-century colossal monolithic statue of **Bahubali** located?",
-      "tag": "Jain Monuments",
-      "hint": "Refer to Section: Cultural life and Fig. 3.23",
+      "category": "Finding the Unknown",
+      "marks": 2,
+      "difficulty": "hard",
+      "question": "One-quarter of a number increased by $9$ gives the same number. What is the number?",
+      "passageId": "",
+      "tag": "Fractional Linear Equations",
+      "hint": "Set $\\frac{x}{4} + 9 = x$ and multiply both sides by $4$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Shravanabelagola", "explanation": "Correct. The Bahubali monolith stands at Shravanabelagola in Karnataka." },
-        { "text": "Mamallapuram", "explanation": "Incorrect. Mamallapuram is known for Shore and cave temples." },
-        { "text": "Ellora", "explanation": "Incorrect. Ellora has Kailashanātha and cave temples." },
-        { "text": "Daśhapura", "explanation": "Incorrect. Daśhapura was the capital of the Aulikaras." }
+        {
+          "text": "$12$",
+          "explanation": "Correct. $\\frac{12}{4} + 9 = 3 + 9 = 12$."
+        },
+        {
+          "text": "$36$",
+          "explanation": "Incorrect. $\\frac{36}{4} + 9 = 18 \\neq 36$."
+        },
+        {
+          "text": "$16$",
+          "explanation": "Incorrect. $\\frac{16}{4} + 9 = 13 \\neq 16$."
+        },
+        {
+          "text": "$8$",
+          "explanation": "Incorrect. $\\frac{8}{4} + 9 = 11 \\neq 8$."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Shravanabelagola",
-      "explanation": "The monumental monolithic statue of Jain ascetic **Bahubali** was erected at **Shravanabelagola** in Karnataka."
+      "correctAnswer": "$12$",
+      "explanation": "Let the number be $x$. Then $\\frac{x}{4} + 9 = x$. Multiplying both sides by $4$: $x + 36 = 4x \\Rightarrow 3x = 36 \\Rightarrow x = 12$."
     },
     {
       "id": "q40",
-      "type": "short_answer",
-      "category": "History - Religious Traditions",
-      "marks": 2,
-      "difficulty": "medium",
-      "question": "Differentiate between the **Ālvārs** and the **Nāyanārs** in the south Indian Bhakti movement.",
-      "tag": "Bhakti Tradition",
-      "hint": "Refer to Section: Cultural life (Page 87)",
-      "correctAnswer": "The Ālvārs were 12 poet-saints devoted to Vişhņu, whereas the Nāyanārs were 63 poet-saints dedicated to Śhiva.",
-      "explanation": "The southern Bhakti revival was spearheaded by the **12 Ālvārs** (devotees of Vishnu) and the **63 Nāyanārs** (devotees of Shiva)."
-    },
-    {
-      "id": "q41",
       "type": "mcq",
-      "category": "History - Female Saints",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Which celebrated 6th-century female saint was among the prominent Nāyanmārs?",
-      "tag": "Bhakti Saints",
-      "hint": "Refer to Section: Cultural life and Fig. 3.24",
-      "options": [
-        { "text": "Andāl", "explanation": "Incorrect. Andāl was the sole female Ālvār saint." },
-        { "text": "Karaikāl Ammaiyār", "explanation": "Correct. Karaikāl Ammaiyār was one of the three female Nāyanārs." },
-        { "text": "Queen Diddā", "explanation": "Incorrect. She was a ruler of Kashmir." },
-        { "text": "Prabhāvatī Gupta", "explanation": "Incorrect. She was a Vākāțaka queen." }
-      ],
-      "correctIndex": 1,
-      "correctAnswer": "Karaikāl Ammaiyār",
-      "explanation": "**Karaikāl Ammaiyār** was a renowned 6th-century female Nāyanmār saint devoted to Lord Shiva."
-    },
-    {
-      "id": "q42",
-      "type": "short_answer",
-      "category": "History - History of Science",
+      "category": "Finding the Unknown",
       "marks": 3,
       "difficulty": "hard",
-      "question": "Highlight two fundamental contributions made by mathematician **Brahmagupta** in his treatise *Brahmasphutasiddhānta*.",
-      "tag": "Indian Mathematics",
-      "hint": "Refer to Subheading: A galaxy of mathematicians and astronomers",
-      "correctAnswer": "Brahmagupta introduced formal arithmetic rules for working with zero, negative numbers, and fractions, and developed algebraic methods to solve equations.",
-      "explanation": "In 628 CE, **Brahmagupta** systematised computational operations including zero, negative quantities, and quadratic solutions in his *Brahmasphutasiddhānta*."
-    },
-    {
-      "id": "q43",
-      "type": "mcq",
-      "category": "History - History of Science",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Which Jain mathematician at the court of Amoghavarsha Nripatunga produced the first treatise on mathematics independent of astronomy?",
-      "tag": "Mathematicians",
-      "hint": "Refer to Subheading: A galaxy of mathematicians and astronomers",
+      "question": "There are some children and donkeys on a beach. Together they have $28$ heads and $80$ feet. How many donkeys and how many children are there?",
+      "passageId": "",
+      "tag": "Two-Unknown Word Problems",
+      "hint": "Let donkeys $= d$, so children $= 28 - d$. Use $4d + 2(28 - d) = 80$.",
+      "diagram": {
+        "hasDiagram": false,
+        "description": "",
+        "code": ""
+      },
       "options": [
-        { "text": "Bhāskara I", "explanation": "Incorrect. Bhāskara I wrote an extensive commentary on Āryabhațīya." },
-        { "text": "Virahānka", "explanation": "Incorrect. Virahānka established the Fibonacci poetic meter sequence." },
-        { "text": "Mahāvīra", "explanation": "Correct. Mahāvīra authored the first independent mathematical work." },
-        { "text": "Brahmagupta", "explanation": "Incorrect. Brahmagupta covered astronomy along with mathematics." }
-      ],
-      "correctIndex": 2,
-      "correctAnswer": "Mahāvīra",
-      "explanation": "The 9th-century mathematician **Mahāvīra** separated mathematical treatises from purely astronomical studies."
-    },
-    {
-      "id": "q44",
-      "type": "fill_blank",
-      "category": "History - Invasions and Defences",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Fill in the blank: The Hūņa invaders were defeated in the early 6th century by King Yashodharma of the ___ dynasty.",
-      "tag": "Hunas",
-      "hint": "Refer to Section: The Hūņas' challenge and Fig. 3.25",
-      "blanks": ["Aulikara"],
-      "correctAnswer": "Aulikara",
-      "explanation": "King Yashodharma of the **Aulikara** dynasty from Daśhapura checked and halted the Hūņa incursions."
-    },
-    {
-      "id": "q45",
-      "type": "short_answer",
-      "category": "Civics - Cultural Assimilation",
-      "marks": 2,
-      "difficulty": "medium",
-      "question": "Mention two ways in which the **Hūņas** assimilated into mainstream Indian society by the 7th century.",
-      "tag": "Assimilation",
-      "hint": "Refer to Section: The Hūņas' challenge (Page 90)",
-      "correctAnswer": "They adopted Sanskrit and Prakrit for their records, used Gupta-style coin designs with Hindu symbols (like Lakshmi or Shiva), and served in local army and temple councils.",
-      "explanation": "Rather than remaining distinct outsiders, the **Hūņas** integrated by adopting Indian scripts, honoring Hindu gods on their coins, and participating in civil governance."
-    },
-    {
-      "id": "q46",
-      "type": "mcq",
-      "category": "History - Arab Invasions",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Who led the Arab expedition that conquered Debal and defeated King Dahar of Sindh in 712 CE?",
-      "tag": "Arab Invasion",
-      "hint": "Refer to Section: The Arabs arrive on India's shores",
-      "options": [
-        { "text": "Muhammad bin Qasim", "explanation": "Correct. Muhammad bin Qasim commanded the Syrian and Iraqi Arab forces in Sindh." },
-        { "text": "Bakhtiyar Khilji", "explanation": "Incorrect. Bakhtiyar Khilji raided centuries later." },
-        { "text": "Al-Masūdī", "explanation": "Incorrect. Al-Masūdī was an explorer and chronicler." },
-        { "text": "Sulaiman", "explanation": "Incorrect. Sulaiman was a merchant traveller." }
+        {
+          "text": "$12$ donkeys and $16$ children",
+          "explanation": "Correct. $12 + 16 = 28$ heads, and $12(4) + 16(2) = 48 + 32 = 80$ feet."
+        },
+        {
+          "text": "$16$ donkeys and $12$ children",
+          "explanation": "Incorrect. $16(4) + 12(2) = 88$ feet, not $80$."
+        },
+        {
+          "text": "$14$ donkeys and $14$ children",
+          "explanation": "Incorrect. $14(4) + 14(2) = 84$ feet, not $80$."
+        },
+        {
+          "text": "$10$ donkeys and $18$ children",
+          "explanation": "Incorrect. $10(4) + 18(2) = 76$ feet, not $80$."
+        }
       ],
       "correctIndex": 0,
-      "correctAnswer": "Muhammad bin Qasim",
-      "explanation": "**Muhammad bin Qasim** captured the port of Debal and defeated King Dāhar at Aror in 712 CE."
-    },
-    {
-      "id": "q47",
-      "type": "fill_blank",
-      "category": "History - Historical Texts",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Fill in the blank: The 13th-century Persian chronicle that details the Arab conquest of Sindh is called the ___.",
-      "tag": "Chachnama",
-      "hint": "Refer to Section: The Arabs arrive on India's shores",
-      "blanks": ["Chachnāma"],
-      "correctAnswer": "Chachnāma",
-      "explanation": "The ***Chachnāma*** provides a historical account of Muhammad bin Qasim's expedition and King Dahar's defense."
-    },
-    {
-      "id": "q48",
-      "type": "short_answer",
-      "category": "History - Resistance against Invaders",
-      "marks": 2,
-      "difficulty": "medium",
-      "question": "Which Gurjara-Pratīhāra king is celebrated in a Gwalior inscription for defeating a large Arab ('Mlechchha') army?",
-      "tag": "Resistance to Invasions",
-      "hint": "Refer to Section: The Arabs arrive on India's shores (Page 92)",
-      "correctAnswer": "King Nāgabhața I.",
-      "explanation": "The Gwalior inscription records that Pratīhāra ruler **Nāgabhața I** decisively checked Arab incursions into western India."
-    },
-    {
-      "id": "q49",
-      "type": "mcq",
-      "category": "Civics - Governance in Sindh",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Why did Arab governors eventually modify their policy towards Hindus and Buddhists in Sindh after the initial conquest?",
-      "tag": "Arab Rule in Sindh",
-      "hint": "Refer to Section: The Arabs arrive on India's shores (Page 92)",
-      "options": [
-        { "text": "They were forced by continuous local resistance and political practicality to allow temple worship", "explanation": "Correct. They permitted native religious practices and temple upkeep to maintain administration." },
-        { "text": "They completely abandoned the conquered territories immediately", "explanation": "Incorrect. They retained petty principalities in Sindh and Multan." },
-        { "text": "They were converted to Buddhism", "explanation": "Incorrect. They remained Muslims." },
-        { "text": "All inhabitants fled across the Himalayas", "explanation": "Incorrect. Society continued with local compromises." }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "They were forced by continuous local resistance and political practicality to allow temple worship",
-      "explanation": "Due to fierce Indian counter-offensives and administrative necessity, Arab rulers allowed local subjects to rebuild shrines and retain temple revenues."
-    },
-    {
-      "id": "q50",
-      "type": "fill_blank",
-      "category": "History - Cultural Transmission",
-      "marks": 1,
-      "difficulty": "easy",
-      "question": "Fill in the blank: The English word 'monsoon' originates from the Arabic word ___, meaning 'season'.",
-      "tag": "Maritime Networks",
-      "hint": "Refer to Section: The Arabs arrive on India's shores (Page 93)",
-      "blanks": ["mawsim"],
-      "correctAnswer": "mawsim",
-      "explanation": "The term monsoon comes from the Arabic word **mawsim**, which signifies the seasonal prevailing winds."
-    },
-    {
-      "id": "q51",
-      "type": "short_answer",
-      "category": "History - Transmission of Knowledge",
-      "marks": 2,
-      "difficulty": "medium",
-      "question": "How did Indian decimal mathematics and numerals reach Europe during the medieval period?",
-      "tag": "Hindu-Arabic Numerals",
-      "hint": "Refer to Box: Don't Miss Out (Page 93)",
-      "correctAnswer": "Sanskrit texts on mathematics and zero were translated into Arabic in Baghdad, and the Arabs subsequently transmitted this numbering system to Europe.",
-      "explanation": "Indian decimal numerals with the zero concept were translated in Baghdad and disseminated across the Mediterranean, becoming known as **Hindu-Arabic numerals**."
-    },
-    {
-      "id": "q52",
-      "type": "match_columns",
-      "category": "History - Capitals and Dynasties",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "Match the ruling dynasty or king in **Column A** with their respective capital or centre in **Column B**.",
-      "tag": "Dynastic Capitals",
-      "hint": "Refer to Activity 7 (Page 96) and Chapter Maps",
-      "columnA": ["Rāşhtrakūtas", "Cholas", "Harshavardhana"],
-      "columnB": ["(a) Tanjāvūr", "(b) Mānyakheța", "(c) Kānyakubja", "(d) Kānchi"],
-      "correctMatches": ["b", "a", "c"],
-      "correctAnswer": "1-b, 2-a, 3-c",
-      "explanation": "The Rāşhtrakūtas ruled from Mānyakheța, the Cholas from Tanjāvūr, and Harshavardhana ruled from Kānyakubja (Kannauj)."
-    },
-    {
-      "id": "q53",
-      "type": "match_columns",
-      "category": "History - Literary Works and Authors",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "Match the celebrated author/scholar in **Column A** with their famous work or monument in **Column B**.",
-      "tag": "Literature and Architecture",
-      "hint": "Refer to Sections on Literature, Kashmir, and Sciences",
-      "columnA": ["Kalhaņa", "Brahmagupta", "Krishna I"],
-      "columnB": ["(a) Kailashanātha rock-cut temple", "(b) Rājatarangiṇī", "(c) Brahmasphutasiddhānta", "(d) Kādambarī"],
-      "correctMatches": ["b", "c", "a"],
-      "correctAnswer": "1-b, 2-c, 3-a",
-      "explanation": "Kalhaņa authored *Rājatarangiṇī*, Brahmagupta composed *Brahmasphutasiddhānta*, and Rashtrakūta king Krishna I created the Kailashanātha temple."
+      "correctAnswer": "$12$ donkeys and $16$ children",
+      "explanation": "Let the number of donkeys be $d$. Since total heads $= 28$, the number of children is $28 - d$.\nTotal feet: $4d + 2(28 - d) = 80 \\Rightarrow 4d + 56 - 2d = 80 \\Rightarrow 2d = 24 \\Rightarrow d = 12$.\nThus, there are $12$ donkeys and $28 - 12 = 16$ children."
     }
   ]
 }
