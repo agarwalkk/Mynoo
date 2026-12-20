@@ -1191,24 +1191,26 @@ def generate_printable_pdf(
         .student-row { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-top: 4pt; }
         .student-row td { padding: 2pt 0; }
         .passage-box {
-            background: #f8fafc; border-left: 3pt solid #3b82f6; border-top: 0.5pt solid #cbd5e1;
+            border-left: 3pt solid #3b82f6; border-top: 0.5pt solid #cbd5e1;
             border-right: 0.5pt solid #cbd5e1; border-bottom: 0.5pt solid #cbd5e1;
             padding: 7pt 9pt; margin: 8pt 0; font-size: 10.5pt; color: #1e293b;
         }
         .passage-ref { font-size: 9.5pt; color: #475569; font-style: italic; margin: 2pt 0 4pt 0; }
+        .q-wrap { width: 100%; border-collapse: collapse; margin-bottom: 4pt; }
         .q-block {
             border-bottom: 0.5pt solid #e2e8f0;
-            padding: 7pt 0 9pt 0;
-            margin-bottom: 4pt;
-            page-break-inside: avoid;
+            padding: 6pt 0 7pt 0;
         }
         .q-header { width: 100%; border-collapse: collapse; margin-bottom: 4pt; }
-        .q-num { font-weight: bold; font-size: 12pt; color: #0f172a; }
-        .q-type { font-size: 9pt; color: #475569; background: #f1f5f9; padding: 1pt 5pt; }
-        .q-marks { text-align: right; font-weight: bold; font-size: 10pt; color: #334155; }
-        .q-text { margin: 2pt 0 6pt 0; font-size: 11.5pt; }
+        .q-header td { vertical-align: baseline; line-height: 1.55; }
+        .q-num-cell { font-weight: bold; font-size: 11.5pt; color: #0f172a; white-space: nowrap; width: 32pt; padding-right: 4pt; }
+        .q-main { font-size: 11.5pt; padding-right: 10pt; }
+        .q-num { font-weight: bold; font-size: 11.5pt; color: #0f172a; }
+        .q-marks { text-align: right; font-weight: bold; font-size: 10pt; color: #334155; white-space: nowrap; width: 62pt; }
+        .q-text { margin: 2pt 0 6pt 0; font-size: 11.5pt; line-height: 1.55; }
+        .q-sub { margin: 5pt 0 5pt 0; font-size: 11.5pt; line-height: 1.55; }
         .callout-box {
-            background: #f8fafc; border: 0.75pt solid #cbd5e1;
+            border: 0.75pt solid #cbd5e1;
             padding: 5pt 8pt; margin: 4pt 0 6pt 0; font-size: 10.5pt;
         }
         .callout-label { font-size: 9pt; font-weight: bold; color: #475569; text-transform: uppercase; margin-bottom: 2pt; }
@@ -1216,11 +1218,15 @@ def generate_printable_pdf(
         .mcq-table { width: 98%; border-collapse: collapse; margin: 1pt 0 1pt 8pt; }
         .mcq-table td { padding: 2pt 6pt 2pt 0; }
         .mcq-opt-lbl { font-weight: bold; color: #334155; white-space: nowrap; }
-        .jumbled-bank { margin: 5pt 0 6pt 0; line-height: 1.9; }
-        .jumbled-pill {
-            border: 0.75pt solid #94a3b8; background: #f8fafc;
-            padding: 2pt 6pt; margin-right: 4pt; font-size: 10.5pt;
+        .jumbled-bank { margin: 5pt 0 6pt 0; }
+        .jumbled-table { border-collapse: collapse; }
+        .jumbled-cell {
+            border: 0.75pt solid #94a3b8;
+            padding: 3pt 8pt;
+            font-size: 10.5pt;
+            white-space: nowrap;
         }
+        .jumbled-gap { width: 5pt; }
         .match-table { width: 96%; border-collapse: collapse; margin: 5pt 0 6pt 8pt; font-size: 10.5pt; }
         .match-table th { text-align: left; border-bottom: 0.75pt solid #94a3b8; padding: 3pt 6pt; background: #f1f5f9; font-size: 10pt; }
         .match-table td { border-bottom: 0.5pt solid #e2e8f0; padding: 3.5pt 6pt; vertical-align: top; }
@@ -1279,10 +1285,14 @@ def generate_printable_pdf(
             parts.append(passage_html)
             passage_html = ''
 
-        parts.append('<div class="q-block">')
+        q_raw = str(q.get('question', '') or '')
+        q_first, q_rest = (q_raw.split('\n', 1) if '\n' in q_raw else (q_raw, ''))
+
+        parts.append('<table class="q-wrap"><tr><td class="q-block">')
         parts.append(
             '<table class="q-header"><tr>'
-            f'<td><span class="q-num">Q{qnum}.</span> &nbsp;<span class="q-type">{_md_to_html(type_label)}</span></td>'
+            f'<td class="q-num-cell">Q{qnum}.</td>'
+            f'<td class="q-main">{_md_to_html(q_first)}</td>'
             f'<td class="q-marks">[{_fmt_marks(marks)} mark{"s" if float(marks) != 1 else ""}]</td>'
             '</tr></table>'
         )
@@ -1290,7 +1300,8 @@ def generate_printable_pdf(
         if passage_html:
             parts.append(passage_html)
 
-        parts.append(f'<div class="q-text">{_md_to_html(q.get("question", ""))}</div>')
+        if q_rest.strip():
+            parts.append(f'<div class="q-sub">{_md_to_html(q_rest.strip())}</div>')
 
         if q.get('inputSentence'):
             parts.append(
@@ -1328,8 +1339,11 @@ def generate_printable_pdf(
         elif qtype == 'jumbled':
             words = q.get('jumbledWords') or []
             if words:
-                pills = ' '.join(f'<span class="jumbled-pill">{_md_to_html(str(w))}</span>' for w in words)
-                parts.append(f'<div class="jumbled-bank">{pills}</div>')
+                # Use table cells because MuPDF Story ignores border/padding on inline <span>
+                row_cells = '<td class="jumbled-gap"></td>'.join(
+                    f'<td class="jumbled-cell">{_md_to_html(str(w))}</td>' for w in words
+                )
+                parts.append(f'<div class="jumbled-bank"><table class="jumbled-table"><tr>{row_cells}</tr></table></div>')
             parts.append(_render_answer_lines(marks))
 
         elif qtype == 'match_columns':
@@ -1357,7 +1371,7 @@ def generate_printable_pdf(
         else:
             parts.append(_render_answer_lines(marks))
 
-        parts.append('</div>')
+        parts.append('</td></tr></table>')
 
     # Answer Key & Explanations on a separate page
     if include_answers:

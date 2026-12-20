@@ -100,12 +100,40 @@ web\uninstall-autostart.cmd
 
 ---
 
-### Method 2 — Windows Task Scheduler (Runs as Administrator)
+### Method 2 — True Windows Service via NSSM (Runs on Boot Before User Login)
 
-To register a background scheduled task via PowerShell (Run as Administrator):
+The cleanest and most robust way to run Mynoo on computer startup as a service named **`Mynoo`**:
+
+1. Right-click **`web\install-service.cmd`** and select **"Run as administrator"**.
+   - It will automatically install NSSM (via `winget` if needed), configure service `Mynoo`, set up logs in `web\logs\`, and start the service.
+
+Or run manually in **Administrator Command Prompt**:
+```cmd
+winget install NSSM.NSSM
+nssm install Mynoo "C:\Apps\Mynoo\.venv\Scripts\python.exe" "web\server.py"
+nssm set Mynoo AppDirectory "C:\Apps\Mynoo"
+nssm set Mynoo Description "Mynoo Web Companion Assessment Server"
+nssm set Mynoo Start SERVICE_AUTO_START
+nssm set Mynoo AppRestartDelay 5000
+nssm set Mynoo AppStdout "C:\Apps\Mynoo\web\logs\service.log"
+nssm set Mynoo AppStderr "C:\Apps\Mynoo\web\logs\error.log"
+nssm start Mynoo
+```
+
+**To manage the service:**
+- Check status: `nssm status Mynoo` or open Windows **Services** (`services.msc`)
+- Stop / Start: `net stop Mynoo` / `net start Mynoo`
+- Restart: `nssm restart Mynoo`
+- Remove service: Right-click **`web\uninstall-service.cmd`** as Administrator, or run `nssm remove Mynoo confirm`.
+
+---
+
+### Method 3 — Windows Task Scheduler (Runs as Administrator, No Extra Tools)
+
+To register a background scheduled task that launches on system boot:
 
 ```powershell
-# Open PowerShell as Administrator, navigate to repo folder:
+# Open PowerShell as Administrator:
 cd C:\Apps\Mynoo
 
 $action = New-ScheduledTaskAction `
@@ -113,50 +141,30 @@ $action = New-ScheduledTaskAction `
     -Argument "web\server.py" `
     -WorkingDirectory "$PWD"
 
-$trigger = New-ScheduledTaskTrigger -AtLogOn
-
+$trigger = New-ScheduledTaskTrigger -AtStartup
+$principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
 $settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `
+    -RestartCount 3 `
+    -RestartInterval (New-TimeSpan -Minutes 1) `
     -ExecutionTimeLimit ([TimeSpan]::Zero)
 
 Register-ScheduledTask `
-    -TaskName "MynooWebCompanion" `
+    -TaskName "Mynoo" `
     -Action $action `
     -Trigger $trigger `
+    -Principal $principal `
     -Settings $settings `
     -Description "Mynoo Web Companion Assessment Server" `
     -Force
+
+Start-ScheduledTask -TaskName "Mynoo"
 ```
 
 **To remove the scheduled task:**
 ```powershell
-Unregister-ScheduledTask -TaskName "MynooWebCompanion" -Confirm:$false
-```
-
----
-
-### Method 3 — True Windows Service via NSSM (Runs Before User Login)
-
-If you want Mynoo to run as an official Windows Service visible in `services.msc` that starts even before anyone logs into Windows:
-
-1. Download NSSM (Non-Sucking Service Manager) from https://nssm.cc/download (free, open source) and extract `nssm.exe` to a folder in your PATH (e.g. `C:\Windows\System32` or `C:\Apps\Mynoo\bin`).
-2. Open **Command Prompt as Administrator** and run:
-   ```cmd
-   nssm install MynooWebCompanion "C:\Apps\Mynoo\.venv\Scripts\python.exe" "web\server.py"
-   nssm set MynooWebCompanion AppDirectory "C:\Apps\Mynoo"
-   nssm set MynooWebCompanion Description "Mynoo Web Companion Assessment Player"
-   nssm set MynooWebCompanion Start SERVICE_AUTO_START
-   nssm start MynooWebCompanion
-   ```
-3. The service is now running. You can manage it via:
-   - `net start MynooWebCompanion` / `net stop MynooWebCompanion`
-   - Or open Windows **Services** (`services.msc`) → find **MynooWebCompanion**
-
-**To remove the NSSM service:**
-```cmd
-nssm stop MynooWebCompanion
-nssm remove MynooWebCompanion confirm
+Unregister-ScheduledTask -TaskName "Mynoo" -Confirm:$false
 ```
 
 ---
