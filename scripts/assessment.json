@@ -1,1499 +1,674 @@
 {
-  "title": "Integers, HCF/LCM & Algebra",
+  "title": "PSEB Class 7 ਪੰਜਾਬੀ: ਪਾਠ 8, ਪਾਠ 9, ਵਿਆਕਰਨ ਅਤੇ ਅਣਡਿੱਠਾ ਪੈਰ੍ਹਾ (40 ਅੰਕ)",
   "passages": [
     {
       "id": "p1",
-      "text": "**Case Study 1: Deep-Earth Mining Elevator**\n\nAn industrial elevator operates in a vertical mining shaft where ground level is represented by $0$ m. Positions above ground are represented by positive integers and positions below ground by negative integers. The elevator descends at a constant rate of $4$ m/min (velocity $= -4$ m/min) and ascends at a constant rate of $6$ m/min (velocity $= +6$ m/min)."
+      "text": "**ਅਣਡਿੱਠਾ ਪੈਰ੍ਹਾ: ਸਮੇਂ ਦੀ ਕਦਰ**\n\nਸਮਾਂ ਮਨੁੱਖ ਦੇ ਜੀਵਨ ਦਾ ਸਭ ਤੋਂ **ਅਨਮੋਲ** ਖ਼ਜ਼ਾਨਾ ਹੈ। ਇੱਕ ਵਾਰ ਬੀਤਿਆ ਹੋਇਆ ਸਮਾਂ ਕਦੇ ਵੀ ਵਾਪਸ ਨਹੀਂ ਆਉਂਦਾ, ਭਾਵੇਂ ਅਸੀਂ ਕਿੰਨਾ ਵੀ ਧਨ ਖ਼ਰਚ ਕਰ ਦੇਈਏ।\n\nਜਿਹੜੇ ਵਿਦਿਆਰਥੀ ਆਪਣਾ ਹਰ ਕੰਮ ਸਮੇਂ ਸਿਰ ਕਰਦੇ ਹਨ, ਉਹ ਜੀਵਨ ਵਿੱਚ **ਸਫਲਤਾ** ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ। **ਆਲਸ** ਮਨੁੱਖ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਦੁਸ਼ਮਣ ਹੈ, ਜੋ ਸਾਨੂੰ ਤਰੱਕੀ ਦੇ ਰਾਹ ਤੋਂ ਪਿੱਛੇ ਧੱਕ ਦਿੰਦਾ ਹੈ।"
     },
     {
       "id": "p2",
-      "text": "**Case Study 2: School Science Exhibition Logistics**\n\nA school is organizing a science exhibition. The coordinator has $144$ physics kits, $180$ chemistry kits, and $216$ biology kits to pack into identical display boxes such that each box contains kits of only one subject and all boxes have the same maximum possible number of kits. Additionally, three automatic announcement bells in the auditorium ring at intervals of $12$ minutes, $15$ minutes, and $20$ minutes respectively, starting together at $9:00$ AM."
+      "text": "**ਪਾਠ-ਅੰਸ਼ (ਪਾਠ 8: ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ)**\n\nਹਰਦੀਪ ਚੂਹੇ ਨੂੰ ਲੈ ਕੇ ਸੜਕ ਉੱਪਰ ਤੁਰਿਆ ਜਾ ਰਿਹਾ ਸੀ। ਰਾਹ ਵਿੱਚ ਉਸ ਨੂੰ ਇੱਕ ਆਦਮੀ ਮਿਲ਼ਿਆ, ਜਿਸ ਕੋਲ ਇੱਕ ਭੁੱਖੀ ਬਿੱਲੀ ਸੀ। ਉਸ ਆਦਮੀ ਨੇ ਕੁਝ ਭੁੱਜੇ ਹੋਏ ਛੋਲਿਆਂ ਬਦਲੇ ਉਹ ਚੂਹਾ ਹਰਦੀਪ ਕੋਲੋਂ ਲੈ ਲਿਆ।\n\nਗਰਮੀਆਂ ਦੇ ਦਿਨ ਸਨ। ਹਰਦੀਪ ਮਿੱਟੀ ਦੇ ਘੜੇ ਵਿੱਚ ਪਾਣੀ ਅਤੇ ਭੁੱਜੇ ਹੋਏ ਛੋਲੇ ਲੈ ਕੇ ਸੜਕ ਦੇ ਕੰਢੇ ਇੱਕ ਰੁੱਖ ਦੀ ਛਾਂ ਹੇਠਾਂ ਬੈਠ ਗਿਆ। ਗਰਮੀ ਨਾਲ **ਬੇਹਾਲ** ਯਾਤਰੀ ਰੁੱਖ ਹੇਠਾਂ ਆ ਕੇ ਬੈਠਦੇ ਤਾਂ ਹਰਦੀਪ ਉਹਨਾਂ ਨੂੰ ਠੰਢਾ ਪਾਣੀ ਪਿਲਾਉਂਦਾ ਅਤੇ ਭੁੱਜੇ ਛੋਲੇ ਖਾਣ ਨੂੰ ਦਿੰਦਾ। ਬਦਲੇ ਵਿੱਚ ਉਹ ਉਸ ਨੂੰ ਕੁਝ ਪੈਸੇ ਦੇ ਦਿੰਦੇ।"
     },
     {
       "id": "p3",
-      "text": "**Case Study 3: Savings & Subscription Comparison**\n\nTwo friends, Aarav and Meera, are saving for a robotics kit. Aarav starts with ₹$1,200$ and saves ₹$350$ every month. Meera starts with ₹$2,100$ and saves ₹$200$ every month. Meanwhile, their club is designing a matchstick pattern where the $n^{\\text{th}}$ step requires $3n + 2$ sticks."
+      "text": "**ਕਾਵਿ-ਟੋਟਾ (ਪਾਠ 9: ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ)**\n\nਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ ਦੇਸ਼ ਦੀ ਜਿੰਦ-ਜਾਨ,\nਦਰਸਾਉਣ ਦੇਸ਼ ਦੀ **ਵਿਲੱਖਣ** ਪਹਿਚਾਣ।\nਸੱਭਿਆਚਾਰ ਅਤੇ ਵਿਰਸੇ ਨੂੰ ਦਰਸਾਉਂਦੇ,\nਦੇਸ਼ ਦੇ ਮਾਣ ਨੂੰ ਹੋਰ ਵਧਾਉਂਦੇ।\n‘ਤਿਰੰਗਾ’ ਰਾਸ਼ਟਰੀ ਝੰਡਾ ਅਖਵਾਉਂਦਾ,\nਅਜ਼ਾਦ ਭਾਰਤ ਦੀ ਸ਼ਾਨ ਵਿਖਾਉਂਦਾ।\n‘ਜਨ-ਗਨ-ਮਨ’ ਹੈ ਰਾਸ਼ਟਰੀ ਗਾਣ,\nਜੋਸ਼ ਨਾਲ ਭਰਪੂਰ, ਦੇਸ਼ ਦਾ ਮਾਣ।\n‘ਵੰਦੇ ਮਾਤਰਮ’ ਅਖਵਾਏ ਰਾਸ਼ਟਰੀ ਗੀਤ,\nਦੇਸ਼ ਦੀ ਅਖੰਡਤਾ, ਸੁੰਦਰਤਾ ਦਾ ਪ੍ਰਤੀਕ।"
     }
   ],
   "questions": [
     {
       "id": "q1",
       "type": "mcq",
-      "category": "Operations with Integers",
+      "category": "Reading Comprehension - Vocabulary",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "Two integers have a sum of $-7$ and a difference (first minus second) of $-13$. What are the first and second integers respectively?",
-      "passageId": "",
-      "tag": "Integer Puzzles",
-      "hint": "Use Chapter 2.1: If $a + b = -7$ and $a - b = -13$, test integer pairs or add the two equations.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "difficulty": "easy",
+      "passageId": "p1",
+      "tag": "ਸ਼ਬਦ-ਅਰਥ",
+      "question": "ਅਣਡਿੱਠੇ ਪੈਰ੍ਹੇ ਦੇ ਆਧਾਰ 'ਤੇ ਸ਼ਬਦ **'ਅਨਮੋਲ'** ਦਾ ਸਹੀ ਅਰਥ ਚੁਣੋ:",
+      "hint": "Paragraph 1 देखें: यह शब्द उस चीज़ के लिए आया है जिसे कितना भी पैसा देकर वापस नहीं खरीदा जा सकता।",
       "options": [
         {
-          "text": "$-10$ and $3$",
-          "explanation": "Correct. $(-10) + 3 = -7$ and $(-10) - 3 = -13$."
+          "text": "ਬਹੁਤ ਸਸਤਾ",
+          "explanation": "गलत। 'ਬਹੁਤ ਸਸਤਾ' (बहुत सस्ता / very cheap) इसका विपरीत अर्थ है।"
         },
         {
-          "text": "$3$ and $-10$",
-          "explanation": "Incorrect. Here $3 - (-10) = +13$, not $-13$."
+          "text": "ਬੇਕਾਰ ਅਤੇ ਵਿਅਰਥ",
+          "explanation": "गलत। 'ਬੇਕਾਰ ਅਤੇ ਵਿਅਰਥ' (बेकार / useless) समय के महत्व से मेल नहीं खाता।"
         },
         {
-          "text": "$-3$ and $-4$",
-          "explanation": "Incorrect. $(-3) - (-4) = 1$, not $-13$."
+          "text": "ਜਿਸ ਦਾ ਕੋਈ ਮੁੱਲ ਨਾ ਹੋਵੇ (ਬਹੁਤ ਕੀਮਤੀ)",
+          "explanation": "सही। 'ਅਨਮੋਲ' (अनमोल / priceless) का अर्थ बहुत कीमती होता है, जिसका कोई मोल न लगाया जा सके।"
         },
         {
-          "text": "$-10$ and $-3$",
-          "explanation": "Incorrect. $(-10) + (-3) = -13$, not $-7$."
+          "text": "ਬਹੁਤ ਛੋਟਾ",
+          "explanation": "गलत। 'ਬਹੁਤ ਛੋਟਾ' (बहुत छोटा / very small) आकार बताता है, कीमत नहीं।"
         }
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$-10$ and $3$",
-      "explanation": "Let the two integers be $a$ and $b$. We need $a + b = -7$ and $a - b = -13$. Adding both gives $2a = -20 \\Rightarrow a = -10$. Then $b = -7 - (-10) = 3$."
+      "correctIndex": 2,
+      "correctAnswer": "ਜਿਸ ਦਾ ਕੋਈ ਮੁੱਲ ਨਾ ਹੋਵੇ (ਬਹੁਤ ਕੀਮਤੀ)",
+      "explanation": "पंजाबी में **'ਅਨਮੋਲ'** हिंदी के 'अनमोल' (priceless) के समान है। 'ਅਨ-' उपसर्ग और 'ਮੋਲ' (मोल/कीमत) से मिलकर इसका अर्थ बनता है—जिसका कोई मोल न हो, अर्थात अत्यंत कीमती।"
     },
     {
       "id": "q2",
       "type": "mcq",
-      "category": "Operations with Integers",
+      "category": "Reading Comprehension",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "A carrom coin starts at $0$ and undergoes two strikes $a$ and $b$ as shown in the diagram, landing at final position $P = a + b$. Which statement about $a$ and $b$ is correct?",
-      "passageId": "",
-      "tag": "Number Line Model",
-      "hint": "Rightward movement is positive, leftward movement is negative. Since $P$ is to the left of $0$, compare the lengths of the arrows.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "Number line showing a carrom coin starting at 0, moving right by a, then moving left by b to reach final position P on the negative side.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(7, 3.2))\nax.annotate('', xy=(6.5, 0), xytext=(-6.5, 0), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=2))\nax.plot([0, 0], [-0.25, 0.25], color='#0F172A', lw=2)\nax.text(0, -0.55, '$0$', ha='center', va='top', fontsize=12, color='#0F172A', fontweight='bold')\nax.text(6.3, -0.5, '$+$ve', ha='right', va='top', fontsize=11, color='#0F172A')\nax.text(-6.3, -0.5, '$-$ve', ha='left', va='top', fontsize=11, color='#0F172A')\n\n# Movement a: 0 to +3.5\nax.annotate('', xy=(3.5, 0.6), xytext=(0, 0.6), arrowprops=dict(arrowstyle='->', color='#2563EB', lw=2.5))\nax.text(1.75, 0.85, '$a$', ha='center', va='bottom', fontsize=13, color='#2563EB', fontweight='bold')\n\n# Movement b: +3.5 to -2.5\nax.annotate('', xy=(-2.5, 1.5), xytext=(3.5, 1.5), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2.5))\nax.text(0.5, 1.75, '$b$', ha='center', va='bottom', fontsize=13, color='#DC2626', fontweight='bold')\n\n# Final position P\nax.plot([-2.5, -2.5], [-0.25, 1.5], color='#DC2626', linestyle='--', lw=1.2)\nax.plot(3.5, 0, 'o', color='#2563EB', markersize=5)\nax.plot(-2.5, 0, 'o', color='#DC2626', markersize=8)\nax.text(-2.5, -0.55, '$P$', ha='center', va='top', fontsize=12, color='#DC2626', fontweight='bold')\n\nax.set_xlim(-7, 7)\nax.set_ylim(-1.2, 2.5)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
+      "difficulty": "easy",
+      "passageId": "p1",
+      "tag": "ਅਣਡਿੱਠਾ ਪੈਰ੍ਹਾ",
+      "question": "ਪੈਰ੍ਹੇ ਅਨੁਸਾਰ ਮਨੁੱਖ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਦੁਸ਼ਮਣ ਕੌਣ ਹੈ?",
+      "hint": "Paragraph 2 की अंतिम पंक्ति ध्यान से पढ़ें—यह हमें तरक्की के रास्ते से पीछे धकेल देता है।",
       "options": [
         {
-          "text": "$a$ is positive, $b$ is negative, and the magnitude of $b$ is greater than the magnitude of $a$.",
-          "explanation": "Correct. $a$ points right ($+$), $b$ points left ($-$), and since $P$ ends on the negative side, $|b| > |a|$."
+          "text": "ਆਲਸ",
+          "explanation": "सही। पैराग्राफ 2 में स्पष्ट लिखा है कि 'ਆਲਸ' (आलस्य / laziness) मनुष्य का सबसे बड़ा दुश्मन है।"
         },
         {
-          "text": "$a$ is positive, $b$ is negative, and the magnitude of $a$ is greater than the magnitude of $b$.",
-          "explanation": "Incorrect. If $|a| > |b|$, the final position $P$ would be on the positive side."
+          "text": "ਧਨ",
+          "explanation": "गलत। 'ਧਨ' (धन / wealth) को दुश्मन नहीं बताया गया है।"
         },
         {
-          "text": "Both $a$ and $b$ are negative, with $|b| > |a|$.",
-          "explanation": "Incorrect. Arrow $a$ points to the right, so $a$ is positive."
+          "text": "ਸਮਾਂ",
+          "explanation": "गलत। 'ਸਮਾਂ' (समय / time) को अनमोल ख़ज़ाना बताया गया है, दुश्मन नहीं।"
         },
         {
-          "text": "$a$ is negative, $b$ is positive, and $|a| = |b|$.",
-          "explanation": "Incorrect. If $|a| = |b|$ with opposite signs, $P$ would be at $0$."
+          "text": "ਮਿਹਨਤ",
+          "explanation": "गलत। 'ਮਿਹਨਤ' (मेहनत / hard work) तो सफलता दिलाती है।"
         }
       ],
       "correctIndex": 0,
-      "correctAnswer": "$a$ is positive, $b$ is negative, and the magnitude of $b$ is greater than the magnitude of $a$.",
-      "explanation": "From $0$, arrow $a$ moves rightward (positive) and arrow $b$ moves leftward (negative). Because the final position $P = a + b$ lies to the left of $0$ (negative), the leftward magnitude $|b|$ must exceed the rightward magnitude $|a|$."
+      "correctAnswer": "ਆਲਸ",
+      "explanation": "Paragraph 2 के अनुसार **'ਆਲਸ'** (आलस्य / laziness) मनुष्य का सबसे बड़ा दुश्मन है क्योंकि यह हमें तरक्की (`ਤਰੱਕੀ`) के रास्ते से पीछे धकेल देता है।"
     },
     {
       "id": "q3",
-      "type": "mcq",
-      "category": "Operations with Integers",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "The rectangular arrangement of green ($+1$) and red ($-1$) tokens illustrates a fundamental property of integer multiplication. What is the net integer value represented by the entire box, and which property is shown?",
-      "passageId": "",
-      "tag": "Token Model & Distributive Property",
-      "hint": "Count green ($+8$) and red ($-12$) tokens, or evaluate $4 \\times (2 + (-3))$.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "Rectangular arrangement of 4 rows of tokens, where each row contains 2 green positive (+) tokens and 3 red negative (-) tokens.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6.5, 4.2))\n# Outer box\nouter = patches.FancyBboxPatch((-0.6, -0.6), 6.2, 4.2, boxstyle='round,pad=0.15', linewidth=2, edgecolor='#0F172A', facecolor='#F8FAFC')\nax.add_patch(outer)\n# Divider line between green and red\nax.plot([1.5, 1.5], [-0.5, 3.5], color='#64748B', linestyle='--', lw=1.5)\n\nfor row in range(4):\n    for col in range(2):\n        c = patches.Circle((col, row), 0.35, facecolor='#16A34A', edgecolor='#0F172A', lw=1.5)\n        ax.add_patch(c)\n        ax.text(col, row, '$+$', ha='center', va='center', fontsize=14, color='white', fontweight='bold')\n    for col in range(2, 5):\n        c = patches.Circle((col + 0.1, row), 0.35, facecolor='#DC2626', edgecolor='#0F172A', lw=1.5)\n        ax.add_patch(c)\n        ax.text(col + 0.1, row, '$-$', ha='center', va='center', fontsize=14, color='white', fontweight='bold')\n\nax.text(0.5, -1.05, '$4 \\\\times 2$', ha='center', va='top', fontsize=12, color='#16A34A', fontweight='bold')\nax.text(3.1, -1.05, '$4 \\\\times (-3)$', ha='center', va='top', fontsize=12, color='#DC2626', fontweight='bold')\nax.text(2.5, 3.9, '$4 \\\\times (2 + (-3))$', ha='center', va='bottom', fontsize=13, color='#0F172A', fontweight='bold')\n\nax.set_aspect('equal')\nax.set_xlim(-1.2, 6.2)\nax.set_ylim(-1.7, 4.6)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$-4$; Distributive property of multiplication over addition",
-          "explanation": "Correct. $4 \\times (2 + (-3)) = 4(2) + 4(-3) = 8 + (-12) = -4$."
-        },
-        {
-          "text": "$+4$; Commutative property of multiplication",
-          "explanation": "Incorrect. There are more red tokens ($12$) than green tokens ($8$), so the net value is negative."
-        },
-        {
-          "text": "$-20$; Associative property of multiplication",
-          "explanation": "Incorrect. Positive and negative tokens cancel out as zero pairs."
-        },
-        {
-          "text": "$-4$; Commutative property of addition",
-          "explanation": "Incorrect. The diagram distributes the multiplier $4$ across $(2 + (-3))$."
-        }
+      "type": "match_columns",
+      "category": "Reading Comprehension - Vocabulary",
+      "marks": 2,
+      "difficulty": "easy",
+      "passageId": "p1",
+      "tag": "ਮਿਲਾਨ ਕਰੋ",
+      "question": "ਅਣਡਿੱਠੇ ਪੈਰ੍ਹੇ ਵਿੱਚ ਆਏ ਸ਼ਬਦਾਂ (ਕਾਲਮ ੳ) ਦਾ ਉਹਨਾਂ ਦੇ ਸਹੀ ਅਰਥਾਂ (ਕਾਲਮ ਅ) ਨਾਲ਼ ਮਿਲਾਨ ਕਰੋ:",
+      "hint": "Paragraph 1 और 2 में bold शब्दों को उनके वाक्य के संदर्भ (context) में पढ़ें।",
+      "columnA": [
+        "ਅਨਮੋਲ",
+        "ਸਫਲਤਾ",
+        "ਆਲਸ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$-4$; Distributive property of multiplication over addition",
-      "explanation": "Each of the $4$ rows represents $2 + (-3) = -1$, so the total value is $4 \\times (-1) = -4$. Splitting by colour gives $4 \\times 2 + 4 \\times (-3) = 8 + (-12) = -4$, visually proving the distributive property."
+      "columnB": [
+        "ਕੰਮ ਨਾ ਕਰਨ ਦੀ ਸੁਸਤੀ",
+        "ਕਾਮਯਾਬੀ",
+        "ਬਹੁਤ ਕੀਮਤੀ",
+        "ਬਹੁਤ ਤੇਜ਼ੀ"
+      ],
+      "correctMatches": [
+        "c",
+        "b",
+        "a"
+      ],
+      "correctAnswer": "1-c, 2-b, 3-a",
+      "explanation": "**ਅਨਮੋਲ** = ਬਹੁਤ ਕੀਮਤੀ (अनमोल / priceless, 1-c); **ਸਫਲਤਾ** = ਕਾਮਯਾਬੀ (सफलता / success, 2-b); **ਆਲਸ** = ਕੰਮ ਨਾ ਕਰਨ ਦੀ ਸੁਸਤੀ (आलस्य / laziness, 3-a)।"
     },
     {
       "id": "q4",
-      "type": "mcq",
-      "category": "Operations with Integers",
-      "marks": 1,
+      "type": "short_answer",
+      "category": "Reading Comprehension",
+      "marks": 2,
       "difficulty": "medium",
-      "question": "What is the sign of the product of $17$ negative integers and $24$ positive integers?",
-      "passageId": "",
-      "tag": "Sign of Products",
-      "hint": "Count the number of negative factors: odd count gives negative, even count gives positive.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "Negative",
-          "explanation": "Correct. $17$ is an odd number of negative factors, so the product is negative."
-        },
-        {
-          "text": "Positive",
-          "explanation": "Incorrect. Positive factors do not change the sign; an odd number of negative factors gives a negative product."
-        },
-        {
-          "text": "Zero",
-          "explanation": "Incorrect. None of the integers is zero."
-        },
-        {
-          "text": "Cannot be determined",
-          "explanation": "Incorrect. The sign depends solely on whether the count of negative integers is odd or even."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "Negative",
-      "explanation": "Multiplying any number of positive integers always yields a positive sign. Multiplying an odd number ($17$) of negative integers yields a negative sign. Hence, the overall product is negative."
+      "passageId": "p1",
+      "tag": "ਪ੍ਰਸ਼ਨ-ਉੱਤਰ",
+      "question": "ਅਣਡਿੱਠੇ ਪੈਰ੍ਹੇ ਦੇ ਆਧਾਰ 'ਤੇ **2 ਛੋਟੇ ਨੁਕਤਿਆਂ** ਵਿੱਚ ਉੱਤਰ ਦਿਓ:\n1. ਕਿਹੜੇ ਵਿਦਿਆਰਥੀ ਜੀਵਨ ਵਿੱਚ ਸਫਲਤਾ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ?\n2. ਇਸ ਪੈਰ੍ਹੇ ਤੋਂ ਸਾਨੂੰ ਕੀ ਸਿੱਖਿਆ ਮਿਲਦੀ ਹੈ?",
+      "hint": "Paragraph 1 और 2 देखें। ਸ਼ੁਰੂਆਤ ਇੰਝ ਕਰੋ: '1. ਜਿਹੜੇ ਵਿਦਿਆਰਥੀ... 2. ਇਸ ਪੈਰ੍ਹੇ ਤੋਂ ਸਾਨੂੰ ਇਹ ਸਿੱਖਿਆ ਮਿਲਦੀ ਹੈ ਕਿ...'",
+      "correctAnswer": "1. ਜਿਹੜੇ ਵਿਦਿਆਰਥੀ ਆਪਣਾ ਹਰ ਕੰਮ ਸਮੇਂ ਸਿਰ ਕਰਦੇ ਹਨ, ਉਹ ਜੀਵਨ ਵਿੱਚ ਸਫਲਤਾ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹਨ।\n2. ਇਸ ਪੈਰ੍ਹੇ ਤੋਂ ਸਾਨੂੰ ਇਹ ਸਿੱਖਿਆ ਮਿਲਦੀ ਹੈ ਕਿ ਸਾਨੂੰ ਆਲਸ ਛੱਡ ਕੇ ਸਮੇਂ ਦੀ ਕਦਰ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।",
+      "explanation": "Scoring points (2 marks): (1) 1 mark for stating that students who do every task on time (`ਸਮੇਂ ਸਿਰ`) achieve success (`ਸਫਲਤਾ`). (2) 1 mark for the moral (`ਸਿੱਖਿਆ`) of valuing time (`ਸਮੇਂ ਦੀ ਕਦਰ`) and avoiding laziness (`ਆਲਸ`)."
     },
     {
       "id": "q5",
       "type": "mcq",
-      "category": "Operations with Integers",
+      "category": "Literature - Vocabulary",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "Given that $47 - 56 + 14 - 8 + 2 - 8 + 5 = -4$, what is the value of $-47 + 56 - 14 + 8 - 2 + 8 - 5$?",
-      "passageId": "",
-      "tag": "Additive Inverse Property",
-      "hint": "Multiply the entire given equation by $-1$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "difficulty": "easy",
+      "passageId": "p2",
+      "tag": "ਸ਼ਬਦ-ਅਰਥ",
+      "question": "ਪਾਠ-ਅੰਸ਼ ਵਿੱਚ ਆਏ ਸ਼ਬਦ **'ਬੇਹਾਲ'** ਦਾ ਸਹੀ ਅਰਥ ਕੀ ਹੈ?",
+      "hint": "Paragraph 2 देखें: यह शब्द गर्मी में पैदल चलने वाले यात्रियों की थकी हुई हालत बताता है।",
       "options": [
         {
-          "text": "$4$",
-          "explanation": "Correct. Every term is the additive inverse of the original, so the sum is $-(-4) = 4$."
+          "text": "ਬਹੁਤ ਖ਼ੁਸ਼",
+          "explanation": "गलत। 'ਬਹੁਤ ਖ਼ੁਸ਼' (बहुत खुश / very happy) गर्मी की थकान से मेल नहीं खाता।"
         },
         {
-          "text": "$-4$",
-          "explanation": "Incorrect. Reversing all signs reverses the sign of the result."
+          "text": "ਥੱਕਿਆ ਹੋਇਆ / ਬੁਰੀ ਹਾਲਤ ਵਾਲ਼ਾ",
+          "explanation": "सही। 'ਬੇਹਾਲ' का अर्थ थका हुआ या बुरी हालत वाला (exhausted / distressed) होता है।"
         },
         {
-          "text": "$0$",
-          "explanation": "Incorrect. That would be the sum of both expressions together."
+          "text": "ਬਹੁਤ ਅਮੀਰ",
+          "explanation": "गलत। 'ਬਹੁਤ ਅਮੀਰ' (बहुत अमीर / very rich) इसका अर्थ नहीं है।"
         },
         {
-          "text": "$8$",
-          "explanation": "Incorrect. Multiplying by $-1$ does not double the magnitude."
+          "text": "ਬਹੁਤ ਚਲਾਕ",
+          "explanation": "गलत। 'ਬਹੁਤ ਚਲਾਕ' (बहुत चालाक / very clever) इसका अर्थ नहीं है।"
         }
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$4$",
-      "explanation": "Notice that $-47 + 56 - 14 + 8 - 2 + 8 - 5 = (-1) \\times (47 - 56 + 14 - 8 + 2 - 8 + 5) = (-1) \\times (-4) = 4$."
+      "correctIndex": 1,
+      "correctAnswer": "ਥੱਕਿਆ ਹੋਇਆ / ਬੁਰੀ ਹਾਲਤ ਵਾਲ਼ਾ",
+      "explanation": "पाठ 8 ('ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ') में **'ਬੇਹਾਲ'** का अर्थ थकावट या गर्मी से बुरी हालत होना (exhausted/tiredness) है। यहाँ 'ਬੇ-' उपसर्ग लगा है।"
     },
     {
       "id": "q6",
       "type": "mcq",
-      "category": "Operations with Integers",
+      "category": "Literature - Comprehension",
       "marks": 1,
-      "difficulty": "hard",
-      "question": "If $(-548) \\times 972 = -532656$, what is the value of $(-547) \\times 972$?",
-      "passageId": "",
-      "tag": "Distributive Property",
-      "hint": "Write $-547 = -548 + 1$ and apply the distributive property.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "difficulty": "easy",
+      "passageId": "p2",
+      "tag": "ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ",
+      "question": "ਹਰਦੀਪ ਕੋਲੋਂ ਮਰਿਆ ਹੋਇਆ ਚੂਹਾ ਲੈ ਕੇ ਉਸ ਨੂੰ ਭੁੱਜੇ ਹੋਏ ਛੋਲੇ ਕਿਸ ਨੇ ਦਿੱਤੇ?",
+      "hint": "Paragraph 1 देखें: उस आदमी के पास एक भूखा पालतू जानवर था।",
       "options": [
         {
-          "text": "$-531684$",
-          "explanation": "Correct. $(-548 + 1) \\times 972 = -532656 + 972 = -531684$."
+          "text": "ਸੇਠ ਦੌਲਤ ਚੰਦ ਨੇ",
+          "explanation": "गलत। सेठ दौलत चंद ने तो गुस्से में मरा हुआ चूहा उधार दिया था।"
         },
         {
-          "text": "$-533628$",
-          "explanation": "Incorrect. You subtracted $972$ instead of adding $972$."
+          "text": "ਇੱਕ ਲੱਕੜਹਾਰੇ ਨੇ",
+          "explanation": "गलत। लकड़हारों (`ਲੱਕੜਹਾਰੇ`) से हरदीप ने बाद में लकड़ियाँ खरीदी थीं।"
         },
         {
-          "text": "$-532108$",
-          "explanation": "Incorrect. You added $548$ instead of $972$."
+          "text": "ਹਰਦੀਪ ਦੀ ਮਾਂ ਨੇ",
+          "explanation": "गलत। हरदीप की माँ ने उसे शहर जाकर काम ढूँढने की सलाह दी थी।"
         },
         {
-          "text": "$531684$",
-          "explanation": "Incorrect. The product of a negative and a positive integer must be negative."
+          "text": "ਭੁੱਖੀ ਬਿੱਲੀ ਵਾਲ਼ੇ ਆਦਮੀ ਨੇ",
+          "explanation": "सही। रास्ते में एक आदमी के पास भूखी बिल्ली (`ਭੁੱਖੀ ਬਿੱਲੀ`) थी, जिसने चूहे के बदले भुने हुए चने दिए।"
         }
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$-531684$",
-      "explanation": "Using the distributive property: $(-547) \\times 972 = (-548 + 1) \\times 972 = (-548 \\times 972) + (1 \\times 972) = -532656 + 972 = -531684$."
+      "correctIndex": 3,
+      "correctAnswer": "ਭੁੱਖੀ ਬਿੱਲੀ ਵਾਲ਼ੇ ਆਦਮੀ ਨੇ",
+      "explanation": "पाठ 8 के अनुसार रास्ते में मिले एक आदमी के पास **ਭੁੱਖੀ ਬਿੱਲੀ** (भूखी बिल्ली) थी। उसने अपनी बिल्ली के लिए मरा हुआ चूहा लेकर बदले में हरदीप को **ਭੁੱਜੇ ਹੋਏ ਛੋਲੇ** (भुने हुए चने) दिए।"
     },
     {
       "id": "q7",
-      "type": "mcq",
-      "category": "Operations with Integers",
+      "type": "fill_blank",
+      "category": "Literature - Comprehension",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "Based on the mining elevator case study and shaft diagram, if the elevator starts at $+20$ m above ground and descends for $35$ minutes, what is its final position?",
-      "passageId": "p1",
-      "tag": "Integer Word Problems",
-      "hint": "Final Position $= \\text{Starting Position} + (\\text{Time} \\times \\text{Velocity})$.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "Vertical mining shaft scale showing ground level at 0 m, starting level at +20 m, and depths down to -160 m.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(4.5, 5.5))\n# Ground surface\nax.fill_between([-2, 2], 0, 40, color='#E0F2FE', alpha=0.5)\nax.fill_between([-2, 2], -170, 0, color='#FEF3C7', alpha=0.6)\nax.plot([-2, 2], [0, 0], color='#0F172A', lw=2.5)\nax.text(-1.85, 4, 'Ground ($0$ m)', ha='left', va='bottom', fontsize=10, color='#0F172A', fontweight='bold')\n\n# Vertical shaft\nshaft = patches.Rectangle((-0.35, -165), 0.7, 200, linewidth=2, edgecolor='#0F172A', facecolor='#F1F5F9')\nax.add_patch(shaft)\n\n# Tick marks\nfor y in [20, 0, -40, -80, -120, -160]:\n    ax.plot([0.35, 0.55], [y, y], color='#0F172A', lw=1.5)\n    lbl = f'$+{y}$ m' if y > 0 else f'${y}$ m'\n    ax.text(0.65, y, lbl, ha='left', va='center', fontsize=10, color='#0F172A')\n\n# Elevator cabin at +20\ncab = patches.Rectangle((-0.25, 12), 0.5, 16, linewidth=1.8, edgecolor='#2563EB', facecolor='#93C5FD')\nax.add_patch(cab)\nax.annotate('', xy=(0, -115), xytext=(0, 10), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2.5, ls='--'))\nax.text(-0.45, -55, '$-4$ m/min\\nfor $35$ min', ha='right', va='center', fontsize=10, color='#DC2626', fontweight='bold')\n\nax.set_xlim(-2.1, 2.1)\nax.set_ylim(-175, 45)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$-120$ m",
-          "explanation": "Correct. $20 + 35 \\times (-4) = 20 - 140 = -120$ m."
-        },
-        {
-          "text": "$-140$ m",
-          "explanation": "Incorrect. This ignores the starting position of $+20$ m."
-        },
-        {
-          "text": "$-160$ m",
-          "explanation": "Incorrect. You subtracted $20$ instead of adding $+20$."
-        },
-        {
-          "text": "$+120$ m",
-          "explanation": "Incorrect. Descending moves the elevator below ground (negative)."
-        }
+      "difficulty": "easy",
+      "passageId": "",
+      "tag": "ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ",
+      "question": "ਪਾਠ 8 ('ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ') ਦੇ ਆਧਾਰ 'ਤੇ ਬ੍ਰੈਕਟ ਵਿੱਚੋਂ ਸਹੀ ਸ਼ਬਦ ਚੁਣ ਕੇ ਖਾਲੀ ਥਾਂ ਭਰੋ (**ਚਾਂਦੀ / ਸੋਨੇ / ਲੋਹੇ**):\nਅਮੀਰ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹਰਦੀਪ ਨੇ ਆਪਣਾ ਕਰਜ਼ਾ ਵਾਪਸ ਕਰਨ ਲਈ ___ ਦਾ ਚੂਹਾ ਬਣਵਾਇਆ।",
+      "hint": "याद करें: हरदीप ने सबसे कीमती पीली धातु का चूहा बनवाकर सेठ दौलत चंद को लौटाया था।",
+      "blanks": [
+        "ਸੋਨੇ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$-120$ m",
-      "explanation": "Starting position $= +20$ m. Distance descended in $35$ minutes $= 35 \\times (-4) = -140$ m. Final position $= 20 + (-140) = -120$ m."
+      "correctAnswer": "ਸੋਨੇ",
+      "explanation": "जब हरदीप खिलौनों की दुकान (`ਖਿਡੌਣਿਆਂ ਦੀ ਦੁਕਾਨ`) से अमीर हो गया, तो उसने अपना क़र्ज़ (`ਕਰਜ਼ਾ`) चुकाने के लिए **ਸੋਨੇ** (सोने / gold) का चूहा बनवाकर सेठ दौलत चंद को दिया।"
     },
     {
       "id": "q8",
-      "type": "mcq",
-      "category": "Operations with Integers",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "If the elevator is currently at $-150$ m and ascends for $20$ minutes, where will it be?",
-      "passageId": "p1",
-      "tag": "Integer Word Problems",
-      "hint": "Ascent velocity is $+6$ m/min.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$-30$ m",
-          "explanation": "Correct. $-150 + 20 \\times 6 = -150 + 120 = -30$ m."
-        },
-        {
-          "text": "$+30$ m",
-          "explanation": "Incorrect. $120$ is less than $150$, so it remains below ground."
-        },
-        {
-          "text": "$-270$ m",
-          "explanation": "Incorrect. Ascending increases the height, not decreases it."
-        },
-        {
-          "text": "$-70$ m",
-          "explanation": "Incorrect. You used the descent speed ($4$) instead of ascent speed ($6$)."
-        }
+      "type": "match_columns",
+      "category": "Literature - Vocabulary",
+      "marks": 2,
+      "difficulty": "easy",
+      "passageId": "",
+      "tag": "ਸ਼ਬਦ-ਅਰਥ",
+      "question": "ਪਾਠ 8 ('ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ') ਵਿੱਚ ਆਏ ਸ਼ਬਦਾਂ (ਕਾਲਮ ੳ) ਦਾ ਉਹਨਾਂ ਦੇ ਸਹੀ ਅਰਥਾਂ (ਕਾਲਮ ਅ) ਨਾਲ਼ ਮਿਲਾਨ ਕਰੋ:",
+      "hint": "पाठ 8 के शब्द-अर्थ (glossary) याद करें—'ਵਿਧਵਾ' परिवार से जुड़ा है, 'ਵਿਆਜ' और 'ਕਰਜ਼ਾ' पैसे से जुड़े हैं।",
+      "columnA": [
+        "ਵਿਧਵਾ",
+        "ਵਿਆਜ",
+        "ਕਰਜ਼ਾ",
+        "ਅਸੀਸ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$-30$ m",
-      "explanation": "Starting position $= -150$ m. Ascent in $20$ minutes $= 20 \\times 6 = +120$ m. Final position $= -150 + 120 = -30$ m."
+      "columnB": [
+        "ਉਧਾਰ ਲਏ ਪੈਸੇ",
+        "ਆਸ਼ੀਰਵਾਦ",
+        "ਜਿਸ ਦਾ ਪਤੀ ਮਰ ਗਿਆ ਹੋਵੇ",
+        "ਸੂਦ",
+        "ਵਪਾਰ ਕਰਨ ਵਾਲ਼ਾ"
+      ],
+      "correctMatches": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
+      "correctAnswer": "1-c, 2-d, 3-a, 4-b",
+      "explanation": "पाठ 8 के शब्द-अर्थ: **ਵਿਧਵਾ** = ਜਿਸ ਦਾ ਪਤੀ ਮਰ ਗਿਆ ਹੋਵੇ (widow, 1-c); **ਵਿਆਜ** = ਸੂਦ (interest, 2-d); **ਕਰਜ਼ਾ** = ਉਧਾਰ ਲਏ ਪੈਸੇ (debt, 3-a); **ਅਸੀਸ** = ਆਸ਼ੀਰਵਾਦ (blessing, 4-b)।"
     },
     {
       "id": "q9",
-      "type": "mcq",
-      "category": "Operations with Integers",
+      "type": "short_answer",
+      "category": "Literature - Comprehension",
       "marks": 2,
-      "difficulty": "hard",
-      "question": "The elevator starts at $+18$ m, descends for $42$ minutes, stops, and then ascends until it reaches $-30$ m. For how many minutes did it ascend?",
-      "passageId": "p1",
-      "tag": "Multi-step Integer Operations",
-      "hint": "First find the lowest point reached, then divide the required upward distance by $+6$ m/min.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$20$ minutes",
-          "explanation": "Correct. Lowest point $= 18 + 42(-4) = -150$ m. Upward distance to $-30$ m is $120$ m, taking $120 \\div 6 = 20$ minutes."
-        },
-        {
-          "text": "$25$ minutes",
-          "explanation": "Incorrect. Check the starting height of $+18$ m."
-        },
-        {
-          "text": "$30$ minutes",
-          "explanation": "Incorrect. $30 \\times 6 = 180$ m, which would take it to $+30$ m."
-        },
-        {
-          "text": "$18$ minutes",
-          "explanation": "Incorrect. $18 \\times 6 = 108$ m, which only reaches $-42$ m."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$20$ minutes",
-      "explanation": "After $42$ minutes of descent from $+18$ m, position $= 18 + 42 \\times (-4) = 18 - 168 = -150$ m. To reach $-30$ m, it must ascend by $(-30) - (-150) = 120$ m. Time taken $= 120 \\div 6 = 20$ minutes."
+      "difficulty": "medium",
+      "passageId": "p2",
+      "tag": "ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ",
+      "question": "ਪਾਠ-ਅੰਸ਼ ਦੇ ਆਧਾਰ 'ਤੇ **2 ਛੋਟੇ ਨੁਕਤਿਆਂ** ਵਿੱਚ ਉੱਤਰ ਦਿਓ:\n1. ਹਰਦੀਪ ਗਰਮੀਆਂ ਦੇ ਦਿਨਾਂ ਵਿੱਚ ਕਿੱਥੇ ਅਤੇ ਕੀ-ਕੀ ਲੈ ਕੇ ਬੈਠ ਗਿਆ?\n2. ਯਾਤਰੀ ਉਸ ਨੂੰ ਪੈਸੇ ਕਿਉਂ ਦਿੰਦੇ ਸਨ?",
+      "hint": "Paragraph 2 देखें। ਸ਼ੁਰੂਆਤ ਇੰਝ ਕਰੋ: '1. ਹਰਦੀਪ ਮਿੱਟੀ ਦੇ ਘੜੇ ਵਿੱਚ... 2. ਹਰਦੀਪ ਯਾਤਰੀਆਂ ਨੂੰ...'",
+      "correctAnswer": "1. ਹਰਦੀਪ ਮਿੱਟੀ ਦੇ ਘੜੇ ਵਿੱਚ ਪਾਣੀ ਅਤੇ ਭੁੱਜੇ ਹੋਏ ਛੋਲੇ ਲੈ ਕੇ ਸੜਕ ਦੇ ਕੰਢੇ ਇੱਕ ਰੁੱਖ ਦੀ ਛਾਂ ਹੇਠਾਂ ਬੈਠ ਗਿਆ।\n2. ਹਰਦੀਪ ਗਰਮੀ ਨਾਲ ਬੇਹਾਲ ਯਾਤਰੀਆਂ ਨੂੰ ਠੰਢਾ ਪਾਣੀ ਪਿਲਾਉਂਦਾ ਅਤੇ ਭੁੱਜੇ ਛੋਲੇ ਖਾਣ ਨੂੰ ਦਿੰਦਾ ਸੀ, ਜਿਸ ਦੇ ਬਦਲੇ ਉਹ ਉਸ ਨੂੰ ਪੈਸੇ ਦਿੰਦੇ ਸਨ।",
+      "explanation": "Scoring points (2 marks): (1) Mentioning the clay pot of water (`ਮਿੱਟੀ ਦੇ ਘੜੇ ਵਿੱਚ ਪਾਣੀ`), roasted chickpeas (`ਭੁੱਜੇ ਹੋਏ ਛੋਲੇ`), and sitting under a tree shade (`ਰੁੱਖ ਦੀ ਛਾਂ ਹੇਠਾਂ`). (2) Serving cold water and chickpeas to tired travellers (`ਬੇਹਾਲ ਯਾਤਰੀ`)."
     },
     {
       "id": "q10",
-      "type": "mcq",
-      "category": "Operations with Integers",
+      "type": "short_answer",
+      "category": "Literature - Moral",
       "marks": 2,
       "difficulty": "medium",
-      "question": "Evaluate the expression: $\\frac{280 \\times (-7)}{(-8) \\times (-35)}$",
       "passageId": "",
-      "tag": "Division of Integers",
-      "hint": "Cancel common factors first and carefully determine the sign of numerator and denominator.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$-7$",
-          "explanation": "Correct. Numerator is $-1960$, denominator is $+280$, so $-1960 \\div 280 = -7$."
-        },
-        {
-          "text": "$7$",
-          "explanation": "Incorrect. The denominator is positive ($(-8)\\times(-35) = +280$), while the numerator is negative."
-        },
-        {
-          "text": "$-1$",
-          "explanation": "Incorrect. Check the division of $280 \\times 7$ by $280$."
-        },
-        {
-          "text": "$-49$",
-          "explanation": "Incorrect. $8 \\times 35 = 280$, which cancels the $280$ in the numerator."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$-7$",
-      "explanation": "Denominator: $(-8) \\times (-35) = +280$. Numerator: $280 \\times (-7)$. Therefore, $\\frac{280 \\times (-7)}{280} = -7$."
+      "tag": "ਸਿੱਖਿਆ",
+      "question": "ਪਾਠ 8 ('ਚੂਹੇ ਵਾਲ਼ਾ ਸੇਠ') ਦੇ ਆਧਾਰ 'ਤੇ **2 ਛੋਟੇ ਨੁਕਤਿਆਂ** ਵਿੱਚ ਉੱਤਰ ਦਿਓ:\n1. ਸੇਠ ਦੌਲਤ ਚੰਦ ਨੇ ਹਰਦੀਪ ਤੋਂ ਪ੍ਰਭਾਵਿਤ ਹੋ ਕੇ ਕੀ ਕੀਤਾ?\n2. ਇਸ ਕਹਾਣੀ ਤੋਂ ਸਾਨੂੰ ਕੀ ਸਿੱਖਿਆ ਮਿਲਦੀ ਹੈ?",
+      "hint": "कहानी का अंत और पाठ का उद्देश्य याद करें। ਸ਼ੁਰੂਆਤ ਇੰਝ ਕਰੋ: '1. ਸੇਠ ਦੌਲਤ ਚੰਦ ਨੇ ਹਰਦੀਪ ਤੋਂ ਪ੍ਰਭਾਵਿਤ ਹੋ ਕੇ... 2. ਇਸ ਕਹਾਣੀ ਤੋਂ ਸਾਨੂੰ ਇਹ ਸਿੱਖਿਆ ਮਿਲਦੀ ਹੈ ਕਿ...'",
+      "correctAnswer": "1. ਸੇਠ ਦੌਲਤ ਚੰਦ ਨੇ ਹਰਦੀਪ ਤੋਂ ਪ੍ਰਭਾਵਿਤ ਹੋ ਕੇ ਆਪਣੀ ਧੀ ਦਾ ਵਿਆਹ ਹਰਦੀਪ ਨਾਲ਼ ਕਰ ਦਿੱਤਾ।\n2. ਇਸ ਕਹਾਣੀ ਤੋਂ ਸਾਨੂੰ ਇਹ ਸਿੱਖਿਆ ਮਿਲਦੀ ਹੈ ਕਿ ਸੱਚੀ ਮਿਹਨਤ, ਹਿੰਮਤ ਅਤੇ ਸੂਝ-ਬੂਝ ਨਾਲ਼ ਮਨੁੱਖ ਵੱਡੀ ਸਫਲਤਾ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦਾ ਹੈ।",
+      "explanation": "Scoring points (2 marks): (1) 1 mark for stating that Seth Daulat Chand married his daughter (`ਆਪਣੀ ਧੀ ਦਾ ਵਿਆਹ`) to Hardeep. (2) 1 mark for the moral (`ਸਿੱਖਿਆ`): true hard work (`ਸੱਚੀ ਮਿਹਨਤ`) and wisdom lead to success."
     },
     {
       "id": "q11",
       "type": "mcq",
-      "category": "Operations with Integers",
-      "marks": 2,
-      "difficulty": "hard",
-      "question": "In a competitive test, $+4$ marks are awarded for each correct answer and $-2$ marks for each incorrect answer. Anita answered all questions and scored $40$ marks, with $15$ correct answers. How many total questions were in the test?",
-      "passageId": "",
-      "tag": "Integer Applications",
-      "hint": "Calculate marks from correct answers, find marks lost, divide by $-2$ to get wrong answers, then add.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "category": "Literature - Poetry Vocabulary",
+      "marks": 1,
+      "difficulty": "easy",
+      "passageId": "p3",
+      "tag": "ਸ਼ਬਦ-ਅਰਥ",
+      "question": "ਕਾਵਿ-ਟੋਟੇ ਵਿੱਚ ਆਏ ਸ਼ਬਦ **'ਵਿਲੱਖਣ'** ਦਾ ਸਹੀ ਅਰਥ ਕੀ ਹੈ?",
+      "hint": "कविता की दूसरी पंक्ति पढ़ें: राष्ट्रीय चिह्न देश की कैसी पहचान दर्शाते हैं?",
       "options": [
         {
-          "text": "$25$",
-          "explanation": "Correct. $15$ correct gives $+60$. To get $40$, she lost $20$ marks, meaning $10$ wrong answers. Total $= 15 + 10 = 25$."
+          "text": "ਅਨੋਖੀ / ਵੱਖਰੀ",
+          "explanation": "सही। 'ਵਿਲੱਖਣ' का अर्थ अनोखी या विशिष्ट (unique) होता है।"
         },
         {
-          "text": "$10$",
-          "explanation": "Incorrect. $10$ is the number of incorrect answers, not the total number of questions."
+          "text": "ਪੁਰਾਣੀ",
+          "explanation": "गलत। 'ਪੁਰਾਣੀ' (पुरानी / old) इसका अर्थ नहीं है।"
         },
         {
-          "text": "$20$",
-          "explanation": "Incorrect. Check the marks deducted per wrong answer ($-2$)."
+          "text": "ਕਮਜ਼ੋਰ",
+          "explanation": "गलत। 'ਕਮਜ਼ੋਰ' (कमज़ोर / weak) इसका अर्थ नहीं है।"
         },
         {
-          "text": "$35$",
-          "explanation": "Incorrect. $20$ wrong answers would deduct $40$ marks, leaving $20$ marks."
+          "text": "ਸਧਾਰਨ",
+          "explanation": "गलत। 'ਸਧਾਰਨ' (साधारण / ordinary) तो 'ਵਿਲੱਖਣ' का विलोम है।"
         }
       ],
       "correctIndex": 0,
-      "correctAnswer": "$25$",
-      "explanation": "Marks from $15$ correct answers $= 15 \\times 4 = 60$. Since her final score is $40$, marks from incorrect answers $= 40 - 60 = -20$. Number of incorrect answers $= (-20) \\div (-2) = 10$. Total questions $= 15 + 10 = 25$."
+      "correctAnswer": "ਅਨੋਖੀ / ਵੱਖਰੀ",
+      "explanation": "पाठ 9 ('ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ') की शब्दावली के अनुसार **'ਵਿਲੱਖਣ'** का अर्थ **ਅਨੋਖੀ** (अनोखी / unique) होता है।"
     },
     {
       "id": "q12",
       "type": "mcq",
-      "category": "Operations with Integers",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "Using the numbers $3, -2, 5, 6$ each exactly once and the operations $+, -, \\times$ each exactly once (with brackets as necessary), what is the **maximum possible** value of the expression?",
-      "passageId": "",
-      "tag": "Maximizing Integer Expressions",
-      "hint": "To maximize, try to create a large positive product by subtracting a negative number inside brackets.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "category": "Literature - Poetry Comprehension",
+      "marks": 1,
+      "difficulty": "easy",
+      "passageId": "p3",
+      "tag": "ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ",
+      "question": "ਕਾਵਿ-ਟੋਟੇ ਅਨੁਸਾਰ **'ਵੰਦੇ ਮਾਤਰਮ'** ਕੀ ਅਖਵਾਉਂਦਾ ਹੈ?",
+      "hint": "कविता की अंतिम दो पंक्तियाँ ध्यान से पढ़ें—'ਗਾਣ' (Anthem) और 'ਗੀਤ' (Song) के अंतर पर ध्यान दें।",
       "options": [
         {
-          "text": "$63$",
-          "explanation": "Incorrect. Check $(6 - (-2)) \\times (5 + 3)$."
+          "text": "ਰਾਸ਼ਟਰੀ ਝੰਡਾ",
+          "explanation": "गलत। 'ਤਿਰੰਗਾ' हमारा राष्ट्रीय झंडा (`ਰਾਸ਼ਟਰੀ ਝੰਡਾ`) है।"
         },
         {
-          "text": "$64$",
-          "explanation": "Correct. $(6 - (-2)) \\times (5 + 3) = 8 \\times 8 = 64$, using $-$, $\\times$, and $+$ each exactly once."
+          "text": "ਰਾਸ਼ਟਰੀ ਗਾਣ",
+          "explanation": "गलत। 'ਜਨ-ਗਨ-ਮਨ' हमारा राष्ट्रीय गान (`ਰਾਸ਼ਟਰੀ ਗਾਣ` / National Anthem) है।"
         },
         {
-          "text": "$60$",
-          "explanation": "Incorrect. $6 \\times (5 + 3 - (-2)) = 60$, which is smaller than $64$."
+          "text": "ਰਾਸ਼ਟਰੀ ਗੀਤ",
+          "explanation": "सही। कविता में लिखा है: 'ਵੰਦੇ ਮਾਤਰਮ ਅਖਵਾਏ ਰਾਸ਼ਟਰੀ ਗੀਤ' (National Song)।"
         },
         {
-          "text": "$55$",
-          "explanation": "Incorrect. $(6 + 5) \\times (3 - (-2)) = 55$, which is smaller than $64$."
+          "text": "ਰਾਸ਼ਟਰੀ ਪ੍ਰਤੀਕ",
+          "explanation": "गलत। 'ਸਾਰਨਾਥ ਸ਼ੇਰ' हमारा राष्ट्रीय प्रतीक (`ਰਾਸ਼ਟਰੀ ਪ੍ਰਤੀਕ`) है।"
         }
       ],
-      "correctIndex": 1,
-      "correctAnswer": "$64$",
-      "explanation": "To maximize the product, we want two large factors. Using $-$, $\\times$, and $+$ each once: $(6 - (-2)) \\times (5 + 3) = (6 + 2) \\times 8 = 8 \\times 8 = 64$. Checking alternatives: $6 \\times (5 + 3 - (-2)) = 60$ and $(6 + 5) \\times (3 - (-2)) = 55$. Thus, $64$ is the maximum."
+      "correctIndex": 2,
+      "correctAnswer": "ਰਾਸ਼ਟਰੀ ਗੀਤ",
+      "explanation": "ध्यान रखने योग्य अंतर: **'ਜਨ-ਗਨ-ਮਨ'** = **ਰਾਸ਼ਟਰੀ ਗਾਣ** (National Anthem) और **'ਵੰਦੇ ਮਾਤਰਮ'** = **ਰਾਸ਼ਟਰੀ ਗੀਤ** (National Song)।"
     },
     {
       "id": "q13",
-      "type": "mcq",
-      "category": "Operations with Integers",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "The pattern machine shown in the diagram applies the same two arithmetic operations to every row of three integers. Identify the hidden rule and find the missing output for the bottom row.",
+      "type": "fill_blank",
+      "category": "Literature - Poetry Comprehension",
+      "marks": 1,
+      "difficulty": "easy",
       "passageId": "",
-      "tag": "Pattern Recognition with Integers",
-      "hint": "Notice that $4 - 8 \\times (-3) = 4 + 24 = 28$. Test $a - (b \\times c)$ on all rows.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "A pattern machine table showing 5 rows of three integer inputs producing an output, with the final output marked as a question mark.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6.2, 5.2))\nframe = patches.FancyBboxPatch((0.2, 0.2), 7.6, 5.8, boxstyle='round,pad=0.15', lw=2, edgecolor='#2563EB', facecolor='#F8FAFC')\nax.add_patch(frame)\nax.text(4.0, 5.65, 'INTEGER PATTERN MACHINE', ha='center', va='center', fontsize=12, color='#2563EB', fontweight='bold')\n\nrows = [\n    ('$4$', '$8$', '$-3$', '$28$'),\n    ('$6$', '$9$', '$6$', '$-48$'),\n    ('$2$', '$3$', '$-2$', '$8$'),\n    ('$-9$', '$5$', '$-8$', '$31$'),\n    ('$-16$', '$-6$', '$-9$', '$?$')\n]\n\nfor idx, (a, b, c, out) in enumerate(rows):\n    y = 4.7 - idx * 0.98\n    for x, val in zip([1.0, 2.6, 4.2], [a, b, c]):\n        box = patches.Rectangle((x - 0.55, y - 0.32), 1.1, 0.64, lw=1.5, edgecolor='#0F172A', facecolor='#E2E8F0')\n        ax.add_patch(box)\n        ax.text(x, y, val, ha='center', va='center', fontsize=11, color='#0F172A', fontweight='bold')\n    for x_op in [1.8, 3.4]:\n        circ = patches.Circle((x_op, y), 0.18, lw=1.2, edgecolor='#94A3B8', facecolor='white', ls='--')\n        ax.add_patch(circ)\n    ax.annotate('', xy=(5.7, y), xytext=(4.9, y), arrowprops=dict(arrowstyle='->', color='#0F172A', lw=1.8))\n    fc = '#FEE2E2' if out == '$?$' else '#FEF08A'\n    ec = '#DC2626' if out == '$?$' else '#CA8A04'\n    obox = patches.FancyBboxPatch((5.85, y - 0.32), 1.4, 0.64, boxstyle='round,pad=0.05', lw=1.8, edgecolor=ec, facecolor=fc)\n    ax.add_patch(obox)\n    ax.text(6.55, y, out, ha='center', va='center', fontsize=12, color='#0F172A', fontweight='bold')\n\nax.set_xlim(-0.1, 8.1)\nax.set_ylim(-0.1, 6.3)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$-70$",
-          "explanation": "Correct. Using $a - b \\times c$: $(-16) - (-6) \\times (-9) = -16 - 54 = -70$."
-        },
-        {
-          "text": "$38$",
-          "explanation": "Incorrect. $(-6) \\times (-9) = +54$, and $-16 - 54 = -70$, not $-16 + 54$."
-        },
-        {
-          "text": "$70$",
-          "explanation": "Incorrect. Watch the negative signs in $-16 - 54$."
-        },
-        {
-          "text": "$-38$",
-          "explanation": "Incorrect. Re-verify the sign of $(-6) \\times (-9)$."
-        }
+      "tag": "ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ",
+      "question": "ਕਵਿਤਾ 'ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ' ਦੇ ਆਧਾਰ 'ਤੇ ਬ੍ਰੈਕਟ ਵਿੱਚੋਂ ਸਹੀ ਸ਼ਬਦ ਚੁਣ ਕੇ ਖਾਲੀ ਥਾਂ ਭਰੋ (**ਅੰਬ / ਬੋਹੜ / ਹਾਕੀ**):\nਵਿਸ਼ਾਲ ___ ਸਾਨੂੰ ਛਾਂ ਵੰਡਦਾ ਹੈ ਅਤੇ ਇਸ ਨੂੰ ਰਾਸ਼ਟਰੀ ਰੁੱਖ ਦਾ ਨਾਂ ਮਿਲਿਆ ਹੈ।",
+      "hint": "कविता याद करें: वह विशाल पेड़ (बरगद / Banyan) जो घनी छाया देता है।",
+      "blanks": [
+        "ਬੋਹੜ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$-70$",
-      "explanation": "Testing the rule $a - (b \\times c)$:\n- $4 - (8 \\times (-3)) = 4 - (-24) = 28$\n- $6 - (9 \\times 6) = 6 - 54 = -48$\n- $2 - (3 \\times (-2)) = 2 - (-6) = 8$\n- $-9 - (5 \\times (-8)) = -9 - (-40) = 31$\nApplying this to $(-16, -6, -9)$: $(-16) - ((-6) \\times (-9)) = -16 - 54 = -70$."
+      "correctAnswer": "ਬੋਹੜ",
+      "explanation": "कविता के अनुसार **'ਬੋਹੜ'** (बरगद का पेड़ / Banyan tree) भारत का राष्ट्रीय वृक्ष (`ਰਾਸ਼ਟਰੀ ਰੁੱਖ`) है। ('ਅੰਬ' राष्ट्रीय फल और 'ਹਾਕੀ' राष्ट्रीय खेल है।)"
     },
     {
       "id": "q14",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Sameeksha wants to tile the rectangular floor shown ($16$ ft $\\times 12$ ft) using the largest possible square tiles of whole-number side length without cutting any tile. How many tiles will she need in total?",
+      "type": "match_columns",
+      "category": "Literature - Poetry Comprehension",
+      "marks": 2,
+      "difficulty": "easy",
       "passageId": "",
-      "tag": "HCF Application",
-      "hint": "First find $\\text{HCF}(16, 12)$ for the tile side, then divide the room area by one tile's area.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "A rectangular room floor measuring 16 ft by 12 ft divided into a grid of square tiles.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6, 4.5))\nrect = patches.Rectangle((0, 0), 16, 12, linewidth=2.5, edgecolor='#2563EB', facecolor='#F1F5F9')\nax.add_patch(rect)\nfor x in [4, 8, 12]:\n    ax.plot([x, x], [0, 12], color='#94A3B8', linestyle='--', linewidth=1.2)\nfor y in [4, 8]:\n    ax.plot([0, 16], [y, y], color='#94A3B8', linestyle='--', linewidth=1.2)\nax.annotate('', xy=(0, 13), xytext=(16, 13), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.5))\nax.text(8, 13.5, '$16$ ft', ha='center', va='bottom', fontsize=12, color='#0F172A', fontweight='bold')\nax.annotate('', xy=(17, 0), xytext=(17, 12), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.5))\nax.text(17.5, 6, '$12$ ft', ha='left', va='center', fontsize=12, color='#0F172A', fontweight='bold')\nax.set_aspect('equal')\nax.set_xlim(-1.5, 20.5)\nax.set_ylim(-1.5, 15.5)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$12$",
-          "explanation": "Correct. Side of tile $= \\text{HCF}(16, 12) = 4$ ft. Number of tiles $= (16 \\div 4) \\times (12 \\div 4) = 4 \\times 3 = 12$."
-        },
-        {
-          "text": "$4$",
-          "explanation": "Incorrect. $4$ ft is the side length of each square tile, not the number of tiles."
-        },
-        {
-          "text": "$48$",
-          "explanation": "Incorrect. $48$ is the LCM of $12$ and $16$, not the number of tiles."
-        },
-        {
-          "text": "$16$",
-          "explanation": "Incorrect. Re-calculate $(16 \\times 12) \\div (4 \\times 4)$."
-        }
+      "tag": "ਮਿਲਾਨ ਕਰੋ",
+      "question": "ਕਵਿਤਾ 'ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ' ਦੇ ਆਧਾਰ 'ਤੇ ਕਾਲਮ ੳ ਦਾ ਕਾਲਮ ਅ ਨਾਲ਼ ਸਹੀ ਮਿਲਾਨ ਕਰੋ:",
+      "hint": "कविता में बताए गए पक्षी (`ਪੰਛੀ`), पशु (`ਪਸ਼ੂ`), फूल (`ਫੁੱਲ`) और नदी (`ਨਦੀ`) को जोड़ें।",
+      "columnA": [
+        "ਮੋਰ",
+        "ਬਾਘ",
+        "ਕਮਲ ਦਾ ਫੁੱਲ",
+        "ਗੰਗਾ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$12$",
-      "explanation": "The largest square tile side is $\\text{HCF}(16, 12) = 4$ ft. Along the length, $16 \\div 4 = 4$ tiles fit; along the breadth, $12 \\div 4 = 3$ tiles fit. Total tiles $= 4 \\times 3 = 12$."
+      "columnB": [
+        "ਰਾਸ਼ਟਰੀ ਪਸ਼ੂ",
+        "ਰਾਸ਼ਟਰੀ ਨਦੀ",
+        "ਰਾਸ਼ਟਰੀ ਪੰਛੀ",
+        "ਰਾਸ਼ਟਰੀ ਫੁੱਲ",
+        "ਰਾਸ਼ਟਰੀ ਖੇਡ"
+      ],
+      "correctMatches": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
+      "correctAnswer": "1-c, 2-a, 3-d, 4-b",
+      "explanation": "**ਮੋਰ** = ਰਾਸ਼ਟਰੀ ਪੰਛੀ (मोर, 1-c); **ਬਾਘ** = ਰਾਸ਼ਟਰੀ ਪਸ਼ੂ (बाघ, 2-a); **ਕਮਲ ਦਾ ਫੁੱਲ** = ਰਾਸ਼ਟਰੀ ਫੁੱਲ (कमल, 3-d); **ਗੰਗਾ** = ਰਾਸ਼ਟਰੀ ਨਦੀ (गंगा, 4-b)।"
     },
     {
       "id": "q15",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 1,
+      "type": "short_answer",
+      "category": "Literature - Poetry Comprehension",
+      "marks": 2,
       "difficulty": "medium",
-      "question": "Using the division ladder shown for $84$ and $180$, what are their HCF and LCM respectively?",
-      "passageId": "",
-      "tag": "Efficient Procedure for HCF & LCM",
-      "hint": "Multiply the left divisors for HCF; multiply the left divisors AND the bottom co-prime quotients for LCM.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "Division ladder for finding HCF and LCM of 84 and 180 with divisors 2, 2, 3 and final co-prime quotients 7 and 15.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5.2, 4.2))\n# Ladder lines\nrows = [('2', '84, 180'), ('2', '42, 90'), ('3', '21, 45'), ('', '7, 15')]\nfor i, (div, vals) in enumerate(rows):\n    y = 3.5 - i * 0.9\n    if div:\n        ax.text(1.2, y, f'${div}$', ha='center', va='center', fontsize=14, color='#DC2626', fontweight='bold')\n        ax.plot([1.8, 1.8], [y - 0.45, y + 0.45], color='#0F172A', lw=2)\n        ax.plot([1.8, 4.8], [y - 0.45, y - 0.45], color='#0F172A', lw=2)\n    color_v = '#2563EB' if i == 3 else '#0F172A'\n    ax.text(3.3, y, vals, ha='center', va='center', fontsize=14, color=color_v, fontweight='bold')\n\n# Brackets/annotations\nax.text(0.3, 2.6, 'Common\\nDivisors', ha='center', va='center', fontsize=9, color='#DC2626')\nax.text(3.3, 0.25, 'Co-prime quotients', ha='center', va='top', fontsize=9, color='#2563EB')\n\nax.set_xlim(-0.5, 5.3)\nax.set_ylim(-0.3, 4.3)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$\\text{HCF} = 12$, $\\text{LCM} = 1260$",
-          "explanation": "Correct. $\\text{HCF} = 2 \\times 2 \\times 3 = 12$; $\\text{LCM} = 12 \\times 7 \\times 15 = 1260$."
-        },
-        {
-          "text": "$\\text{HCF} = 12$, $\\text{LCM} = 840$",
-          "explanation": "Incorrect. $12 \\times 7 \\times 15 = 1260$, not $840$."
-        },
-        {
-          "text": "$\\text{HCF} = 6$, $\\text{LCM} = 1260$",
-          "explanation": "Incorrect. There are two $2$s and one $3$ on the left: $2 \\times 2 \\times 3 = 12$."
-        },
-        {
-          "text": "$\\text{HCF} = 21$, $\\text{LCM} = 180$",
-          "explanation": "Incorrect. $21$ does not divide $180$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$\\text{HCF} = 12$, $\\text{LCM} = 1260$",
-      "explanation": "The product of the common divisors on the left gives $\\text{HCF} = 2 \\times 2 \\times 3 = 12$. Multiplying this by the co-prime bottom row gives $\\text{LCM} = 12 \\times 7 \\times 15 = 1260$."
+      "passageId": "p3",
+      "tag": "ਪ੍ਰਸ਼ਨ-ਉੱਤਰ",
+      "question": "ਕਵਿਤਾ 'ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ' ਦੇ ਆਧਾਰ 'ਤੇ **2 ਛੋਟੇ ਨੁਕਤਿਆਂ** ਵਿੱਚ ਉੱਤਰ ਦਿਓ:\n1. ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ ਦੇਸ਼ ਦੀਆਂ ਕਿਹੜੀਆਂ ਦੋ ਚੀਜ਼ਾਂ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ?\n2. ਸਾਨੂੰ ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹਾਂ ਪ੍ਰਤੀ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",
+      "hint": "पंक्ति 3 और कविता के अंतिम संदेश (सन्मान) को याद करें। ਸ਼ੁਰੂਆਤ ਇੰਝ ਕਰੋ: '1. ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ ਦੇਸ਼ ਦੇ... 2. ਸਾਨੂੰ ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹਾਂ ਦਾ...'",
+      "correctAnswer": "1. ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹ ਦੇਸ਼ ਦੇ ਸੱਭਿਆਚਾਰ ਅਤੇ ਵਿਰਸੇ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ।\n2. ਸਾਨੂੰ ਰਾਸ਼ਟਰੀ ਚਿੰਨ੍ਹਾਂ ਦਾ ਸਦਾ ਸਨਮਾਨ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।",
+      "explanation": "Scoring points (2 marks): (1) Naming culture (`ਸੱਭਿਆਚਾਰ`) and heritage (`ਵਿਰਸਾ`). (2) Always respecting (`ਸਦਾ ਸਨਮਾਨ`) our national symbols."
     },
     {
       "id": "q16",
       "type": "mcq",
-      "category": "Finding Common Ground",
+      "category": "Grammar - Agetar",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "What is the HCF of any two consecutive even numbers?",
+      "difficulty": "easy",
       "passageId": "",
-      "tag": "HCF Properties & Generalisation",
-      "hint": "Test pairs like $(2, 4)$, $(6, 8)$, $(14, 16)$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "tag": "ਅਗੇਤਰ",
+      "question": "ਸ਼ਬਦ **'ਬੇਈਮਾਨ'** ਵਿੱਚ ਕਿਹੜਾ **ਅਗੇਤਰ** ਲੱਗਿਆ ਹੋਇਆ ਹੈ?",
+      "hint": "Rule Formula: ਅਗੇਤਰ (Prefix / उपसर्ग) + ਮੂਲ ਸ਼ਬਦ (Root word) = ਨਵਾਂ ਸ਼ਬਦ। यहाँ मूल शब्द 'ਈਮਾਨ' है।",
       "options": [
         {
-          "text": "$2$",
-          "explanation": "Correct. Consecutive even numbers are $2k$ and $2k+2 = 2(k+1)$. Since $k$ and $k+1$ are co-prime, their HCF is $2$."
+          "text": "ਈਮਾਨ",
+          "explanation": "गलत। 'ਈਮਾਨ' मूल शब्द (root word) है, उपसर्ग नहीं।"
         },
         {
-          "text": "$1$",
-          "explanation": "Incorrect. Both numbers are even, so $2$ is always a common factor."
+          "text": "ਬੇ",
+          "explanation": "सही। 'ਬੇ' + 'ਈਮਾਨ' = 'ਬੇਈਮਾਨ' (बेईमान)। यहाँ 'ਬੇ' अगेतर (prefix) है।"
         },
         {
-          "text": "$4$",
-          "explanation": "Incorrect. For example, $\\text{HCF}(6, 8) = 2$, not $4$."
+          "text": "ਮਾਨ",
+          "explanation": "गलत। 'ਮਾਨ' शब्द के अंत में आ रहा है, शुरुआत में नहीं।"
         },
         {
-          "text": "The smaller number",
-          "explanation": "Incorrect. For $(6, 8)$, $6$ does not divide $8$."
+          "text": "ਬੇਈ",
+          "explanation": "गलत। 'ਬੇਈ' निकालने पर 'ਮਾਨ' बचता है, जो इस शब्द का सही मूल अर्थ नहीं देता।"
         }
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$2$",
-      "explanation": "Any two consecutive even numbers can be written as $2k$ and $2(k+1)$. Because consecutive integers $k$ and $k+1$ have $\\text{HCF} = 1$, the HCF of $2k$ and $2(k+1)$ is always $2$."
+      "correctIndex": 1,
+      "correctAnswer": "ਬੇ",
+      "explanation": "**ਅਗੇਤਰ (Prefix) Formula**: मूल शब्द के **आगे** जुड़कर नया अर्थ बनाने वाला शब्दांश। **ਬੇ** (अगेतर) + **ਈਮਾਨ** (मूल शब्द) = **ਬੇਈਮਾਨ**।"
     },
     {
       "id": "q17",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 1,
+      "type": "fill_blank",
+      "category": "Grammar - Agetar",
+      "marks": 2,
       "difficulty": "medium",
-      "question": "What is the HCF of $14 \\times 6$ and $14 \\times 9$?",
       "passageId": "",
-      "tag": "HCF of Multiples",
-      "hint": "Factor out the common multiplier $14$, then find $\\text{HCF}(6, 9)$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$42$",
-          "explanation": "Correct. $\\text{HCF}(14 \\times 6, 14 \\times 9) = 14 \\times \\text{HCF}(6, 9) = 14 \\times 3 = 42$."
-        },
-        {
-          "text": "$14$",
-          "explanation": "Incorrect. $6$ and $9$ also share a common factor of $3$."
-        },
-        {
-          "text": "$28$",
-          "explanation": "Incorrect. $2$ is not a factor of $9$."
-        },
-        {
-          "text": "$252$",
-          "explanation": "Incorrect. $252$ is the LCM, not the HCF."
-        }
+      "tag": "ਅਗੇਤਰ",
+      "question": "ਹੇਠਾਂ ਦਿੱਤੇ ਅਗੇਤਰਾਂ ਅਤੇ ਮੂਲ ਸ਼ਬਦਾਂ ਨੂੰ ਜੋੜ ਕੇ ਸਹੀ ਸ਼ਬਦ ਬਣਾਓ (ਬ੍ਰੈਕਟ ਵਿੱਚੋਂ ਸਹਾਇਤਾ ਲਓ: **ਅਣਜਾਣ / ਉਪਕਾਰ / ਕੁਪੁੱਤਰ**):\n1. ਅਣ + ਜਾਣ = ___\n2. ਉਪ + ਕਾਰ = ___",
+      "hint": "Rule Formula: ਅਗੇਤਰ (आगे का हिस्सा) + ਮੂਲ ਸ਼ਬਦ = पूरा जुड़ा हुआ शब्द (बिना space के लिखें)।",
+      "blanks": [
+        "ਅਣਜਾਣ",
+        "ਉਪਕਾਰ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$42$",
-      "explanation": "Since $14 \\times 6 = 14 \\times 2 \\times 3$ and $14 \\times 9 = 14 \\times 3 \\times 3$, the common part is $14 \\times 3 = 42$."
+      "correctAnswer": "ਅਣਜਾਣ, ਉਪਕਾਰ",
+      "explanation": "1. **ਅਣ** + **ਜਾਣ** = **ਅਣਜਾਣ** (अनजान / unknown)। 2. **ਉਪ** + **ਕਾਰ** = **ਉਪਕਾਰ** (उपकार / favour)।"
     },
     {
       "id": "q18",
       "type": "mcq",
-      "category": "Finding Common Ground",
+      "category": "Grammar - Pichetar",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "If two numbers are both doubled, what happens to their HCF?",
+      "difficulty": "easy",
       "passageId": "",
-      "tag": "Scaling Property of HCF",
-      "hint": "Doubling both numbers introduces one extra factor of $2$ in both prime factorisations.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "tag": "ਪਿਛੇਤਰ",
+      "question": "ਸ਼ਬਦ **'ਇਮਾਨਦਾਰ'** ਵਿੱਚ ਕਿਹੜਾ **ਪਿਛੇਤਰ** ਲੱਗਿਆ ਹੋਇਆ ਹੈ?",
+      "hint": "Rule Formula: ਮੂਲ ਸ਼ਬਦ (Root word) + ਪਿਛੇਤਰ (Suffix / प्रत्यय)। मूल शब्द 'ਇਮਾਨ' के पीछे जुड़ा भाग पहचानें।",
       "options": [
         {
-          "text": "It doubles",
-          "explanation": "Correct. An extra common factor of $2$ is added to both numbers, doubling the HCF."
+          "text": "ਇਮਾਨ",
+          "explanation": "गलत। 'ਇਮਾਨ' मूल शब्द है, जो आगे लगा है।"
         },
         {
-          "text": "It remains the same",
-          "explanation": "Incorrect. The new common factor of $2$ increases the HCF."
+          "text": "ਇਮ",
+          "explanation": "गलत। 'ਇਮ' शब्द के शुरू का अधूरा हिस्सा है।"
         },
         {
-          "text": "It becomes four times",
-          "explanation": "Incorrect. Only one factor of $2$ is common to both, not $2 \\times 2$."
+          "text": "ਆਰ",
+          "explanation": "गलत। 'ਆਰ' निकालने पर 'ਇਮਾਨਦ' बचता है, जो कोई सार्थक शब्द नहीं है।"
         },
         {
-          "text": "It becomes half",
-          "explanation": "Incorrect. Scaling up numbers cannot decrease their HCF."
+          "text": "ਦਾਰ",
+          "explanation": "सही। 'ਇਮਾਨ' (मूल शब्द) + 'ਦਾਰ' (पिछेतर) = 'ਇਮਾਨਦਾਰ' (ईमानदार)।"
         }
       ],
-      "correctIndex": 0,
-      "correctAnswer": "It doubles",
-      "explanation": "Doubling both numbers $a$ and $b$ gives $2a$ and $2b$. Both prime factorisations gain one extra factor of $2$, so $\\text{HCF}(2a, 2b) = 2 \\times \\text{HCF}(a, b)$."
+      "correctIndex": 3,
+      "correctAnswer": "ਦਾਰ",
+      "explanation": "**ਪਿਛੇਤਰ (Suffix) Formula**: मूल शब्द के **पीछे** जुड़ने वाला शब्दांश। **ਇਮਾਨ** + **ਦਾਰ** = **ਇਮਾਨਦਾਰ** (जैसे: ਦੁਕਾਨਦਾਰ, ਸਮਝਦਾਰ)।"
     },
     {
       "id": "q19",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 1,
-      "difficulty": "hard",
-      "question": "Which of the following is true about $A = 5 \\times 7 \\times 11 \\times 11$ and $B = 5 \\times 7 \\times 7 \\times 11 \\times 2$?",
+      "type": "fill_blank",
+      "category": "Grammar - Pichetar",
+      "marks": 2,
+      "difficulty": "medium",
       "passageId": "",
-      "tag": "Factors & Multiples via Prime Factorisation",
-      "hint": "Check if every prime factor of one appears with at least the same multiplicity in the other.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$A$ is neither a factor nor a multiple of $B$.",
-          "explanation": "Correct. $A$ has two $11$s (which $B$ lacks), and $B$ has a $2$ and two $7$s (which $A$ lacks)."
-        },
-        {
-          "text": "$A$ is a factor of $B$.",
-          "explanation": "Incorrect. $A$ has $11^{2}$, whereas $B$ only has $11^{1}$."
-        },
-        {
-          "text": "$A$ is a multiple of $B$.",
-          "explanation": "Incorrect. $B$ has $2$ and $7^{2}$, which are not contained in $A$."
-        },
-        {
-          "text": "$A$ and $B$ are co-prime.",
-          "explanation": "Incorrect. They share common prime factors $5, 7,$ and $11$."
-        }
+      "tag": "ਪਿਛੇਤਰ",
+      "question": "ਬ੍ਰੈਕਟ ਵਿੱਚੋਂ ਸਹੀ **ਪਿਛੇਤਰ** ਵਾਲ਼ਾ ਸ਼ਬਦ ਚੁਣ ਕੇ ਖਾਲੀ ਥਾਵਾਂ ਭਰੋ (**ਲੱਕੜਹਾਰਾ / ਮਿਹਨਤੀ / ਭਲਾਈ**):\n1. **'ਹਾਰਾ'** ਪਿਛੇਤਰ ਵਾਲ਼ਾ ਸ਼ਬਦ (ਲੱਕੜਾਂ ਕੱਟਣ ਵਾਲ਼ਾ): ___\n2. **'ਈ'** ਪਿਛੇਤਰ ਵਾਲ਼ਾ ਸ਼ਬਦ (ਮਿਹਨਤ ਕਰਨ ਵਾਲ਼ਾ): ___",
+      "hint": "शब्द के अंत (suffix) की ध्वनि मिलाएँ: 1. अंत में '-ਹਾਰਾ' होना चाहिए। 2. अंत में '-ਈ' (बिहारी की मात्रा 'ੀ') होनी चाहिए।",
+      "blanks": [
+        "ਲੱਕੜਹਾਰਾ",
+        "ਮਿਹਨਤੀ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$A$ is neither a factor nor a multiple of $B$.",
-      "explanation": "For $A$ to be a factor of $B$, all prime factors of $A$ must be in $B$; however $A$ has $11^{2}$ while $B$ has only one $11$. For $A$ to be a multiple of $B$, all prime factors of $B$ must be in $A$; however $B$ has $2$ and $7^{2}$ which $A$ lacks. Hence $A$ is neither."
+      "correctAnswer": "ਲੱਕੜਹਾਰਾ, ਮਿਹਨਤੀ",
+      "explanation": "1. **ਲੱਕੜ + ਹਾਰਾ = ਲੱਕੜਹਾਰਾ** (लकड़हारा / woodcutter)। 2. **ਮਿਹਨਤ + ਈ = ਮਿਹਨਤੀ** (मेहनती / hardworking)।"
     },
     {
       "id": "q20",
       "type": "mcq",
-      "category": "Finding Common Ground",
+      "category": "Grammar - Virodhi Shabad",
       "marks": 1,
-      "difficulty": "medium",
-      "question": "In the Science Exhibition case study, what is the maximum number of kits that can be packed into each display box?",
-      "passageId": "p2",
-      "tag": "HCF of Three Numbers",
-      "hint": "Find $\\text{HCF}(144, 180, 216)$ using prime factorisation.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "difficulty": "easy",
+      "passageId": "",
+      "tag": "ਵਿਰੋਧੀ ਸ਼ਬਦ",
+      "question": "ਸ਼ਬਦ **'ਉਧਾਰ'** ਦਾ ਸਹੀ **ਵਿਰੋਧੀ ਸ਼ਬਦ** ਚੁਣੋ:",
+      "hint": "Antonym (विलोम): जब हम दुकान से पैसे बाद में देने के बजाय तुरंत (cash) दे देते हैं, तो उसे क्या कहते हैं?",
       "options": [
         {
-          "text": "$36$",
-          "explanation": "Correct. $144 = 2^{4} \\times 3^{2}$, $180 = 2^{2} \\times 3^{2} \\times 5$, $216 = 2^{3} \\times 3^{3}$. $\\text{HCF} = 2^{2} \\times 3^{2} = 36$."
+          "text": "ਕਰਜ਼ਾ",
+          "explanation": "गलत। 'ਕਰਜ਼ਾ' (क़र्ज़) तो 'ਉਧਾਰ' का समानार्थी है, विलोम नहीं।"
         },
         {
-          "text": "$18$",
-          "explanation": "Incorrect. $18$ is a common factor, but not the highest."
+          "text": "ਵਿਆਜ",
+          "explanation": "गलत। 'ਵਿਆਜ' (ब्याज / interest) उधार पर लगने वाला अतिरिक्त पैसा है।"
         },
         {
-          "text": "$72$",
-          "explanation": "Incorrect. $72$ does not divide $180$."
+          "text": "ਨਕਦ",
+          "explanation": "सही। 'ਉਧਾਰ' (उधार / credit) का सही विलोम 'ਨਕਦ' (नकद / cash) होता है।"
         },
         {
-          "text": "$12$",
-          "explanation": "Incorrect. $12$ is a common factor, but $36$ is larger."
+          "text": "ਮਹਿੰਗਾ",
+          "explanation": "गलत। 'ਮਹਿੰਗਾ' (महँगा) 'ਸਸਤਾ' का विलोम है।"
         }
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$36$",
-      "explanation": "Prime factorisations: $144 = 2^{4} \\times 3^{2}$, $180 = 2^{2} \\times 3^{2} \\times 5$, $216 = 2^{3} \\times 3^{3}$. Taking minimum powers of common primes $2$ and $3$: $\\text{HCF} = 2^{2} \\times 3^{2} = 4 \\times 9 = 36$."
+      "correctIndex": 2,
+      "correctAnswer": "ਨਕਦ",
+      "explanation": "**ਵਿਰੋਧੀ ਸ਼ਬਦ (Antonym)**: **ਉਧਾਰ** (उधार / on credit) × **ਨਕਦ** (नकद / cash)।"
     },
     {
       "id": "q21",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "In the Science Exhibition case study, at what time will all three announcement bells ring together next?",
-      "passageId": "p2",
-      "tag": "LCM of Three Numbers",
-      "hint": "Find $\\text{LCM}(12, 15, 20)$ in minutes and add to $9:00$ AM.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$10:00$ AM",
-          "explanation": "Correct. $\\text{LCM}(12, 15, 20) = 60$ minutes $= 1$ hour, so $9:00$ AM $+ 1$ hr $= 10:00$ AM."
-        },
-        {
-          "text": "$9:30$ AM",
-          "explanation": "Incorrect. $30$ is not a multiple of $12$ or $20$."
-        },
-        {
-          "text": "$9:45$ AM",
-          "explanation": "Incorrect. $45$ is not a multiple of $12$ or $20$."
-        },
-        {
-          "text": "$11:00$ AM",
-          "explanation": "Incorrect. $120$ minutes is a common multiple, not the lowest."
-        }
+      "type": "match_columns",
+      "category": "Grammar - Virodhi Shabad",
+      "marks": 2,
+      "difficulty": "easy",
+      "passageId": "",
+      "tag": "ਵਿਰੋਧੀ ਸ਼ਬਦ",
+      "question": "ਕਾਲਮ ੳ ਦੇ ਸ਼ਬਦਾਂ ਦਾ ਕਾਲਮ ਅ ਵਿੱਚ ਦਿੱਤੇ ਉਹਨਾਂ ਦੇ ਸਹੀ **ਵਿਰੋਧੀ ਸ਼ਬਦਾਂ** ਨਾਲ਼ ਮਿਲਾਨ ਕਰੋ:",
+      "hint": "हर शब्द का बिल्कुल उल्टा (opposite) अर्थ चुनें—ये चारों शब्द हिंदी विलोम शब्दों के बहुत करीब हैं।",
+      "columnA": [
+        "ਅਮੀਰ",
+        "ਸਸਤਾ",
+        "ਸੱਚ",
+        "ਅੰਦਰ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$10:00$ AM",
-      "explanation": "$12 = 2^{2} \\times 3$, $15 = 3 \\times 5$, $20 = 2^{2} \\times 5$. $\\text{LCM} = 2^{2} \\times 3 \\times 5 = 60$ minutes $= 1$ hour. Starting at $9:00$ AM, they ring together next at $10:00$ AM."
+      "columnB": [
+        "ਬਾਹਰ",
+        "ਗ਼ਰੀਬ",
+        "ਝੂਠ",
+        "ਮਹਿੰਗਾ",
+        "ਨਕਦ"
+      ],
+      "correctMatches": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
+      "correctAnswer": "1-b, 2-d, 3-c, 4-a",
+      "explanation": "**ਅਮੀਰ** × **ਗ਼ਰੀਬ** (अमीर-ग़रीब, 1-b); **ਸਸਤਾ** × **ਮਹਿੰਗਾ** (सस्ता-महँगा, 2-d); **ਸੱਚ** × **ਝੂਠ** (सच-झूठ, 3-c); **ਅੰਦਰ** × **ਬਾਹਰ** (अंदर-बाहर, 4-a)।"
     },
     {
       "id": "q22",
       "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 2,
+      "category": "Grammar - Muhavare",
+      "marks": 1,
       "difficulty": "medium",
-      "question": "How many total display boxes are required to pack all $144$ physics, $180$ chemistry, and $216$ biology kits using the maximum box size?",
-      "passageId": "p2",
-      "tag": "HCF Application",
-      "hint": "Divide each subject's kit count by $\\text{HCF} = 36$ and sum the results.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
+      "passageId": "",
+      "tag": "ਮੁਹਾਵਰੇ",
+      "question": "ਮੁਹਾਵਰੇ **'ਕਮਰ ਕੱਸਣੀ'** ਦਾ ਸਹੀ ਅਰਥ ਚੁਣੋ:",
+      "hint": "हिंदी मुहावरा 'कमर कसना' याद करें—परीक्षा से पहले छात्र पढ़ना शुरू करने के लिए कमर कस लेते हैं।",
       "options": [
         {
-          "text": "$15$",
-          "explanation": "Correct. $(144 \\div 36) + (180 \\div 36) + (216 \\div 36) = 4 + 5 + 6 = 15$ boxes."
+          "text": "ਕਿਸੇ ਕੰਮ ਲਈ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤਿਆਰ ਹੋਣਾ",
+          "explanation": "सही। 'ਕਮਰ ਕੱਸਣੀ' का अर्थ किसी कठिन काम के लिए पूरी तरह तैयार हो जाना (to gear up / get ready) है।"
         },
         {
-          "text": "$36$",
-          "explanation": "Incorrect. $36$ is the number of kits per box, not the number of boxes."
+          "text": "ਕਮਰ ਵਿੱਚ ਦਰਦ ਹੋਣਾ",
+          "explanation": "गलत। मुहावरे का सीधा शाब्दिक अर्थ (literal meaning) नहीं लिया जाता।"
         },
         {
-          "text": "$12$",
-          "explanation": "Incorrect. Re-add $4 + 5 + 6$."
+          "text": "ਡਰ ਕੇ ਭੱਜ ਜਾਣਾ",
+          "explanation": "गलत। 'ਡਰ ਕੇ ਭੱਜ ਜਾਣਾ' (डरकर भागना) इसका उल्टा भाव है।"
         },
         {
-          "text": "$18$",
-          "explanation": "Incorrect. Check $144 \\div 36 = 4$, $180 \\div 36 = 5$, $216 \\div 36 = 6$."
+          "text": "ਬਹੁਤ ਨੀਂਦ ਆਉਣੀ",
+          "explanation": "गलत। नींद आने का इस मुहावरे से कोई संबंध नहीं है।"
         }
       ],
       "correctIndex": 0,
-      "correctAnswer": "$15$",
-      "explanation": "With $36$ kits per box: Physics needs $144 \\div 36 = 4$ boxes, Chemistry needs $180 \\div 36 = 5$ boxes, and Biology needs $216 \\div 36 = 6$ boxes. Total boxes $= 4 + 5 + 6 = 15$."
+      "correctAnswer": "ਕਿਸੇ ਕੰਮ ਲਈ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤਿਆਰ ਹੋਣਾ",
+      "explanation": "**ਮੁਹਾਵਰਾ**: **ਕਮਰ ਕੱਸਣੀ** = ਕਿਸੇ ਕੰਮ ਲਈ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤਿਆਰ ਹੋਣਾ (किसी काम के लिए पूरी तरह तैयार होना)। उदाहरण: ਇਮਤਿਹਾਨ ਨੇੜੇ ਆਉਣ 'ਤੇ ਬੱਚਿਆਂ ਨੇ ਪੜ੍ਹਾਈ ਲਈ ਕਮਰ ਕੱਸ ਲਈ।"
     },
     {
       "id": "q23",
-      "type": "mcq",
-      "category": "Finding Common Ground",
+      "type": "match_columns",
+      "category": "Grammar - Muhavare",
       "marks": 2,
       "difficulty": "medium",
-      "question": "In the two repeating rows of coloured stars shown above, Row 1 repeats its $6$-colour cycle and Row 2 repeats its $4$-colour cycle. Both rows have a **blue star** at position $4$. At which position will the blue stars align next?",
       "passageId": "",
-      "tag": "LCM in Repeating Patterns",
-      "hint": "Add $\\text{LCM}(6, 4)$ to the current meeting position $4$.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "Two horizontal rows of repeating coloured stars: Row 1 repeats every 6 positions with Blue at positions 4, 10; Row 2 repeats every 4 positions with Blue at positions 4, 8, 12.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(8.2, 2.8))\nrow1_colors = ['#EAB308', '#16A34A', '#EA580C', '#2563EB', '#A855F7', '#64748B'] * 2\nrow2_colors = ['#16A34A', '#EA580C', '#EAB308', '#2563EB'] * 3\n\nfor i in range(12):\n    x = i + 1\n    ax.plot(x, 1.5, marker='*', markersize=22, color=row1_colors[i], markeredgecolor='#0F172A', markeredgewidth=0.8)\n    ax.plot(x, 0.5, marker='*', markersize=22, color=row2_colors[i], markeredgecolor='#0F172A', markeredgewidth=0.8)\n    ax.text(x, -0.1, f'${x}$', ha='center', va='top', fontsize=10, color='#0F172A')\n\n# Highlight position 4 alignment\nrect = patches.Rectangle((3.55, 0.1), 0.9, 1.8, lw=1.8, edgecolor='#2563EB', facecolor='none', ls='--')\nax.add_patch(rect)\nax.text(0.2, 1.5, 'Row 1', ha='right', va='center', fontsize=10, color='#0F172A', fontweight='bold')\nax.text(0.2, 0.5, 'Row 2', ha='right', va='center', fontsize=10, color='#0F172A', fontweight='bold')\nax.text(12.6, 1.0, '...', ha='left', va='center', fontsize=16, color='#0F172A', fontweight='bold')\n\nax.set_xlim(-0.8, 13.3)\nax.set_ylim(-0.6, 2.2)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "Position $16$",
-          "explanation": "Correct. $\\text{LCM}(6, 4) = 12$. Next alignment is at $4 + 12 = 16$."
-        },
-        {
-          "text": "Position $12$",
-          "explanation": "Incorrect. $12$ is the interval ($\\text{LCM}$), not the position; Row 1 has grey at position $12$."
-        },
-        {
-          "text": "Position $24$",
-          "explanation": "Incorrect. $24$ is not a blue star position in Row 1 ($4, 10, 16, 22, \\dots$)."
-        },
-        {
-          "text": "Position $28$",
-          "explanation": "Incorrect. Position $28$ is the alignment *after* position $16$."
-        }
+      "tag": "ਮੁਹਾਵਰੇ",
+      "question": "ਕਾਲਮ ੳ ਵਿੱਚ ਦਿੱਤੇ **ਮੁਹਾਵਰਿਆਂ** ਦਾ ਕਾਲਮ ਅ ਵਿੱਚ ਦਿੱਤੇ ਉਹਨਾਂ ਦੇ ਸਹੀ ਅਰਥਾਂ ਨਾਲ਼ ਮਿਲਾਨ ਕਰੋ:",
+      "hint": "हिंदी के समान मुहावरे याद करें: 'आँखों में धूल झोंकना', 'ईद का चाँद होना', और 'हाथ बटाना'।",
+      "columnA": [
+        "ਅੱਖਾਂ ਵਿੱਚ ਘੱਟਾ ਪਾਉਣਾ",
+        "ਈਦ ਦਾ ਚੰਨ ਹੋਣਾ",
+        "ਹੱਥ ਵਟਾਉਣਾ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "Position $16$",
-      "explanation": "In Row 1, blue stars appear every $6$ positions: $4, 10, 16, 22, \\dots$. In Row 2, blue stars appear every $4$ positions: $4, 8, 12, 16, \\dots$. Since $\\text{LCM}(6, 4) = 12$, they next meet at position $4 + 12 = 16$."
+      "columnB": [
+        "ਕੰਮ ਵਿੱਚ ਮਦਦ ਕਰਨੀ",
+        "ਧੋਖਾ ਦੇਣਾ",
+        "ਬਹੁਤ ਘੱਟ ਦਿਖਾਈ ਦੇਣਾ",
+        "ਬਹੁਤ ਗੁੱਸਾ ਆਉਣਾ"
+      ],
+      "correctMatches": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correctAnswer": "1-b, 2-c, 3-a",
+      "explanation": "1. **ਅੱਖਾਂ ਵਿੱਚ ਘੱਟਾ ਪਾਉਣਾ** (`ਘੱਟਾ` = धूल) = ਧੋਖਾ ਦੇਣਾ (धोखा देना, 1-b); 2. **ਈਦ ਦਾ ਚੰਨ ਹੋਣਾ** = ਬਹੁਤ ਘੱਟ ਦਿਖਾਈ ਦੇਣਾ (बहुत कम दिखाई देना, 2-c); 3. **ਹੱਥ ਵਟਾਉਣਾ** = ਕੰਮ ਵਿੱਚ ਮਦਦ ਕਰਨੀ (काम में मदद करना, 3-a)।"
     },
     {
       "id": "q24",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 2,
-      "difficulty": "hard",
-      "question": "The rectangular box shown has dimensions $36$ cm $\\times 18$ cm $\\times 12$ cm. Which of the following sets contains **only** cube side lengths that can pack this box completely without leaving any gaps?",
+      "type": "jumbled",
+      "category": "Grammar - Sentence Structure",
+      "marks": 1,
+      "difficulty": "easy",
       "passageId": "",
-      "tag": "Common Factors of Three Numbers",
-      "hint": "A cube of side $s$ fits exactly only if $s$ is a common factor of $12, 18,$ and $36$ (i.e., a factor of their HCF).",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "A 3D rectangular box with length 36 cm, width 18 cm, and height 12 cm.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(6.2, 4.2))\n# Front face: (0,0) to (6,2)\nfront = patches.Polygon([[0,0],[6,0],[6,2],[0,2]], closed=True, lw=2, edgecolor='#2563EB', facecolor='#EFF6FF')\ntop = patches.Polygon([[0,2],[6,2],[8,3.2],[2,3.2]], closed=True, lw=2, edgecolor='#2563EB', facecolor='#DBEAFE')\nside = patches.Polygon([[6,0],[8,1.2],[8,3.2],[6,2]], closed=True, lw=2, edgecolor='#2563EB', facecolor='#BFDBFE')\nax.add_patch(front)\nax.add_patch(top)\nax.add_patch(side)\n\n# Hidden edges\nax.plot([0, 2], [0, 1.2], color='#94A3B8', ls='--', lw=1.2)\nax.plot([2, 8], [1.2, 1.2], color='#94A3B8', ls='--', lw=1.2)\nax.plot([2, 2], [1.2, 3.2], color='#94A3B8', ls='--', lw=1.2)\n\n# Labels\nax.text(3.0, -0.35, '$36$ cm', ha='center', va='top', fontsize=12, color='#0F172A', fontweight='bold')\nax.text(7.35, 0.35, '$18$ cm', ha='left', va='top', fontsize=12, color='#0F172A', fontweight='bold')\nax.text(-0.25, 1.0, '$12$ cm', ha='right', va='center', fontsize=12, color='#0F172A', fontweight='bold')\n\nax.set_aspect('equal')\nax.set_xlim(-1.8, 9.5)\nax.set_ylim(-1.0, 3.8)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$2$ cm, $3$ cm, $6$ cm",
-          "explanation": "Correct. $\\text{HCF}(12, 18, 36) = 6$, and its factors are $1, 2, 3, 6$."
-        },
-        {
-          "text": "$3$ cm, $4$ cm, $6$ cm",
-          "explanation": "Incorrect. $4$ does not divide $18$."
-        },
-        {
-          "text": "$2$ cm, $6$ cm, $9$ cm",
-          "explanation": "Incorrect. $9$ does not divide $12$."
-        },
-        {
-          "text": "$4$ cm, $6$ cm, $12$ cm",
-          "explanation": "Incorrect. Neither $4$ nor $12$ divides $18$."
-        }
+      "tag": "ਵਾਕ ਬਣਤਰ",
+      "question": "ਹੇਠਾਂ ਦਿੱਤੇ ਸ਼ਬਦਾਂ ਨੂੰ ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ ਜੋੜ ਕੇ ਅਰਥਪੂਰਨ ਵਾਕ ਬਣਾਓ:",
+      "hint": "SOV Formula: ਕਰਤਾ (ਹਰਦੀਪ ਨੇ) + ਕਰਮ (ਖਿਡੌਣਿਆਂ ਦੀ ਦੁਕਾਨ) + ਕਿਰਿਆ अंत में।",
+      "jumbledWords": [
+        "ਦੁਕਾਨ",
+        "ਹਰਦੀਪ",
+        "ਖੋਲ੍ਹੀ",
+        "ਨੇ",
+        "ਦੀ",
+        "ਖਿਡੌਣਿਆਂ"
       ],
-      "correctIndex": 0,
-      "correctAnswer": "$2$ cm, $3$ cm, $6$ cm",
-      "explanation": "For cubes to pack the box with no gaps, their side length must divide $12, 18,$ and $36$. Since $\\text{HCF}(12, 18, 36) = 6$, the valid cube side lengths are the factors of $6$: $1, 2, 3,$ and $6$ cm."
+      "correctAnswer": "ਹਰਦੀਪ ਨੇ ਖਿਡੌਣਿਆਂ ਦੀ ਦੁਕਾਨ ਖੋਲ੍ਹੀ।",
+      "explanation": "पंजाबी वाक्य क्रम **Subject + Object + Verb (SOV)** होता है: **ਹਰਦੀਪ ਨੇ** (हरदीप ने) + **ਖਿਡੌਣਿਆਂ ਦੀ ਦੁਕਾਨ** (खिलौनों की दुकान) + **ਖੋਲ੍ਹੀ।** (खोली।)"
     },
     {
       "id": "q25",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "Find the smallest positive integer that is divisible by $3, 4, 5,$ and $7$, and leaves a remainder of $10$ when divided by $11$.",
+      "type": "error_correction",
+      "category": "Grammar - Shudh Ashudh",
+      "marks": 1,
+      "difficulty": "medium",
       "passageId": "",
-      "tag": "LCM with Remainder Condition",
-      "hint": "First find $\\text{LCM}(3, 4, 5, 7) = 420$, then test multiples $420k$ for remainder $10$ when divided by $11$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$2100$",
-          "explanation": "Correct. $420 \\div 11$ leaves remainder $2$. We need $2k \\equiv 10 \\pmod{11} \\Rightarrow k = 5$, giving $420 \\times 5 = 2100$."
-        },
-        {
-          "text": "$420$",
-          "explanation": "Incorrect. $420 = 11 \\times 38 + 2$, which leaves remainder $2$, not $10$."
-        },
-        {
-          "text": "$840$",
-          "explanation": "Incorrect. $840 = 11 \\times 76 + 4$, which leaves remainder $4$, not $10$."
-        },
-        {
-          "text": "$1680$",
-          "explanation": "Incorrect. $1680 = 11 \\times 152 + 8$, which leaves remainder $8$, not $10$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$2100$",
-      "explanation": "First, $\\text{LCM}(3, 4, 5, 7) = 3 \\times 4 \\times 5 \\times 7 = 420$. Any number divisible by $3, 4, 5,$ and $7$ is of the form $420k$. Dividing $420$ by $11$ gives $420 = 11 \\times 38 + 2$. Thus, $420k$ leaves remainder $2k$ when divided by $11$. For $2k = 10$, we get $k = 5$. The smallest such number is $420 \\times 5 = 2100$."
+      "tag": "ਸ਼ੁੱਧ-ਅਸ਼ੁੱਧ",
+      "question": "ਹੇਠਾਂ ਦਿੱਤੇ ਵਾਕ ਵਿੱਚ **ਲਿੰਗ-ਕਿਰਿਆ** ਦੀ ਗਲਤੀ ਲੱਭੋ ਅਤੇ ਵਾਕ ਨੂੰ ਸ਼ੁੱਧ ਕਰਕੇ ਲਿਖੋ:",
+      "hint": "Rule Formula: 'ਮੋਰ' पुल्लिंग (masculine) है, इसलिए वाक्य के अंत में क्रिया का रूप पुल्लिंग (-ਦਾ) होना चाहिए, स्त्रीलिंग (-ਦੀ) नहीं।",
+      "inputSentence": "ਮੋਰ ਸਾਡਾ ਰਾਸ਼ਟਰੀ ਪੰਛੀ ਹੁੰਦੀ ਹੈ।",
+      "correctAnswer": "ਮੋਰ ਸਾਡਾ ਰਾਸ਼ਟਰੀ ਪੰਛੀ ਹੁੰਦਾ ਹੈ।",
+      "explanation": "'ਮੋਰ' पुल्लिंग (masculine) संज्ञा है। इसके साथ स्त्रीलिंग क्रिया **'ਹੁੰਦੀ'** अशुद्ध है; सही पुल्लिंग क्रिया **'ਹੁੰਦਾ'** होगी।"
     },
     {
       "id": "q26",
-      "type": "mcq",
-      "category": "Finding Common Ground",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "Find the HCF and LCM of $X = 3 \\times 3 \\times 5 \\times 7 \\times 7$ and $Y = 12 \\times 7 \\times 11$ in prime factorised form.",
+      "type": "transformation",
+      "category": "Grammar - Vachan",
+      "marks": 2,
+      "difficulty": "medium",
       "passageId": "",
-      "tag": "Prime Factorisation for HCF & LCM",
-      "hint": "First fully prime factorise $12 = 2^{2} \\times 3$ before comparing powers.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$\\text{HCF} = 3 \\times 7$, $\\text{LCM} = 2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
-          "explanation": "Correct. $X = 3^{2} \\times 5 \\times 7^{2}$ and $Y = 2^{2} \\times 3 \\times 7 \\times 11$. Min powers give $3 \\times 7$; max powers give $2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$."
-        },
-        {
-          "text": "$\\text{HCF} = 7$, $\\text{LCM} = 12 \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
-          "explanation": "Incorrect. $12$ is composite ($2^{2} \\times 3$), so $3$ is also a common prime factor."
-        },
-        {
-          "text": "$\\text{HCF} = 3^{2} \\times 7^{2}$, $\\text{LCM} = 2^{2} \\times 3 \\times 5 \\times 7 \\times 11$",
-          "explanation": "Incorrect. You swapped minimum and maximum powers for $3$ and $7$."
-        },
-        {
-          "text": "$\\text{HCF} = 3 \\times 7$, $\\text{LCM} = 2 \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
-          "explanation": "Incorrect. $12$ contains $2^{2}$, not just $2$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$\\text{HCF} = 3 \\times 7$, $\\text{LCM} = 2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$",
-      "explanation": "Write both in complete prime factorisation: $X = 3^{2} \\times 5 \\times 7^{2}$ and $Y = 2^{2} \\times 3 \\times 7 \\times 11$.\n- $\\text{HCF}$ (minimum powers of common primes): $3^{1} \\times 7^{1} = 3 \\times 7$.\n- $\\text{LCM}$ (maximum powers of all primes): $2^{2} \\times 3^{2} \\times 5 \\times 7^{2} \\times 11$."
+      "tag": "ਵਚਨ ਬਦਲੋ",
+      "question": "ਹੇਠਾਂ ਦਿੱਤੇ ਵਾਕ ਦਾ **ਵਚਨ ਬਦਲੋ** (ਇੱਕਵਚਨ ਤੋਂ ਬਹੁਵਚਨ ਬਣਾਓ):",
+      "hint": "Rule Formula: ਪੁਲਿੰਗ (-ਆ -> -ਏ: ਮੁੰਡਾ -> ਮੁੰਡੇ), 'ਖੇਤ ਵਿੱਚ' -> 'ਖੇਤਾਂ ਵਿੱਚ', और क्रिया 'ਕਰਦਾ ਹੈ' -> 'ਕਰਦੇ ਹਨ'।",
+      "inputSentence": "ਮੁੰਡਾ ਖੇਤ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ।",
+      "transformationType": "ਵਚਨ ਬਦਲੋ (Singular to Plural)",
+      "correctAnswer": "ਮੁੰਡੇ ਖੇਤਾਂ ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹਨ।",
+      "explanation": "बहुवचन बदलने का नियम: **ਮੁੰਡਾ -> ਮੁੰਡੇ** (लड़का -> लड़के), **ਖੇਤ -> ਖੇਤਾਂ** (खेत -> खेतों), और क्रिया **ਕਰਦਾ ਹੈ -> ਕਰਦੇ ਹਨ** (करता है -> करते हैं)।"
     },
     {
       "id": "q27",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "The weighing scale shown is perfectly balanced. All sacks have the same unknown weight $x$ kg. What is the weight of one sack?",
-      "passageId": "",
-      "tag": "Balance Scale Equations",
-      "hint": "Form the equation $5x = 2x + 21$ by removing $2$ sacks from both pans.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "A balanced weighing scale with 5 identical sacks (each x kg) on the left pan, and 2 identical sacks plus 21 kg of weights on the right pan.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(7, 4.2))\n# Fulcrum & beam\nfulc = patches.Polygon([[3.0, 0], [4.0, 0], [3.5, 0.9]], closed=True, lw=2, edgecolor='#0F172A', facecolor='#CBD5E1')\nax.add_patch(fulc)\nax.text(3.5, 0.3, '$=$', ha='center', va='center', fontsize=14, color='#0F172A', fontweight='bold')\nax.plot([1.0, 6.0], [0.9, 0.9], color='#0F172A', lw=3)\n# Pans\nax.plot([0.2, 2.3], [1.4, 1.4], color='#0F172A', lw=3)\nax.plot([1.25, 1.25], [0.9, 1.4], color='#0F172A', lw=2)\nax.plot([4.7, 6.8], [1.4, 1.4], color='#0F172A', lw=3)\nax.plot([5.75, 5.75], [0.9, 1.4], color='#0F172A', lw=2)\n\n# Left pan: 5 sacks\nfor i, (sx, sy) in enumerate([(0.5, 1.45), (1.05, 1.45), (1.6, 1.45), (0.75, 2.1), (1.35, 2.1)]):\n    sack = patches.FancyBboxPatch((sx, sy), 0.45, 0.55, boxstyle='round,pad=0.04', lw=1.5, edgecolor='#92400E', facecolor='#FDE68A')\n    ax.add_patch(sack)\n    ax.text(sx + 0.225, sy + 0.275, '$x$', ha='center', va='center', fontsize=10, color='#0F172A', fontweight='bold')\n\n# Right pan: 2 sacks + 10kg + 10kg + 1kg\nfor sx in [4.8, 5.35]:\n    sack = patches.FancyBboxPatch((sx, 1.45), 0.45, 0.55, boxstyle='round,pad=0.04', lw=1.5, edgecolor='#92400E', facecolor='#FDE68A')\n    ax.add_patch(sack)\n    ax.text(sx + 0.225, 1.725, '$x$', ha='center', va='center', fontsize=10, color='#0F172A', fontweight='bold')\n\nw1 = patches.Rectangle((5.9, 1.45), 0.42, 0.5, lw=1.5, edgecolor='#DC2626', facecolor='#FECACA')\nw2 = patches.Rectangle((6.36, 1.45), 0.42, 0.5, lw=1.5, edgecolor='#DC2626', facecolor='#FECACA')\nw3 = patches.Rectangle((6.13, 1.98), 0.42, 0.38, lw=1.5, edgecolor='#16A34A', facecolor='#BBF7D0')\nfor w in [w1, w2, w3]:\n    ax.add_patch(w)\nax.text(6.11, 1.7, '$10$', ha='center', va='center', fontsize=9, color='#0F172A', fontweight='bold')\nax.text(6.57, 1.7, '$10$', ha='center', va='center', fontsize=9, color='#0F172A', fontweight='bold')\nax.text(6.34, 2.17, '$1$', ha='center', va='center', fontsize=9, color='#0F172A', fontweight='bold')\n\nax.text(1.25, 3.0, '$5$ identical sacks', ha='center', va='bottom', fontsize=10, color='#0F172A')\nax.text(5.75, 3.0, '$2$ sacks + $21$ kg', ha='center', va='bottom', fontsize=10, color='#0F172A')\n\nax.set_xlim(-0.2, 7.2)\nax.set_ylim(-0.3, 3.6)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$7$ kg",
-          "explanation": "Correct. $5x = 2x + 21 \\Rightarrow 3x = 21 \\Rightarrow x = 7$ kg."
-        },
-        {
-          "text": "$3$ kg",
-          "explanation": "Incorrect. $3$ is the number of remaining sacks on the left, not the weight per sack."
-        },
-        {
-          "text": "$10.5$ kg",
-          "explanation": "Incorrect. You divided $21$ by $2$ instead of $3$."
-        },
-        {
-          "text": "$4.2$ kg",
-          "explanation": "Incorrect. You forgot to subtract $2x$ from $5x$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$7$ kg",
-      "explanation": "Equating both pans gives $5x = 2x + 10 + 10 + 1$, so $5x = 2x + 21$. Subtracting $2x$ from both sides gives $3x = 21 \\Rightarrow x = 7$ kg."
-    },
-    {
-      "id": "q28",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Given $4k + 1 = 13$, what is the value of $-k - 2$?",
-      "passageId": "",
-      "tag": "Evaluating Algebraic Expressions",
-      "hint": "First solve for $k$, then substitute into $-k - 2$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$-5$",
-          "explanation": "Correct. $4k = 12 \\Rightarrow k = 3$. Then $-k - 2 = -3 - 2 = -5$."
-        },
-        {
-          "text": "$1$",
-          "explanation": "Incorrect. $-3 - 2 = -5$, not $+1$."
-        },
-        {
-          "text": "$-1$",
-          "explanation": "Incorrect. Check the sign: $-3 - 2 = -5$."
-        },
-        {
-          "text": "$5$",
-          "explanation": "Incorrect. Both terms are negative."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$-5$",
-      "explanation": "From $4k + 1 = 13$, we get $4k = 12 \\Rightarrow k = 3$. Substituting $k = 3$ into $-k - 2$ gives $-3 - 2 = -5$."
-    },
-    {
-      "id": "q29",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "What is the solution to the equation $3 - 7s = 7 - 3s$?",
-      "passageId": "",
-      "tag": "Solving Linear Equations",
-      "hint": "Move variable terms to one side and constants to the other.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$s = -1$",
-          "explanation": "Correct. $3 - 7 = 7s - 3s \\Rightarrow -4 = 4s \\Rightarrow s = -1$."
-        },
-        {
-          "text": "$s = 1$",
-          "explanation": "Incorrect. Check LHS $= 3 - 7(1) = -4$, RHS $= 7 - 3(1) = 4$."
-        },
-        {
-          "text": "$s = 0$",
-          "explanation": "Incorrect. At $s = 0$, $3 \\neq 7$."
-        },
-        {
-          "text": "$s = -\\frac{2}{5}$",
-          "explanation": "Incorrect. You added $7s$ and $3s$ instead of subtracting."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$s = -1$",
-      "explanation": "Adding $7s$ to both sides: $3 = 7 + 4s$. Subtracting $7$: $-4 = 4s$. Dividing by $4$: $s = -1$."
-    },
-    {
-      "id": "q30",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "hard",
-      "question": "Given $28p - 36 = 98$, what is the value of $14p - 19$ without solving for $p$?",
-      "passageId": "",
-      "tag": "Equation Manipulation",
-      "hint": "Divide the entire equation by $2$ to get $14p - 18 = 49$, then subtract $1$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$48$",
-          "explanation": "Correct. Dividing by $2$ gives $14p - 18 = 49$. Subtracting $1$ from both sides gives $14p - 19 = 48$."
-        },
-        {
-          "text": "$49$",
-          "explanation": "Incorrect. $49$ is the value of $14p - 18$, not $14p - 19$."
-        },
-        {
-          "text": "$50$",
-          "explanation": "Incorrect. You added $1$ instead of subtracting $1$."
-        },
-        {
-          "text": "$96$",
-          "explanation": "Incorrect. $96$ is the value of $28p - 38$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$48$",
-      "explanation": "Divide $28p - 36 = 98$ by $2$: $14p - 18 = 49$. Now subtract $1$ from both sides: $14p - 19 = 49 - 1 = 48$."
-    },
-    {
-      "id": "q31",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "Using Brahmagupta's formula $x = \\frac{D - B}{A - C}$ for $Ax + B = Cx + D$, what is the solution to $2x + 3 = 4x + 5$?",
-      "passageId": "",
-      "tag": "Brahmagupta's Formula",
-      "hint": "Identify $A=2, B=3, C=4, D=5$ and substitute.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$x = -1$",
-          "explanation": "Correct. $x = \\frac{5 - 3}{2 - 4} = \\frac{2}{-2} = -1$."
-        },
-        {
-          "text": "$x = 1$",
-          "explanation": "Incorrect. $2 - 4 = -2$, not $+2$."
-        },
-        {
-          "text": "$x = -4$",
-          "explanation": "Incorrect. $5 - 3 = 2$, not $8$."
-        },
-        {
-          "text": "$x = 4$",
-          "explanation": "Incorrect. Check the signs in numerator and denominator."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$x = -1$",
-      "explanation": "Here $A = 2, B = 3, C = 4, D = 5$. By Brahmagupta's formula, $x = \\frac{D - B}{A - C} = \\frac{5 - 3}{2 - 4} = \\frac{2}{-2} = -1$."
-    },
-    {
-      "id": "q32",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "hard",
-      "question": "Which of the following equations has **no solution**?",
-      "passageId": "",
-      "tag": "Equations with No Solution",
-      "hint": "An equation has no solution if variable terms cancel out leaving a false numerical statement.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$x + 4 = x + 5$",
-          "explanation": "Correct. Subtracting $x$ gives $4 = 5$, which is impossible."
-        },
-        {
-          "text": "$5s = 3s$",
-          "explanation": "Incorrect. This has the solution $s = 0$."
-        },
-        {
-          "text": "$2(x + 1) = 2x + 2$",
-          "explanation": "Incorrect. This is true for all values of $x$ (infinitely many solutions)."
-        },
-        {
-          "text": "$3x - 5 = 5 - 3x$",
-          "explanation": "Incorrect. This has the solution $x = \\frac{5}{3}$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$x + 4 = x + 5$",
-      "explanation": "In $x + 4 = x + 5$, subtracting $x$ from both sides yields $4 = 5$, which is false for every value of $x$. Hence, it has no solution."
-    },
-    {
-      "id": "q33",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "A student solved $4(4q + 2) = 50$ as follows:\nStep 1: $4(4q) = 50 - 2$\nStep 2: $16q = 48$\nStep 3: $q = 3$\nWhat is the mistake in Step 1?",
-      "passageId": "",
-      "tag": "Mind the Mistake",
-      "hint": "Check how the $2$ inside the bracket is affected by the multiplier $4$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "The $2$ inside the bracket is multiplied by $4$ (giving $8$), so $8$ should be subtracted from $50$, not $2$.",
-          "explanation": "Correct. Expanding gives $16q + 8 = 50 \\Rightarrow 16q = 42$."
-        },
-        {
-          "text": "$4 \\times 4q$ should be $8q$, not $16q$.",
-          "explanation": "Incorrect. $4 \\times 4 = 16$ is correct."
-        },
-        {
-          "text": "There is no mistake; $q = 3$ is correct.",
-          "explanation": "Incorrect. Substituting $q = 3$ gives $4(14) = 56 \\neq 50$."
-        },
-        {
-          "text": "$2$ should be added to $50$, not subtracted.",
-          "explanation": "Incorrect. Moving a positive term to the other side requires subtraction."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "The $2$ inside the bracket is multiplied by $4$ (giving $8$), so $8$ should be subtracted from $50$, not $2$.",
-      "explanation": "Because $2$ is inside the parentheses multiplied by $4$, expanding the LHS gives $16q + 8 = 50$. Thus, $8$ must be subtracted from both sides, not $2$."
-    },
-    {
-      "id": "q34",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "In the Savings & Subscription case study, after how many months will Aarav and Meera have the exact same amount of money?",
-      "passageId": "p3",
-      "tag": "Linear Equation Word Problems",
-      "hint": "Set $1200 + 350m = 2100 + 200m$ and solve for $m$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$6$ months",
-          "explanation": "Correct. $150m = 900 \\Rightarrow m = 6$ months."
-        },
-        {
-          "text": "$5$ months",
-          "explanation": "Incorrect. After $5$ months, Aarav has ₹$2950$ and Meera has ₹$3100$."
-        },
-        {
-          "text": "$7$ months",
-          "explanation": "Incorrect. After $7$ months, Aarav has ₹$3650$ and Meera has ₹$3500$."
-        },
-        {
-          "text": "$9$ months",
-          "explanation": "Incorrect. Check $2100 - 1200 = 900$ divided by $350 - 200 = 150$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$6$ months",
-      "explanation": "Let $m$ be the number of months. $1200 + 350m = 2100 + 200m \\Rightarrow 150m = 900 \\Rightarrow m = 6$ months."
-    },
-    {
-      "id": "q35",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 1,
-      "difficulty": "medium",
-      "question": "In the club's matchstick pattern ($3n + 2$ sticks at step $n$), which step requires exactly $86$ matchsticks?",
-      "passageId": "p3",
-      "tag": "Pattern Equations",
-      "hint": "Solve $3n + 2 = 86$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "Step $28$",
-          "explanation": "Correct. $3n = 84 \\Rightarrow n = 28$."
-        },
-        {
-          "text": "Step $29$",
-          "explanation": "Incorrect. $3(29) + 2 = 89 \\neq 86$."
-        },
-        {
-          "text": "Step $27$",
-          "explanation": "Incorrect. $3(27) + 2 = 83 \\neq 86$."
-        },
-        {
-          "text": "Not possible",
-          "explanation": "Incorrect. $84$ is divisible by $3$, so an integer step exists."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "Step $28$",
-      "explanation": "Set $3n + 2 = 86 \\Rightarrow 3n = 84 \\Rightarrow n = 28$."
-    },
-    {
-      "id": "q36",
-      "type": "mcq",
-      "category": "Finding the Unknown",
+      "type": "short_answer",
+      "category": "Writing - Formal Letter",
       "marks": 2,
       "difficulty": "medium",
-      "question": "In the given isosceles triangle, the vertex angle is $y$ and each of the two equal base angles is $y + 15^{\\circ}$. What is the measure of each base angle?",
       "passageId": "",
-      "tag": "Geometry & Linear Equations",
-      "hint": "The sum of angles in a triangle is $180^{\\circ}$: $y + (y + 15) + (y + 15) = 180$.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "An isosceles triangle with vertex angle y and two equal base angles each measuring (y + 15) degrees.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5, 5))\npts = np.array([[0, 0], [4, 0], [2, 5]])\ntri = patches.Polygon(pts, closed=True, linewidth=2.5, edgecolor='#2563EB', facecolor='#F1F5F9')\nax.add_patch(tri)\n# Tick marks for equal sides\nax.plot([0.85, 1.15], [2.55, 2.45], color='#DC2626', lw=2)\nax.plot([2.85, 3.15], [2.45, 2.55], color='#DC2626', lw=2)\n# Angle labels\nax.text(2, 4.15, '$y$', ha='center', va='center', fontsize=13, color='#0F172A', fontweight='bold')\nax.text(0.85, 0.35, '$y + 15^{\\circ}$', ha='center', va='center', fontsize=11, color='#0F172A', fontweight='bold')\nax.text(3.15, 0.35, '$y + 15^{\\circ}$', ha='center', va='center', fontsize=11, color='#0F172A', fontweight='bold')\nax.set_aspect('equal')\nax.set_xlim(-0.8, 4.8)\nax.set_ylim(-0.6, 5.6)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$65^{\\circ}$",
-          "explanation": "Correct. $3y + 30 = 180 \\Rightarrow y = 50^{\\circ}$, so each base angle is $50^{\\circ} + 15^{\\circ} = 65^{\\circ}$."
-        },
-        {
-          "text": "$50^{\\circ}$",
-          "explanation": "Incorrect. $50^{\\circ}$ is the vertex angle $y$, not the base angle."
-        },
-        {
-          "text": "$70^{\\circ}$",
-          "explanation": "Incorrect. $55 + 70 + 70 = 195^{\\circ} \\neq 180^{\\circ}$."
-        },
-        {
-          "text": "$60^{\\circ}$",
-          "explanation": "Incorrect. $45 + 60 + 60 = 165^{\\circ} \\neq 180^{\\circ}$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$65^{\\circ}$",
-      "explanation": "By the angle sum property of a triangle: $y + (y + 15) + (y + 15) = 180 \\Rightarrow 3y + 30 = 180 \\Rightarrow 3y = 150 \\Rightarrow y = 50^{\\circ}$. Each base angle $= y + 15^{\\circ} = 65^{\\circ}$."
-    },
-    {
-      "id": "q37",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 2,
-      "difficulty": "hard",
-      "question": "In the branching input-output machine shown, the input $x$ goes through two paths: the top path multiplies $x$ by $3$, and the bottom path adds $3$ to $x$. The bottom result is then subtracted from the top result to give $63$. Find the input $x$.",
-      "passageId": "",
-      "tag": "Function Machine Equations",
-      "hint": "Form the equation $3x - (x + 3) = 63$. Remember to distribute the minus sign!",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "A branching input-output machine where input x splits into two branches: top branch multiplies by 3, bottom branch adds 3, and the bottom result is subtracted from the top result to yield 63.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(7.2, 3.8))\nframe = patches.FancyBboxPatch((0.2, 0.2), 7.6, 3.4, boxstyle='round,pad=0.15', lw=1.8, edgecolor='#94A3B8', facecolor='#F8FAFC')\nax.add_patch(frame)\n\n# Input\nax.text(0.7, 1.9, '$x = ?$', ha='center', va='center', fontsize=13, color='#DC2626', fontweight='bold')\nax.plot([1.2, 1.8], [1.9, 1.9], color='#0F172A', lw=2)\nax.plot([1.8, 1.8], [0.9, 2.9], color='#0F172A', lw=2)\nax.annotate('', xy=(2.8, 2.9), xytext=(1.8, 2.9), arrowprops=dict(arrowstyle='->', color='#0F172A', lw=2))\nax.annotate('', xy=(2.8, 0.9), xytext=(1.8, 0.9), arrowprops=dict(arrowstyle='->', color='#0F172A', lw=2))\n\n# Operation boxes\ntop_box = patches.FancyBboxPatch((2.9, 2.55), 1.2, 0.7, boxstyle='round,pad=0.05', lw=1.8, edgecolor='#EA580C', facecolor='#FFEDD5')\nbot_box = patches.FancyBboxPatch((2.9, 0.55), 1.2, 0.7, boxstyle='round,pad=0.05', lw=1.8, edgecolor='#2563EB', facecolor='#DBEAFE')\nax.add_patch(top_box)\nax.add_patch(bot_box)\nax.text(3.5, 2.9, '$\\times 3$', ha='center', va='center', fontsize=13, color='#0F172A', fontweight='bold')\nax.text(3.5, 0.9, '$+ 3$', ha='center', va='center', fontsize=13, color='#0F172A', fontweight='bold')\n\n# Merge into subtract box\nax.plot([4.15, 5.4], [2.9, 2.9], color='#0F172A', lw=2)\nax.plot([4.15, 5.4], [0.9, 0.9], color='#0F172A', lw=2)\nax.annotate('', xy=(5.4, 2.25), xytext=(5.4, 2.9), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2))\nax.annotate('', xy=(5.4, 1.55), xytext=(5.4, 0.9), arrowprops=dict(arrowstyle='->', color='#DC2626', lw=2))\n\nsub_box = patches.Rectangle((5.0, 1.6), 0.8, 0.6, lw=1.8, edgecolor='#CA8A04', facecolor='#FEF08A')\nax.add_patch(sub_box)\nax.text(5.4, 1.9, '$-$', ha='center', va='center', fontsize=16, color='#0F172A', fontweight='bold')\n\nax.text(6.15, 1.9, '$=$', ha='center', va='center', fontsize=14, color='#0F172A', fontweight='bold')\nout_box = patches.Rectangle((6.5, 1.55), 1.0, 0.7, lw=2, edgecolor='#0F172A', facecolor='white')\nax.add_patch(out_box)\nax.text(7.0, 1.9, '$63$', ha='center', va='center', fontsize=14, color='#0F172A', fontweight='bold')\n\nax.set_xlim(-0.1, 8.1)\nax.set_ylim(-0.1, 3.9)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$33$",
-          "explanation": "Correct. $3x - (x + 3) = 63 \\Rightarrow 2x - 3 = 63 \\Rightarrow 2x = 66 \\Rightarrow x = 33$."
-        },
-        {
-          "text": "$30$",
-          "explanation": "Incorrect. You wrote $3x - x + 3 = 63$ instead of $3x - (x + 3) = 63$."
-        },
-        {
-          "text": "$22$",
-          "explanation": "Incorrect. Check $3(22) - (22 + 3) = 66 - 25 = 41 \\neq 63$."
-        },
-        {
-          "text": "$31.5$",
-          "explanation": "Incorrect. You ignored the $+3$ on the bottom branch."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$33$",
-      "explanation": "Top branch gives $3x$; bottom branch gives $x + 3$. Subtracting the bottom from the top: $3x - (x + 3) = 63 \\Rightarrow 3x - x - 3 = 63 \\Rightarrow 2x = 66 \\Rightarrow x = 33$."
-    },
-    {
-      "id": "q38",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 2,
-      "difficulty": "hard",
-      "question": "The window grill shown has a total height of $34$ cm. The top and bottom borders are each $3$ cm thick. Inside, there are $4$ horizontal rods each $2$ cm thick, creating $5$ equal gaps of height $g$ cm. What is the height $g$ of each gap?",
-      "passageId": "",
-      "tag": "Geometry & Linear Equations",
-      "hint": "Set up $3 + 3 + 4(2) + 5g = 34$ and solve for $g$.",
-      "diagram": {
-        "hasDiagram": true,
-        "description": "A window grill frame of total height 34 cm, with top and bottom frame borders of 3 cm each, 4 horizontal iron rods of thickness 2 cm each, and 5 equal gaps of height g cm between them.",
-        "code": "import matplotlib.pyplot as plt\nimport matplotlib.patches as patches\nimport numpy as np\n\nfig, ax = plt.subplots(figsize=(5.6, 5.2))\n# Outer window frame (width 18, height 34)\nouter = patches.Rectangle((0, 0), 18, 34, lw=2, edgecolor='#0F172A', facecolor='#93C5FD')\nax.add_patch(outer)\n# Inner glass opening (y from 3 to 31)\ninner = patches.Rectangle((2, 3), 14, 28, lw=1.5, edgecolor='#0F172A', facecolor='#F8FAFC')\nax.add_patch(inner)\n\n# 4 horizontal rods of height 2 cm, 5 equal gaps of 4 cm (4*2 + 5*4 = 28)\nrod_ys = [7, 13, 19, 25]\nfor ry in rod_ys:\n    rod = patches.Rectangle((2, ry), 14, 2, lw=1.2, edgecolor='#1E3A8A', facecolor='#60A5FA')\n    ax.add_patch(rod)\n\n# Dimension arrows\nax.annotate('', xy=(-2, 0), xytext=(-2, 34), arrowprops=dict(arrowstyle='<->', color='#DC2626', lw=2))\nax.text(-2.6, 17, '$34$ cm', ha='right', va='center', fontsize=11, color='#DC2626', fontweight='bold')\n\n# Top border 3 cm\nax.annotate('', xy=(19.5, 31), xytext=(19.5, 34), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.3))\nax.text(20.1, 32.5, '$3$ cm', ha='left', va='center', fontsize=10, color='#0F172A')\n\n# Bottom border 3 cm\nax.annotate('', xy=(19.5, 0), xytext=(19.5, 3), arrowprops=dict(arrowstyle='<->', color='#0F172A', lw=1.3))\nax.text(20.1, 1.5, '$3$ cm', ha='left', va='center', fontsize=10, color='#0F172A')\n\n# Rod thickness 2 cm\nax.annotate('', xy=(19.5, 25), xytext=(19.5, 27), arrowprops=dict(arrowstyle='<->', color='#2563EB', lw=1.3))\nax.text(20.1, 26, '$2$ cm (rod)', ha='left', va='center', fontsize=10, color='#2563EB')\n\n# Gap g cm\nax.annotate('', xy=(19.5, 15), xytext=(19.5, 19), arrowprops=dict(arrowstyle='<->', color='#DC2626', lw=1.5))\nax.text(20.1, 17, '$g$ cm (gap)', ha='left', va='center', fontsize=10, color='#DC2626', fontweight='bold')\n\nax.set_aspect('equal')\nax.set_xlim(-7.5, 28.5)\nax.set_ylim(-1.5, 36.0)\nax.axis('off')\nplt.tight_layout()\nplt.savefig('diagram.svg', format='svg', bbox_inches='tight')"
-      },
-      "options": [
-        {
-          "text": "$4$ cm",
-          "explanation": "Correct. $6 + 8 + 5g = 34 \\Rightarrow 5g = 20 \\Rightarrow g = 4$ cm."
-        },
-        {
-          "text": "$5$ cm",
-          "explanation": "Incorrect. $5$ is the number of gaps, not the height of each gap."
-        },
-        {
-          "text": "$4.6$ cm",
-          "explanation": "Incorrect. You only subtracted one $3$ cm border instead of both top and bottom borders."
-        },
-        {
-          "text": "$3.5$ cm",
-          "explanation": "Incorrect. Check $6 + 8 = 14$, and $34 - 14 = 20$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$4$ cm",
-      "explanation": "Total height equals top border ($3$) + bottom border ($3$) + $4$ rods ($4 \\times 2 = 8$) + $5$ equal gaps ($5g$).\nThus, $3 + 3 + 8 + 5g = 34 \\Rightarrow 14 + 5g = 34 \\Rightarrow 5g = 20 \\Rightarrow g = 4$ cm."
-    },
-    {
-      "id": "q39",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 2,
-      "difficulty": "hard",
-      "question": "One-quarter of a number increased by $9$ gives the same number. What is the number?",
-      "passageId": "",
-      "tag": "Fractional Linear Equations",
-      "hint": "Set $\\frac{x}{4} + 9 = x$ and multiply both sides by $4$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$12$",
-          "explanation": "Correct. $\\frac{12}{4} + 9 = 3 + 9 = 12$."
-        },
-        {
-          "text": "$36$",
-          "explanation": "Incorrect. $\\frac{36}{4} + 9 = 18 \\neq 36$."
-        },
-        {
-          "text": "$16$",
-          "explanation": "Incorrect. $\\frac{16}{4} + 9 = 13 \\neq 16$."
-        },
-        {
-          "text": "$8$",
-          "explanation": "Incorrect. $\\frac{8}{4} + 9 = 11 \\neq 8$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$12$",
-      "explanation": "Let the number be $x$. Then $\\frac{x}{4} + 9 = x$. Multiplying both sides by $4$: $x + 36 = 4x \\Rightarrow 3x = 36 \\Rightarrow x = 12$."
-    },
-    {
-      "id": "q40",
-      "type": "mcq",
-      "category": "Finding the Unknown",
-      "marks": 3,
-      "difficulty": "hard",
-      "question": "There are some children and donkeys on a beach. Together they have $28$ heads and $80$ feet. How many donkeys and how many children are there?",
-      "passageId": "",
-      "tag": "Two-Unknown Word Problems",
-      "hint": "Let donkeys $= d$, so children $= 28 - d$. Use $4d + 2(28 - d) = 80$.",
-      "diagram": {
-        "hasDiagram": false,
-        "description": "",
-        "code": ""
-      },
-      "options": [
-        {
-          "text": "$12$ donkeys and $16$ children",
-          "explanation": "Correct. $12 + 16 = 28$ heads, and $12(4) + 16(2) = 48 + 32 = 80$ feet."
-        },
-        {
-          "text": "$16$ donkeys and $12$ children",
-          "explanation": "Incorrect. $16(4) + 12(2) = 88$ feet, not $80$."
-        },
-        {
-          "text": "$14$ donkeys and $14$ children",
-          "explanation": "Incorrect. $14(4) + 14(2) = 84$ feet, not $80$."
-        },
-        {
-          "text": "$10$ donkeys and $18$ children",
-          "explanation": "Incorrect. $10(4) + 18(2) = 76$ feet, not $80$."
-        }
-      ],
-      "correctIndex": 0,
-      "correctAnswer": "$12$ donkeys and $16$ children",
-      "explanation": "Let the number of donkeys be $d$. Since total heads $= 28$, the number of children is $28 - d$.\nTotal feet: $4d + 2(28 - d) = 80 \\Rightarrow 4d + 56 - 2d = 80 \\Rightarrow 2d = 24 \\Rightarrow d = 12$.\nThus, there are $12$ donkeys and $28 - 12 = 16$ children."
+      "tag": "ਰੱਸਮੀ ਪੱਤਰ",
+      "question": "ਰੱਸਮੀ ਪੱਤਰ (ਮੁੱਖ ਅਧਿਆਪਕ ਜੀ ਨੂੰ ਬਿਮਾਰੀ ਦੀ ਛੁੱਟੀ ਲਈ ਬਿਨੈ-ਪੱਤਰ) ਦੇ ਆਧਾਰ 'ਤੇ **2 ਛੋਟੇ ਨੁਕਤਿਆਂ** ਵਿੱਚ ਲਿਖੋ:\n1. ਪੱਤਰ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਮੁੱਖ ਅਧਿਆਪਕ ਜੀ ਨੂੰ ਸੰਬੋਧਨ ਕਰਨ ਦੀਆਂ ਪਹਿਲੀਆਂ 2 ਸਤਰਾਂ ਲਿਖੋ।\n2. ਪੱਤਰ ਦੇ ਅੰਤ ਵਿੱਚ ਆਪਣਾ ਨਾਂ ਲਿਖਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਹੜੀ ਸਤਰ ਲਿਖੀ ਜਾਂਦੀ ਹੈ?",
+      "hint": "ਰੱਸਮੀ ਪੱਤਰ (Formal Letter) का format याद करें: 1. हिंदी के 'सेवा में, प्रधानाचार्य जी,' का सही पंजाबी रूप लिखें। 2. अंत में हिंदी के 'आपका आज्ञाकारी / आपकी आज्ञाकारिणी,' का पंजाबी रूप लिखें।",
+      "correctAnswer": "1. ਸੇਵਾ ਵਿਖੇ,\nਮੁੱਖ ਅਧਿਆਪਕ ਜੀ,\n2. ਆਪ ਜੀ ਦਾ ਆਗਿਆਕਾਰੀ / ਆਪ ਜੀ ਦੀ ਆਗਿਆਕਾਰਣ,",
+      "explanation": "Scoring points (2 marks): Formal letter (`ਰੱਸਮੀ ਪੱਤਰ`) format—(1) Opening (`ਸੇਵਾ ਵਿਖੇ,` + `ਮੁੱਖ ਅਧਿਆਪਕ ਜੀ,`) = 1 mark. (2) Closing (`ਆਪ ਜੀ ਦਾ ਆਗਿਆਕਾਰੀ,` / `ਆਪ ਜੀ ਦੀ ਆਗਿਆਕਾਰਣ,`) = 1 mark."
     }
   ]
 }

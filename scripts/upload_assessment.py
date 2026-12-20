@@ -522,13 +522,19 @@ def convert_matplotlib_to_svg(py_code: str) -> str:
         return ""
 
     code = py_code.strip()
-    # Escape single-backslash LaTeX commands inside non-raw Python string literals
-    # (e.g. '\times' -> '\\times' so Python does not interpret \t as a tab)
-    code = re.sub(
-        r'(?<!\\)\\(times|theta|triangle|text|to|tfrac|frac|neq|ne|nabla|nu|rightarrow|rho|beta|alpha|approx|angle)',
-        r'\\\\\1',
-        code,
+    # Escape single-backslash LaTeX commands ONLY inside non-raw Python string literals
+    # (e.g. '$\times 3$' -> '$\\times 3$', while leaving r'$\times 5$' untouched)
+    _latex_esc_re = re.compile(
+        r'(?<!\\)\\(times|theta|triangle|text|to|tfrac|frac|neq|ne|nabla|nu|rightarrow|rho|beta|alpha|approx|angle)'
     )
+
+    def _fix_non_raw_str(m: re.Match) -> str:
+        prefix, quote, body = m.group(1), m.group(2), m.group(3)
+        if prefix.lower() == 'r':
+            return m.group(0)
+        return f'{prefix}{quote}{_latex_esc_re.sub(r"\\\\\1", body)}{quote}'
+
+    code = re.sub(r'([rRuUbBfF]?)(["\'])((?:\\.|(?!\2)[^\\\n])*)\2', _fix_non_raw_str, code)
 
     # Prepend non-interactive backend configuration so plt.show() does not block
     preamble = (
@@ -1040,7 +1046,7 @@ def _render_mcq_options(opts: list, q_idx: int, svg_store: dict[str, tuple[bytes
         letter = chr(65 + j)
         opt_str = str(opt)
         if opt_str.lstrip().startswith('<svg'):
-            reg = _register_svg(svg_store, opt_str, f'diag_opt_{q_idx}_{j}', max_w=150.0, max_h=95.0)
+            reg = _register_svg(svg_store, opt_str, f'diag_opt_{q_idx}_{j}', max_w=185.0, max_h=115.0)
             if reg:
                 diag_id, tw, th = reg
                 cell_html = (
@@ -1062,14 +1068,14 @@ def _render_mcq_options(opts: list, q_idx: int, svg_store: dict[str, tuple[bytes
 
     # Choose row grouping: 1 line (4 cols), 2 lines (2x2), or adaptive 3/4 lines
     rows: list[list[tuple[str, str, int, bool]]] = []
-    if len(items) <= 4 and not any_svg and max_len <= 15 and total_cost <= 92:
+    if len(items) <= 4 and not any_svg and max_len <= 13 and total_cost <= 84:
         rows = [items]
-    elif len(items) <= 4 and max_len <= 38:
+    elif len(items) <= 4 and max_len <= 34:
         rows = [items[i:i + 2] for i in range(0, len(items), 2)]
     else:
         cur_row: list[tuple[str, str, int, bool]] = []
         for it in items:
-            if cur_row and (len(cur_row) >= 2 or (cur_row[0][2] + 10) + (it[2] + 10) > 92):
+            if cur_row and (len(cur_row) >= 2 or (cur_row[0][2] + 10) + (it[2] + 10) > 84):
                 rows.append(cur_row)
                 cur_row = [it]
             else:
@@ -1175,21 +1181,21 @@ def generate_printable_pdf(
     parts: list[str] = [
         '<html><head><style>',
         '\n'.join(font_css),
-        f'body {{ font-family: {font_stack}; font-size: 10pt; color: #111827; }}',
+        f'body {{ font-family: {font_stack}; font-size: 11.5pt; color: #111827; }}',
         '''
         code { font-family: monospace; background: #f3f4f6; padding: 1pt 3pt; }
         .header-box { border-bottom: 1.5pt solid #1e293b; padding-bottom: 8pt; margin-bottom: 12pt; }
-        .doc-title { font-size: 15pt; font-weight: bold; color: #0f172a; margin: 0 0 3pt 0; }
-        .doc-chapters { font-size: 9pt; color: #475569; margin: 0 0 4pt 0; }
-        .doc-meta { font-size: 9.5pt; color: #334155; margin: 0 0 6pt 0; }
-        .student-row { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 4pt; }
+        .doc-title { font-size: 17pt; font-weight: bold; color: #0f172a; margin: 0 0 3pt 0; }
+        .doc-chapters { font-size: 10pt; color: #475569; margin: 0 0 4pt 0; }
+        .doc-meta { font-size: 10.5pt; color: #334155; margin: 0 0 6pt 0; }
+        .student-row { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-top: 4pt; }
         .student-row td { padding: 2pt 0; }
         .passage-box {
             background: #f8fafc; border-left: 3pt solid #3b82f6; border-top: 0.5pt solid #cbd5e1;
             border-right: 0.5pt solid #cbd5e1; border-bottom: 0.5pt solid #cbd5e1;
-            padding: 7pt 9pt; margin: 8pt 0; font-size: 9.5pt; color: #1e293b;
+            padding: 7pt 9pt; margin: 8pt 0; font-size: 10.5pt; color: #1e293b;
         }
-        .passage-ref { font-size: 8.5pt; color: #475569; font-style: italic; margin: 2pt 0 4pt 0; }
+        .passage-ref { font-size: 9.5pt; color: #475569; font-style: italic; margin: 2pt 0 4pt 0; }
         .q-block {
             border-bottom: 0.5pt solid #e2e8f0;
             padding: 7pt 0 9pt 0;
@@ -1197,15 +1203,15 @@ def generate_printable_pdf(
             page-break-inside: avoid;
         }
         .q-header { width: 100%; border-collapse: collapse; margin-bottom: 4pt; }
-        .q-num { font-weight: bold; font-size: 10.5pt; color: #0f172a; }
-        .q-type { font-size: 8pt; color: #475569; background: #f1f5f9; padding: 1pt 5pt; }
-        .q-marks { text-align: right; font-weight: bold; font-size: 9pt; color: #334155; }
-        .q-text { margin: 2pt 0 6pt 0; font-size: 10pt; }
+        .q-num { font-weight: bold; font-size: 12pt; color: #0f172a; }
+        .q-type { font-size: 9pt; color: #475569; background: #f1f5f9; padding: 1pt 5pt; }
+        .q-marks { text-align: right; font-weight: bold; font-size: 10pt; color: #334155; }
+        .q-text { margin: 2pt 0 6pt 0; font-size: 11.5pt; }
         .callout-box {
             background: #f8fafc; border: 0.75pt solid #cbd5e1;
-            padding: 5pt 8pt; margin: 4pt 0 6pt 0; font-size: 9.5pt;
+            padding: 5pt 8pt; margin: 4pt 0 6pt 0; font-size: 10.5pt;
         }
-        .callout-label { font-size: 8pt; font-weight: bold; color: #475569; text-transform: uppercase; margin-bottom: 2pt; }
+        .callout-label { font-size: 9pt; font-weight: bold; color: #475569; text-transform: uppercase; margin-bottom: 2pt; }
         .diag-wrap { text-align: center; margin: 6pt 0; }
         .mcq-table { width: 98%; border-collapse: collapse; margin: 1pt 0 1pt 8pt; }
         .mcq-table td { padding: 2pt 6pt 2pt 0; }
@@ -1213,19 +1219,19 @@ def generate_printable_pdf(
         .jumbled-bank { margin: 5pt 0 6pt 0; line-height: 1.9; }
         .jumbled-pill {
             border: 0.75pt solid #94a3b8; background: #f8fafc;
-            padding: 2pt 6pt; margin-right: 4pt; font-size: 9.5pt;
+            padding: 2pt 6pt; margin-right: 4pt; font-size: 10.5pt;
         }
-        .match-table { width: 96%; border-collapse: collapse; margin: 5pt 0 6pt 8pt; font-size: 9.5pt; }
-        .match-table th { text-align: left; border-bottom: 0.75pt solid #94a3b8; padding: 3pt 6pt; background: #f1f5f9; font-size: 9pt; }
+        .match-table { width: 96%; border-collapse: collapse; margin: 5pt 0 6pt 8pt; font-size: 10.5pt; }
+        .match-table th { text-align: left; border-bottom: 0.75pt solid #94a3b8; padding: 3pt 6pt; background: #f1f5f9; font-size: 10pt; }
         .match-table td { border-bottom: 0.5pt solid #e2e8f0; padding: 3.5pt 6pt; vertical-align: top; }
-        .match-ans-row { font-size: 9.5pt; margin: 4pt 0 2pt 8pt; color: #334155; }
+        .match-ans-row { font-size: 10.5pt; margin: 4pt 0 2pt 8pt; color: #334155; }
         .answer-lines { margin: 6pt 0 2pt 0; }
-        .answer-line { border-bottom: 0.6pt dashed #94a3b8; height: 18pt; margin-bottom: 2pt; }
+        .answer-line { border-bottom: 0.6pt dashed #94a3b8; height: 20pt; margin-bottom: 2pt; }
         .ak-section { page-break-before: always; }
-        .ak-title { font-size: 14pt; font-weight: bold; color: #0f172a; border-bottom: 1.5pt solid #1e293b; padding-bottom: 4pt; margin-bottom: 10pt; }
-        .ak-item { border-bottom: 0.5pt solid #e2e8f0; padding: 5pt 0; page-break-inside: avoid; font-size: 9.5pt; }
+        .ak-title { font-size: 16pt; font-weight: bold; color: #0f172a; border-bottom: 1.5pt solid #1e293b; padding-bottom: 4pt; margin-bottom: 10pt; }
+        .ak-item { border-bottom: 0.5pt solid #e2e8f0; padding: 5pt 0; page-break-inside: avoid; font-size: 10.5pt; }
         .ak-ans { font-weight: bold; color: #0f172a; }
-        .ak-exp { color: #475569; font-size: 9pt; margin-top: 2pt; }
+        .ak-exp { color: #475569; font-size: 10pt; margin-top: 2pt; }
         ''',
         '</style></head><body>',
         '<div class="header-box">',
@@ -1305,7 +1311,7 @@ def generate_printable_pdf(
             )
 
         if q.get('svg') and str(q['svg']).strip():
-            reg = _register_svg(svg_store, str(q['svg']), f'diag_q_{idx}', max_w=280.0, max_h=185.0)
+            reg = _register_svg(svg_store, str(q['svg']), f'diag_q_{idx}', max_w=360.0, max_h=230.0)
             if reg:
                 diag_id, tw, th = reg
                 parts.append(
